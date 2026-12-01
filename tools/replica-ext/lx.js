@@ -375,7 +375,8 @@
     var v = view('sendinvite'); if (!v || v.getAttribute('data-lx')) return;
     v.setAttribute('data-lx', '1');
     v.innerHTML = '<div class="lr-form-page lx-share-page"><div class="lr-form-head"><h2>Share</h2></div><form id="lr-share-form" onsubmit="return false">' +
-      '<div class="lr-field"><label>Send Method</label><div class="lx-seg" role="tablist"><button type="button" class="on" data-lx-method="sms">SMS Message</button><button type="button" data-lx-method="email">Email</button></div></div>' +
+      '<div class="lr-field"><label>Send To Contact By</label><div class="lx-plats">' + DM.map(function(p, i){ return '<button type="button" class="lx-plat' + (i ? '' : ' on') + '" data-lx-method="' + p.k + '"><span class="lx-dot" style="background:' + p.c + '"></span>' + p.n + '</button>'; }).join('') + '</div></div>' +
+      '<div class="lr-field"><label>Also Post To <span style="font-weight:400;color:#8a8d91">(optional)</span></label><div class="lx-plats">' + SOC.map(function(p){ return '<button type="button" class="lx-plat" data-lx-soc="' + p.k + '"><span class="lx-dot" style="background:' + p.c + '"></span>' + p.n + '</button>'; }).join('') + '</div></div>' +
       '<div class="lr-field"><label for="lx-sname">Contact\'s Name</label><input id="lx-sname" placeholder="Name" autocomplete="off"></div>' +
       '<div class="lr-field" id="lr-ph"><label for="lx-scontact">Phone</label><input id="lx-scontact" placeholder="000 000 0000" inputmode="tel" autocomplete="off"></div>' +
       '<div class="lr-field"><label for="lx-smsg">Personal Message <span style="font-weight:400;color:#8a8d91">(optional)</span></label><textarea id="lx-smsg" placeholder="Write a short note"></textarea></div>' +
@@ -387,6 +388,9 @@
     document.body.appendChild(sheet);
     var ok = el('<div class="modal-scrim" id="lx-sent"><div class="modal-card lx-ok"><button class="x" data-close="lx-sent" aria-label="Close">×</button><div class="lx-okico">' + ICON.check + '</div><h2>Invitation Sent!</h2><p id="lx-sent-p"></p><div class="lx-linkbox"><code id="lx-sent-link"></code><button type="button" class="lx-btn sm" data-lx-copy>Copy</button></div><div class="lx-row"><button type="button" class="lx-btn sm ghost" data-lx-preview>Preview Invite</button><button type="button" class="lx-btn sm" data-lx-toreports>View Reports</button></div></div></div>');
     document.body.appendChild(ok);
+    document.body.appendChild(el('<div class="lx-sheet" id="lx-pv" role="dialog" aria-modal="true" aria-label="Preview and schedule"><div class="lx-sheet-h"><button type="button" data-lx-pvclose aria-label="Close">×</button><h3>Preview &amp; Schedule</h3><span style="width:36px"></span></div><div class="lx-tabs" id="lx-pvtabs"></div><div class="lx-sheet-b"><div class="lx-pv-grid"><div id="lx-phone"></div><div class="lx-pv-side"><div class="lx-fld"><label for="lx-cap">Message for this platform</label><textarea id="lx-cap" rows="6"></textarea><p class="lx-note">Edit freely. Each platform keeps its own version.</p></div><div class="lx-fld"><label>When</label><div class="lx-seg" style="max-width:100%"><button type="button" class="on" data-lx-when="now">Send now</button><button type="button" data-lx-when="later">Schedule</button></div></div><div class="lx-cc-row" id="lx-whenrow" style="display:none"><div class="lx-fld"><label for="lx-wdate">Date</label><input type="date" id="lx-wdate"></div><div class="lx-fld"><label for="lx-wtime">Time</label><select id="lx-wtime"></select></div></div></div></div></div><div class="lx-sheet-f"><button type="button" class="lx-btn" id="lx-confirm" data-lx-confirm>Send</button></div></div>'));
+    var ts = document.getElementById('lx-wtime');
+    for (var mi = 0; mi < 24 * 60; mi += 15){ var hh = Math.floor(mi / 60), mm = mi % 60; ts.appendChild(new Option(((hh % 12) || 12) + ':' + ('0' + mm).slice(-2) + ' ' + (hh < 12 ? 'AM' : 'PM'), mi)); }
     syncShare();
   }
   function syncShare(){
@@ -406,24 +410,107 @@
     grid.innerHTML = ITEMS.filter(function(it){ return it.c === pick.tab; }).map(function(it){ return cardHtml(it, {pick:true, sel:pick.sel.indexOf(it.id) > -1}); }).join('');
     document.getElementById('lx-done').textContent = pick.sel.length ? 'Done (' + pick.sel.length + ' selected)' : 'Done';
   }
+  var DM = [
+    {k:'sms', n:'Text', c:'#34C759', f:'phone'},
+    {k:'whatsapp', n:'WhatsApp', c:'#25D366', f:'phone'},
+    {k:'line', n:'LINE', c:'#06C755', f:'lineid'},
+    {k:'email', n:'Email', c:'#3171CC', f:'email'}
+  ];
+  var SOC = [
+    {k:'instagram', n:'Instagram', c:'#D62976'},
+    {k:'facebook', n:'Facebook', c:'#1877F2'},
+    {k:'tiktok', n:'TikTok', c:'#111111'}
+  ];
+  var PNAME = {sms:'Text', whatsapp:'WhatsApp', line:'LINE', email:'Email', instagram:'Instagram', facebook:'Facebook', tiktok:'TikTok'};
+  pick.social = []; pick.cap = {}; pick.when = 'now';
+  var pend = null;
+  function setMethod(m){
+    pick.method = m;
+    document.querySelectorAll('[data-lx-method]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lx-method') === m); });
+    var f = document.getElementById('lr-ph'); if (!f) return;
+    var lab = {sms:'Phone', whatsapp:'WhatsApp number', line:'LINE ID or phone', email:'Email address'}[m];
+    f.querySelector('label').textContent = lab;
+    var ci = f.querySelector('input'); ci.placeholder = m === 'email' ? 'Email address' : m === 'line' ? 'LINE ID or phone' : '000 000 0000';
+    ci.setAttribute('inputmode', m === 'email' ? 'email' : m === 'line' ? 'text' : 'tel'); ci.value = '';
+  }
+  function defaultCap(p, name, msg, link){
+    var first = (name || '').split(' ')[0] || 'there';
+    var titles = pend.items.map(function(id){ return item(id).t; });
+    var what = titles.length > 1 ? titles.slice(0, -1).join(', ') + ' and ' + titles[titles.length - 1] : titles[0];
+    var note = msg || ('Hey ' + first + ', I thought of you when I saw this. Take a look at ' + what + ' when you have a minute.');
+    if (p === 'email') return note + '\n\n' + link + '\n\n— ' + distName();
+    if (p === 'instagram') return 'Feeling better starts with one small step. Check out ' + what + ' — link in bio. #LegacyNetwork #EliteHealth #Wellness';
+    if (p === 'facebook') return 'I have been loving ' + what + ' from Legacy Network. If you want to feel your best, take a look: ' + link;
+    if (p === 'tiktok') return what + ' changed my routine 🙌 #LegacyNetwork #EliteHealth #fyp';
+    return note + '\n' + link;
+  }
+  function phone(p){
+    var it = item(pend.items[0]), c = cat(it.c), cap = esc(pick.cap[p] || '').replace(/\n/g, '<br>');
+    var ph = '<div class="lx-thumb ' + c.cls + ' lx-ph-media">' + ICON[c.ico] + '<span class="lx-kind">' + esc(it.t) + '</span></div>';
+    var link = '<div class="lx-ph-link">' + ph + '<div class="lx-ph-lt"><b>' + esc(distName()) + ' invited you</b><span>' + esc(location.host) + '</span></div></div>';
+    var av = '<img class="lx-ph-av" alt="" src="' + esc(distPhoto()) + '">', me = esc(distName()), to = esc(pend.name);
+    var body;
+    if (p === 'sms') body = '<div class="lx-ph-top lx-ph-ios"><span class="lx-ph-circ">' + esc(to.charAt(0)) + '</span><b>' + to + '</b><small>Text Message</small></div><div class="lx-ph-chat" style="background:#fff"><div class="lx-bub out" style="background:#34C759;color:#fff">' + cap + '</div>' + '<div class="lx-bub out lx-bub-card">' + link + '</div></div>';
+    else if (p === 'whatsapp') body = '<div class="lx-ph-top" style="background:#075E54;color:#fff"><span class="lx-ph-circ">' + esc(to.charAt(0)) + '</span><b>' + to + '</b></div><div class="lx-ph-chat" style="background:#ECE5DD"><div class="lx-bub out" style="background:#DCF8C6">' + cap + '<i>' + nowTime() + ' ✓✓</i></div><div class="lx-bub out lx-bub-card" style="background:#DCF8C6">' + link + '</div></div>';
+    else if (p === 'line') body = '<div class="lx-ph-top" style="background:#fff;color:#111;border-bottom:1px solid #eee"><b>' + to + '</b></div><div class="lx-ph-chat" style="background:#8CABD9"><div class="lx-bub out" style="background:#06C755;color:#fff">' + cap + '</div><div class="lx-bub out lx-bub-card">' + link + '</div></div>';
+    else if (p === 'email') body = '<div class="lx-ph-top" style="background:#f7f7f7;color:#111;border-bottom:1px solid #e5e5e5"><b>New Message</b></div><div class="lx-ph-mail"><div><span>To:</span> ' + esc(pend.contact || pend.name) + '</div><div><span>From:</span> ' + me + '</div><div><span>Subject:</span> ' + me + ' shared something with you</div><div class="lx-ph-mbody">' + cap + link + '</div></div>';
+    else if (p === 'instagram') body = '<div class="lx-ph-top" style="background:#fff;color:#111;border-bottom:1px solid #efefef"><b style="font-family:Georgia,serif;font-size:17px">Instagram</b></div><div class="lx-ph-feed"><div class="lx-ph-ph">' + av + '<b>' + me.toLowerCase().replace(/\s+/g, '') + '</b></div><div class="lx-thumb ' + c.cls + ' lx-ph-sq">' + ICON[c.ico] + '<span class="lx-kind">' + esc(it.t) + '</span></div><div class="lx-ph-icons">♡ &nbsp;💬 &nbsp;➤</div><div class="lx-ph-cap"><b>' + me.toLowerCase().replace(/\s+/g, '') + '</b> ' + cap + '</div></div>';
+    else if (p === 'facebook') body = '<div class="lx-ph-top" style="background:#fff;color:#1877F2;border-bottom:1px solid #e4e6eb"><b style="font-size:18px">facebook</b></div><div class="lx-ph-feed" style="background:#f0f2f5"><div style="background:#fff;padding-bottom:8px"><div class="lx-ph-ph">' + av + '<b>' + me + '</b><small style="margin-left:auto;color:#65676b">Just now · 🌐</small></div><div class="lx-ph-cap" style="padding-top:0">' + cap + '</div>' + link + '<div class="lx-ph-icons" style="color:#65676b;font-size:11px;justify-content:space-around">👍 Like &nbsp; 💬 Comment &nbsp; ↗ Share</div></div></div>';
+    else body = '<div class="lx-ph-tt"><div class="lx-thumb ' + c.cls + '" style="position:absolute;inset:0;height:auto">' + ICON[c.ico] + '</div><div class="lx-ph-ttside">♥<small>0</small>💬<small>0</small>↗</div><div class="lx-ph-ttcap"><b>@' + me.toLowerCase().replace(/\s+/g, '') + '</b><br>' + cap + '</div></div>';
+    return '<div class="lx-phone"><div class="lx-ph-notch"></div><div class="lx-ph-status"><span>' + nowTime() + '</span><span>●●● ▮</span></div>' + body + '</div><p class="lx-note" style="text-align:center">Preview of how it will look on ' + PNAME[p] + '</p>';
+  }
+  function nowTime(){ var d = new Date(), h = d.getHours(); return ((h % 12) || 12) + ':' + ('0' + d.getMinutes()).slice(-2) + ' ' + (h < 12 ? 'AM' : 'PM'); }
+  function rPreview(){
+    var plats = [pick.method].concat(pick.social);
+    if (plats.indexOf(pend.tab) < 0) pend.tab = plats[0];
+    document.getElementById('lx-pvtabs').innerHTML = plats.map(function(p){ return '<button type="button" class="' + (p === pend.tab ? 'on' : '') + '" data-lx-pvtab="' + p + '">' + PNAME[p] + '</button>'; }).join('');
+    document.getElementById('lx-phone').innerHTML = phone(pend.tab);
+    var ta = document.getElementById('lx-cap'); ta.value = pick.cap[pend.tab] || '';
+    document.querySelectorAll('[data-lx-when]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lx-when') === pick.when); });
+    document.getElementById('lx-whenrow').style.display = pick.when === 'later' ? '' : 'none';
+    document.getElementById('lx-confirm').textContent = pick.when === 'later' ? 'Schedule' : 'Send';
+  }
   function doSend(){
     var name = document.getElementById('lx-sname').value.trim(), contact = document.getElementById('lx-scontact').value.trim();
     var msg = document.getElementById('lx-smsg').value.trim(), vid = document.getElementById('lx-svid').value.trim();
+    var m = pick.method || 'sms';
     if (!name){ toast("Enter the contact's name."); return; }
-    if (pick.method === 'sms' && contact.replace(/\D/g, '').length < 10){ toast('Enter a 10-digit phone number.'); return; }
-    if (pick.method === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)){ toast('Enter a valid email address.'); return; }
+    if ((m === 'sms' || m === 'whatsapp') && contact.replace(/\D/g, '').length < 10){ toast('Enter a 10-digit phone number.'); return; }
+    if (m === 'line' && contact.length < 3){ toast('Enter a LINE ID or phone number.'); return; }
+    if (m === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)){ toast('Enter a valid email address.'); return; }
     if (vid && !ytId(vid)){ toast('That video link is not a YouTube link.'); return; }
     if (!pick.sel.length){ toast('Pick at least one item to share.'); return; }
-    if (pick.method === 'sms'){ var d = contact.replace(/\D/g, '').slice(-10); contact = '+1 (' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6); }
-    var h = rid(16), s = {hash:h, name:name, contact:contact, method:pick.method, date:today(), ts:Date.now(), items:pick.sel.slice(), message:msg.slice(0, 1000), video:vid, stage:0};
-    load().shares.unshift(s); save();
+    if (m === 'sms' || m === 'whatsapp'){ var d = contact.replace(/\D/g, '').slice(-10); contact = '+1 (' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6); }
+    var h = rid(16);
+    pend = {hash:h, name:name, contact:contact, items:pick.sel.slice(), message:msg.slice(0, 1000), video:vid, tab:m};
     var link = location.origin + urlFor('x-invite', {h:h});
-    document.getElementById('lx-sent-p').textContent = 'Your share to ' + name + ' is ready. Demo replica — no ' + (pick.method === 'sms' ? 'text message' : 'email') + ' was actually sent.';
+    pick.cap = {}; pick.when = 'now';
+    [m].concat(pick.social).forEach(function(p){ pick.cap[p] = defaultCap(p, name, msg, link); });
+    var tm = new Date(Date.now() + 864e5); document.getElementById('lx-wdate').value = tm.getFullYear() + '-' + ('0' + (tm.getMonth() + 1)).slice(-2) + '-' + ('0' + tm.getDate()).slice(-2);
+    document.getElementById('lx-wtime').value = '540';
+    rPreview(); document.getElementById('lx-pv').classList.add('show');
+  }
+  function finishSend(){
+    var m = pick.method || 'sms', plats = [m].concat(pick.social), sched = '';
+    if (pick.when === 'later'){
+      var dv = document.getElementById('lx-wdate').value, tv = +document.getElementById('lx-wtime').value;
+      if (!dv){ toast('Pick a date.'); return; }
+      var parts = dv.split('-'), when = new Date(+parts[0], +parts[1] - 1, +parts[2], Math.floor(tv / 60), tv % 60);
+      if (when.getTime() < Date.now()){ toast('Pick a time in the future.'); return; }
+      sched = (when.getMonth() + 1) + '/' + when.getDate() + ' ' + document.getElementById('lx-wtime').selectedOptions[0].text;
+    }
+    var s = {hash:pend.hash, name:pend.name, contact:pend.contact + (pick.social.length ? ' · ' + pick.social.map(function(p){ return PNAME[p]; }).join(', ') : ''), method:m, platforms:plats, captions:pick.cap, scheduled:sched, date:today(), ts:Date.now(), items:pend.items, message:pend.message, video:pend.video, stage:0};
+    load().shares.unshift(s); save();
+    document.getElementById('lx-pv').classList.remove('show');
+    var link = location.origin + urlFor('x-invite', {h:pend.hash});
+    document.querySelector('#lx-sent h2').textContent = sched ? 'Share Scheduled!' : 'Invitation Sent!';
+    document.getElementById('lx-sent-p').textContent = (sched ? 'Your share to ' + pend.name + ' is scheduled for ' + sched + ' on ' : 'Your share to ' + pend.name + ' is ready on ') + plats.map(function(p){ return PNAME[p]; }).join(', ') + '. Demo replica — nothing was actually sent or posted.';
     document.getElementById('lx-sent-link').textContent = link;
-    document.getElementById('lx-sent').setAttribute('data-h', h);
+    document.getElementById('lx-sent').setAttribute('data-h', pend.hash);
     document.getElementById('lx-sent').classList.add('show');
     ['lx-sname','lx-scontact','lx-smsg','lx-svid'].forEach(function(id){ document.getElementById(id).value = ''; });
-    pick.sel = []; syncShare(); rReports();
+    pick.sel = []; pick.social = []; document.querySelectorAll('[data-lx-soc]').forEach(function(b){ b.classList.remove('on'); });
+    pend = null; syncShare(); rReports();
   }
 
   /* ---------- Reports ---------- */
@@ -439,7 +526,7 @@
     var rows = load().shares.map(function(s, i){
       var st = s.stage || 0;
       return '<tr class="' + (i === 0 && Date.now() - (s.ts || 0) < 4000 ? 'lx-new' : '') + '"><td class="rp-name"><a data-lx-openshare="' + esc(s.hash) + '">' + esc(s.name) + '</a></td><td class="rp-contact">' + esc(s.contact) + '</td><td class="rp-date">' + esc(s.date) + '</td>' +
-        '<td><span class="lx-track-wrap"><span class="rp-track" title="' + STAGES[st] + '"><i style="width:' + STAGE_W[st] + '%"></i></span><button type="button" class="lx-resend" data-lx-resend="' + esc(s.name) + '" title="Resend" aria-label="Resend">' + ICON.resend + '</button></span><span class="lx-stage">' + STAGES[st] + '</span></td></tr>';
+        '<td><span class="lx-track-wrap"><span class="rp-track" title="' + STAGES[st] + '"><i style="width:' + STAGE_W[st] + '%"></i></span><button type="button" class="lx-resend" data-lx-resend="' + esc(s.name) + '" title="Resend" aria-label="Resend">' + ICON.resend + '</button></span><span class="lx-stage">' + (s.scheduled && st === 0 ? 'Scheduled ' + esc(s.scheduled) : STAGES[st]) + '</span></td></tr>';
     }).join('');
     tb.innerHTML = rows + staticRows;
     tb.querySelectorAll('tr').forEach(function(r){
@@ -585,11 +672,12 @@
       return; }
     if ((t = e.target.closest('[data-lx-login]'))){ document.body.classList.remove('lr-public'); location.href = '/login'; return; }
     /* share tool */
-    if ((t = e.target.closest('[data-lx-method]'))){ pick.method = t.getAttribute('data-lx-method');
-      t.parentNode.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b === t); });
-      var f = document.getElementById('lr-ph'), em = pick.method === 'email';
-      f.querySelector('label').textContent = em ? 'Email address' : 'Phone';
-      var ci = f.querySelector('input'); ci.placeholder = em ? 'Email address' : '000 000 0000'; ci.setAttribute('inputmode', em ? 'email' : 'tel'); ci.value = ''; return; }
+    if ((t = e.target.closest('[data-lx-method]'))){ setMethod(t.getAttribute('data-lx-method')); return; }
+    if ((t = e.target.closest('[data-lx-soc]'))){ var sk = t.getAttribute('data-lx-soc'), si = pick.social.indexOf(sk); if (si > -1) pick.social.splice(si, 1); else pick.social.push(sk); t.classList.toggle('on', si < 0); return; }
+    if ((t = e.target.closest('[data-lx-pvtab]'))){ pend.tab = t.getAttribute('data-lx-pvtab'); rPreview(); return; }
+    if ((t = e.target.closest('[data-lx-when]'))){ pick.when = t.getAttribute('data-lx-when'); rPreview(); return; }
+    if ((t = e.target.closest('[data-lx-pvclose]'))){ document.getElementById('lx-pv').classList.remove('show'); return; }
+    if ((t = e.target.closest('[data-lx-confirm]'))){ finishSend(); return; }
     if ((t = e.target.closest('[data-lx-send]'))){ doSend(); return; }
     if ((t = e.target.closest('[data-lx-pick]'))){ rPicker(); document.getElementById('lx-sheet').classList.add('show'); return; }
     if ((t = e.target.closest('[data-lx-sheetclose]'))){ document.getElementById('lx-sheet').classList.remove('show'); syncShare(); return; }
@@ -612,6 +700,7 @@
     if (t.id === 'lx-cc'){ var d = t.value.replace(/\D/g, '').slice(0, 19); t.value = d.replace(/(.{4})/g, '$1 ').trim(); }
     else if (t.id === 'lx-exp'){ var x = t.value.replace(/\D/g, '').slice(0, 4); t.value = x.length > 2 ? x.slice(0,2) + '/' + x.slice(2) : x; }
     else if (t.id === 'lx-cvv'){ t.value = t.value.replace(/\D/g, '').slice(0, 4); }
+    else if (t.id === 'lx-cap' && pend){ pick.cap[pend.tab] = t.value; var ph = document.getElementById('lx-phone'); ph.innerHTML = phone(pend.tab); }
     if (t.closest && t.closest('.lx-fld.err')) t.closest('.lx-fld').classList.remove('err');
   });
 

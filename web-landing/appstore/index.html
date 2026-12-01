@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Legacy Network — App Store page mockup</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--blue:#3171CC;--ink:#1d1d1f;--sub:#6e6e73;--line:#e5e5ea;--bg:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f2f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.tag{position:fixed;top:10px;right:10px;z-index:10;background:#ff9f0a;color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;padding:4px 10px;border-radius:10px}
+.page{max-width:430px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:40px}
+@media(min-width:760px){.page{max-width:760px;margin:24px auto;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.08)}}
+.nav{display:flex;align-items:center;padding:14px 16px 4px;color:var(--blue);font-size:17px}
+.nav span{margin-left:4px}
+.head{display:flex;gap:16px;padding:12px 20px 16px}
+.head img{width:118px;height:118px;border-radius:26px;border:1px solid rgba(0,0,0,.06);flex:none}
+.head h1{font-size:22px;line-height:26px;margin:4px 0 2px;font-weight:700}
+.head p{margin:0;color:var(--sub);font-size:14px}
+.acts{display:flex;align-items:center;gap:12px;margin-top:14px}
+.get{background:var(--blue);color:#fff;border:0;border-radius:16px;font-weight:700;font-size:15px;padding:6px 22px}
+.acts small{color:var(--sub);font-size:10px;line-height:12px}
+.stats{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 20px;padding:10px 0;overflow-x:auto;scrollbar-width:none}
+.stats::-webkit-scrollbar{display:none}
+.stat{flex:1;min-width:92px;text-align:center;border-right:1px solid var(--line);padding:0 6px}
+.stat:last-child{border-right:0}
+.stat small{display:block;font-size:10px;color:#8e8e93;text-transform:uppercase;letter-spacing:.03em}
+.stat b{display:block;font-size:18px;color:#8e8e93;margin:4px 0 2px}
+.stat span{font-size:11px;color:#8e8e93}
+.sec{padding:18px 20px 0}
+.sec h2{font-size:20px;margin:0 0 10px}
+.shots{display:flex;gap:12px;overflow-x:auto;padding:4px 20px 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots::before,.shots::after{content:"";flex:0 0 8px}
+.shot{flex:none;width:210px;scroll-snap-align:start;background:linear-gradient(180deg,#3171CC,#1f4f99);border-radius:22px;padding:16px 14px 0;color:#fff;overflow:hidden}
+.shot h3{font-size:16px;line-height:20px;margin:0 0 12px;text-align:center;font-weight:700}
+.shot img{display:block;width:100%;border-radius:18px 18px 0 0;border:5px solid #111;border-bottom:0}
+.desc{font-size:14px;line-height:21px;color:var(--ink)}
+.desc p{margin:0 0 12px}
+.desc ul{margin:0 0 12px;padding-left:18px}
+.sub{color:var(--sub);font-size:13px}
+.new{display:flex;justify-content:space-between;color:var(--sub);font-size:13px;margin-bottom:6px}
+.info{margin:0;padding:0 20px}
+.info div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.info dt{color:var(--sub)}.info dd{margin:0;text-align:right}
+.foot{text-align:center;color:#8e8e93;font-size:11px;padding:24px 20px 0}
+</style>
+</head>
+<body>
+<div class="tag">MOCKUP</div>
+<main class="page">
+  <div class="nav">‹<span>Search</span></div>
+  <section class="head">
+    <img src="icon.png" alt="Legacy Network app icon">
+    <div>
+      <h1>Legacy Network</h1>
+      <p>Share. Connect. Grow.</p>
+      <div class="acts"><button class="get" type="button">GET</button><small>In-App<br>Purchases</small></div>
+    </div>
+  </section>
+  <div class="stats">
+    <div class="stat"><small>Ratings</small><b>New</b><span>Not enough yet</span></div>
+    <div class="stat"><small>Age</small><b>4+</b><span>Years Old</span></div>
+    <div class="stat"><small>Category</small><b>Business</b><span>&nbsp;</span></div>
+    <div class="stat"><small>Developer</small><b>LN</b><span>Legacy Network</span></div>
+    <div class="stat"><small>Language</small><b>EN</b><span>English</span></div>
+  </div>
+
+  <div class="sec"><h2>Preview</h2></div>
+  <div class="shots">
+    <div class="shot"><h3>Step-by-step training built in</h3><img src="s1.jpg" alt="Dashboard"></div>
+    <div class="shot"><h3>Everything you share, in one library</h3><img src="s2.jpg" alt="Share library"></div>
+    <div class="shot"><h3>See exactly how it will look before you send</h3><img src="s3.jpg" alt="Instagram preview"></div>
+    <div class="shot"><h3>They get a personal invite from you</h3><img src="s4.jpg" alt="Invite page"></div>
+    <div class="shot"><h3>Shop or join in a few taps</h3><img src="s5.jpg" alt="Store"></div>
+  </div>
+
+  <div class="sec desc">
+    <p><b>Everything you need to share Legacy is already done for you.</b> Pick what you want to share from the library, choose who gets it and where, and send. No scripts, no awkward pitches.</p>
+    <ul>
+      <li>One library of business and product funnels, training and testimonials</li>
+      <li>Send by text, WhatsApp, LINE or email, or post to Instagram, Facebook and TikTok</li>
+      <li>See a live phone preview for every platform and edit each message</li>
+      <li>Send now or schedule it for later</li>
+      <li>Track who opened, watched, joined or shopped</li>
+      <li>Training, events and your back office in the same app</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <h2>What's New</h2>
+    <div class="new"><span>Version 1.0</span><span>Today</span></div>
+    <p class="desc" style="margin:0">Share to more places, preview every post on a phone before it goes out, schedule sends, and check out right in the app.</p>
+  </div>
+
+  <div class="sec"><h2>Information</h2></div>
+  <dl class="info">
+    <div><dt>Seller</dt><dd>Legacy Network</dd></div>
+    <div><dt>Category</dt><dd>Business</dd></div>
+    <div><dt>Compatibility</dt><dd>iPhone</dd></div>
+    <div><dt>Age Rating</dt><dd>4+</dd></div>
+    <div><dt>Price</dt><dd>Free</dd></div>
+  </dl>
+  <p class="foot">Design mockup only. This is not a live App Store listing.</p>
+</main>
+</body>
+</html>
