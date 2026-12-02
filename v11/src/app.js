@@ -118,20 +118,43 @@
   var DM = [{ k: 'sms', n: 'Text', c: '#34C759' }, { k: 'whatsapp', n: 'WhatsApp', c: '#25D366' }, { k: 'line', n: 'LINE', c: '#06C755' }, { k: 'email', n: 'Email', c: '#3171CC' }];
   var SOC = [{ k: 'instagram', n: 'Instagram', c: '#D62976' }, { k: 'facebook', n: 'Facebook', c: '#1877F2' }, { k: 'tiktok', n: 'TikTok', c: '#111' }];
   var PN = { sms: 'Text', whatsapp: 'WhatsApp', line: 'LINE', email: 'Email', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
-  var D = { step: 0, name: '', contact: '', method: 'sms', social: [], sel: [], tab: 'bfun', msg: '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: null };
-  function resetDraft() { D = { step: 0, name: '', contact: '', method: 'sms', social: [], sel: [], tab: 'bfun', msg: '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: null }; }
+  var D = { step: 0, aud: 'older', cult: 'us', name: '', contact: '', method: 'sms', social: [], sel: [], tab: 'bfun', msg: '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: null };
+  function resetDraft() { D = { step: 0, aud: 'older', cult: 'us', name: '', contact: '', method: 'sms', social: [], sel: [], tab: 'bfun', msg: '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: null }; }
   function ytId(u) { var m = String(u || '').trim().match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#].*)?$/); return m ? m[1] : ''; }
   function shareByHash(h) { for (var i = 0; i < S.shares.length; i++) if (S.shares[i].hash === h) return S.shares[i]; return null; }
   function advance(h, st) { var s = shareByHash(h); if (s && (s.stage || 0) < st) { s.stage = st; save(); } }
   function inviteUrl(h) { return location.origin + '/i/' + h; }
+  /* audience: age group + culture/language, in market order (US, UK, Sweden, Denmark, Japan, Spanish-speaking US) */
+  var AUD = [{ k: 'older', n: 'Older', d: 'Calm, plain, no pressure' }, { k: 'younger', n: 'Younger', d: 'Quick, upbeat, social' }];
+  var CULT = [
+    { k: 'us', n: 'United States', l: 'English' }, { k: 'uk', n: 'United Kingdom', l: 'English (UK)' },
+    { k: 'se', n: 'Sweden', l: 'Svenska' }, { k: 'dk', n: 'Denmark', l: 'Dansk' },
+    { k: 'jp', n: 'Japan', l: '日本語' }, { k: 'es', n: 'Spanish-speaking US', l: 'Español' }
+  ];
+  var TPL = {
+    us: { older: ['Hi {f}, I came across this and thought of you. When you have a quiet minute, take a look at {w}. No pressure at all.', 'Feeling better starts with one small step. {w}'],
+          younger: ['Hey {f}! Saw this and thought of you 👀 Check out {w}, it takes two minutes.', '{w} changed my routine 🙌'] },
+    uk: { older: ['Hello {f}, I came across this and thought of you. Have a look at {w} when you have a spare moment. No pressure at all.', 'Feeling better starts with one small step. {w}'],
+          younger: ['Hiya {f}! Saw this and thought of you. Have a look at {w}, it only takes a couple of minutes.', '{w} has changed my routine 🙌'] },
+    se: { older: ['Hej {f}! Jag såg det här och tänkte på dig. Ta en titt på {w} när du har en lugn stund. Ingen press alls.', 'Att må bättre börjar med ett litet steg. {w}'],
+          younger: ['Hej {f}! Såg det här och kom att tänka på dig 👀 Kolla in {w}, det tar bara två minuter.', '{w} har förändrat min vardag 🙌'] },
+    dk: { older: ['Hej {f}! Jeg så det her og tænkte på dig. Tag et kig på {w}, når du har et roligt øjeblik. Helt uden pres.', 'At få det bedre starter med ét lille skridt. {w}'],
+          younger: ['Hej {f}! Så det her og tænkte på dig 👀 Tjek {w} ud, det tager kun to minutter.', '{w} har ændret min hverdag 🙌'] },
+    jp: { older: ['{f}さん、こんにちは。これを見て{f}さんのことを思い出しました。お時間のあるときに「{w}」をご覧ください。', '体調を整える第一歩は、ほんの小さなことから。「{w}」'],
+          younger: ['{f}さん、これ見て思い出したよ！👀「{w}」チェックしてみて。2分で見られるよ。', '「{w}」で毎日が変わった🙌'] },
+    es: { older: ['Hola {f}, vi esto y pensé en ti. Cuando tengas un momento tranquilo, échale un vistazo a {w}. Sin ningún compromiso.', 'Sentirse mejor empieza con un pequeño paso. {w}'],
+          younger: ['¡Hola {f}! Vi esto y pensé en ti 👀 Mira {w}, solo toma dos minutos.', '{w} cambió mi rutina 🙌'] }
+  };
   function defaultCap(p) {
-    var first = (D.name || '').split(' ')[0] || 'there', ts = D.sel.map(function (id) { return item(id).t; });
+    var first = (D.name || '').split(' ')[0] || (D.cult === 'jp' ? '' : 'there'), ts = D.sel.map(function (id) { return item(id).t; });
     var what = ts.length > 1 ? ts.slice(0, -1).join(', ') + ' and ' + ts[ts.length - 1] : ts[0], link = inviteUrl(D.hash);
-    var note = D.msg || ('Hey ' + first + ', I thought of you when I saw this. Take a look at ' + what + ' when you have a minute.');
+    var t = (TPL[D.cult] || TPL.us)[D.aud === 'younger' ? 'younger' : 'older'];
+    var fill = function (x) { return x.replace(/\{f\}/g, first).replace(/\{w\}/g, what); };
+    var note = D.msg || fill(t[0]), post = fill(t[1]), young = D.aud === 'younger';
     if (p === 'email') return note + '\n\n' + link + '\n\n— ' + ME.name;
-    if (p === 'instagram') return 'Feeling better starts with one small step. ' + what + ' — link in bio. #LegacyNetwork #EliteHealth';
-    if (p === 'facebook') return 'I have been loving ' + what + ' from Legacy Network. If you want to feel your best, take a look: ' + link;
-    if (p === 'tiktok') return what + ' changed my routine 🙌 #LegacyNetwork #EliteHealth';
+    if (p === 'instagram') return post + (young ? ' #LegacyNetwork #EliteHealth' : '') + '\n🔗 link in bio';
+    if (p === 'facebook') return post + '\n' + link;
+    if (p === 'tiktok') return post + ' #LegacyNetwork' + (young ? ' #EliteHealth' : '');
     return note + '\n' + link;
   }
 
@@ -248,6 +271,8 @@
     } else if (st === 1) {
       var lab = { sms: 'Phone', whatsapp: 'WhatsApp number', line: 'LINE ID or phone', email: 'Email address' }[D.method];
       body = pageH('Share', 'Who is it <em>for?</em>') + bar +
+        '<div class="field"><span>Their age group</span><div class="plats">' + AUD.map(function (a) { return '<button class="plat" data-act="aud" data-k="' + a.k + '" aria-pressed="' + (D.aud === a.k) + '" title="' + a.d + '">' + a.n + '</button>'; }).join('') + '</div></div>' +
+        '<label class="field"><span>Their culture and language</span><select id="f-cult">' + CULT.map(function (c) { return '<option value="' + c.k + '"' + (D.cult === c.k ? ' selected' : '') + '>' + c.n + ' · ' + c.l + '</option>'; }).join('') + '</select></label>' +
         '<label class="field"><span>Their name</span><input id="f-name" value="' + esc(D.name) + '" placeholder="Name" autocomplete="off"></label>' +
         '<div class="field"><span>Send it by</span><div class="plats">' + DM.map(function (p) { return '<button class="plat" data-act="method" data-k="' + p.k + '" aria-pressed="' + (D.method === p.k) + '"><span class="dot" style="background:' + p.c + '"></span>' + p.n + '</button>'; }).join('') + '</div></div>' +
         '<label class="field"><span>' + lab + '</span><input id="f-contact" value="' + esc(D.contact) + '" placeholder="' + (D.method === 'email' ? 'name@example.com' : D.method === 'line' ? 'LINE ID or phone' : '000 000 0000') + '" inputmode="' + (D.method === 'email' ? 'email' : D.method === 'line' ? 'text' : 'tel') + '" autocomplete="off"></label>' +
@@ -294,6 +319,18 @@
   function closeSheet() { $$('.sheet-bg').forEach(function (x) { x.remove(); }); }
 
   /* ---------- views: grow ---------- */
+  function calendar() {
+    var days = [], now = new Date(); now.setHours(0, 0, 0, 0);
+    for (var i = 0; i < 14; i++) days.push(new Date(now.getTime() + i * 864e5));
+    var up = S.shares.filter(function (s) { return s.at && s.at >= now.getTime(); });
+    var cells = days.map(function (d) {
+      var e = d.getTime() + 864e5, items = up.filter(function (s) { return s.at >= d.getTime() && s.at < e; });
+      return '<div class="cal-d' + (items.length ? ' has' : '') + '"><small>' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + '</small><b>' + d.getDate() + '</b>' +
+        items.map(function (s) { var t = new Date(s.at), h = t.getHours(); return '<a href="/i/' + s.hash + '" data-go class="cal-i">' + ((h % 12) || 12) + ':' + ('0' + t.getMinutes()).slice(-2) + (h < 12 ? 'a' : 'p') + ' ' + esc(s.name.split(' ')[0]) + '</a>'; }).join('') + '</div>';
+    }).join('');
+    return '<section class="chapter">' + ch('Posting calendar', up.length ? up.length + ' scheduled' : 'Nothing scheduled yet') + '<div class="cal">' + cells + '</div>' +
+      (up.length ? '' : '<p class="note" style="text-align:center">Pick “Schedule it” when you share and it shows up here.</p>') + '</section>';
+  }
   function vGrow() {
     var rows = S.shares.map(function (s) { return { name: s.name, contact: s.contact, date: s.date, stage: s.stage || 0, hash: s.hash, sched: s.scheduled, plats: s.platforms }; }).concat(SAMPLE_INVITES);
     var body = pageH('Grow', 'Who you’ve <em>invited.</em>', 'See how far each person has gotten.') +
@@ -301,7 +338,7 @@
         return '<div class="li" style="align-items:flex-start"><span class="ic">' + I.user + '</span><span class="tx">' + (r.hash ? '<a href="/i/' + r.hash + '" data-go><b style="color:var(--blue)">' + esc(r.name) + '</b></a>' : '<b>' + esc(r.name) + '</b>') +
           '<span>' + esc(r.contact) + ' · ' + esc(r.date) + (r.plats ? ' · ' + r.plats.map(function (p) { return PN[p]; }).join(', ') : '') + '</span><div class="trk"><i style="width:' + [4, 33, 66, 100][r.stage] + '%"></i></div><div class="stage">' + (r.sched && r.stage === 0 ? 'Scheduled for ' + esc(r.sched) : STAGES[r.stage]) + '</div></span>' +
           '<button class="btn ghost sm" data-act="resend" data-k="' + esc(r.name) + '">Resend</button></div>';
-      }).join('') + '</div>' +
+      }).join('') + '</div>' + calendar() +
       '<section class="chapter">' + ch('Levels', 'Your path') + '<div class="list">' + LEVELS.slice(0, 6).map(function (l, i) { return '<div class="li"><span class="num' + (i === 0 ? '' : '') + '">' + (i === 0 ? 'T' : i) + '</span><span class="tx"><b>' + l + (i === 0 ? ' <span class="tag">You are here</span>' : '') + '</b><span>' + LEVEL_REQ[i] + '</span></span></div>'; }).join('') +
       '<a class="li" href="/grow/levels" data-go><span class="ic">' + I.trophy + '</span><span class="tx"><b>See all 13 levels</b></span>' + I.chev + '</a></div></section>';
     return shell('grow', 'Grow', body);
@@ -516,6 +553,8 @@
     else if (act === 'tab') { D.tab = k; render(); }
     else if (act === 'pick') { var id = +b.getAttribute('data-id'), ix = D.sel.indexOf(id); if (ix > -1) D.sel.splice(ix, 1); else D.sel.push(id); render(); }
     else if (act === 'step') { readDraft(); if (+k === 3 && D.step === 2 && !D.date) { var t = new Date(Date.now() + 864e5); D.date = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); } D.step = +k; render(); window.scrollTo(0, 0); }
+    else if (act === 'aud') { readDraft(); D.aud = k; render(); }
+    else if (act === 'cult') { readDraft(); D.cult = k; render(); }
     else if (act === 'method') { readDraft(); D.method = k; D.contact = ''; render(); }
     else if (act === 'soc') { readDraft(); var si = D.social.indexOf(k); if (si > -1) D.social.splice(si, 1); else D.social.push(k); render(); }
     else if (act === 'toPreview') {
@@ -531,10 +570,10 @@
     else if (act === 'pv') { D.pvTab = k; render(); }
     else if (act === 'when') { readDraft(); D.when = k; if (k === 'later' && !D.date) { var tm = new Date(Date.now() + 864e5); D.date = tm.getFullYear() + '-' + ('0' + (tm.getMonth() + 1)).slice(-2) + '-' + ('0' + tm.getDate()).slice(-2); } render(); }
     else if (act === 'send') {
-      readDraft(); var sched = '';
-      if (D.when === 'later') { var pt = D.date.split('-'), w = new Date(+pt[0], +pt[1] - 1, +pt[2], Math.floor(D.time / 60), D.time % 60); if (!D.date || w < new Date()) return toast('Pick a time in the future.'); var hh2 = w.getHours(); sched = (w.getMonth() + 1) + '/' + w.getDate() + ' at ' + ((hh2 % 12) || 12) + ':' + ('0' + w.getMinutes()).slice(-2) + ' ' + (hh2 < 12 ? 'AM' : 'PM'); }
+      readDraft(); var sched = '', w = null;
+      if (D.when === 'later') { var pt = D.date.split('-'); w = new Date(+pt[0], +pt[1] - 1, +pt[2], Math.floor(D.time / 60), D.time % 60); if (!D.date || w < new Date()) return toast('Pick a time in the future.'); var hh2 = w.getHours(); sched = (w.getMonth() + 1) + '/' + w.getDate() + ' at ' + ((hh2 % 12) || 12) + ':' + ('0' + w.getMinutes()).slice(-2) + ' ' + (hh2 < 12 ? 'AM' : 'PM'); }
       var contact = D.contact; if (D.method === 'sms' || D.method === 'whatsapp') { var dg = contact.replace(/\D/g, '').slice(-10); contact = '+1 (' + dg.slice(0, 3) + ') ' + dg.slice(3, 6) + '-' + dg.slice(6); }
-      var s = { hash: D.hash, name: D.name, contact: contact, platforms: [D.method].concat(D.social), captions: D.cap, items: D.sel.slice(), message: D.msg.slice(0, 1000), video: D.video, scheduled: sched, date: today(), ts: Date.now(), stage: 0 };
+      var s = { hash: D.hash, name: D.name, contact: contact, platforms: [D.method].concat(D.social), captions: D.cap, items: D.sel.slice(), message: D.msg.slice(0, 1000), video: D.video, scheduled: sched, at: D.when === 'later' ? w.getTime() : 0, aud: D.aud, cult: D.cult, date: today(), ts: Date.now(), stage: 0 };
       busy(2, sched ? 'Scheduling…' : 'Sending…', 'Getting each platform ready', 900, function () { S.shares.unshift(s); save(); resetDraft(); render(); sentSheet(s); });
     }
     else if (act === 'copy') { var tx = $('#lk').textContent; var done = function () { toast('Link copied'); }; if (navigator.clipboard) navigator.clipboard.writeText(tx).then(done, done); else done(); }
@@ -575,6 +614,7 @@
     var n = v('f-name'); if (n !== null) D.name = n;
     var c = v('f-contact'); if (c !== null) D.contact = c;
     var m = $('#f-msg'); if (m) D.msg = m.value.trim();
+    var cu = $('#f-cult'); if (cu) D.cult = cu.value;
     var vd = v('f-video'); if (vd !== null) D.video = vd;
     var dt = v('f-date'); if (dt !== null) D.date = dt;
     var tm = $('#f-time'); if (tm) D.time = +tm.value;
