@@ -148,7 +148,7 @@ jobs:
           p8=open(os.path.expanduser(f"~/private_keys/AuthKey_{kid}.p8")).read()
           now=int(time.time())
           tok=jwt.encode({"iss":iss,"iat":now,"exp":now+600,"aud":"appstoreconnect-v1"},p8,algorithm="ES256",headers={"kid":kid})
-          req=urllib.request.Request("https://api.appstoreconnect.apple.com/v1/builds?filter[bundleId]=com.connor.legacyv11&limit=5",headers={"Authorization":f"Bearer {tok}"})
+          req=urllib.request.Request("https://api.appstoreconnect.apple.com/v1/builds?filter[app]=6841757211&limit=5",headers={"Authorization":f"Bearer {tok}"})
           d=json.load(urllib.request.urlopen(req))
           builds=[b["attributes"].get("version") for b in d.get("data",[])]
           print("recent builds at Apple:", builds)
