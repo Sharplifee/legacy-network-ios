@@ -227,6 +227,7 @@
     ['What should I do first today?', 'Start with move one: it takes about {m} minutes and unlocks the next session. Then reply to the person who just opened your invite while it’s fresh.'],
     ['What do I send someone who wants more energy?', 'Send the Energy product video from the library with a short personal line, like “You mentioned being wiped out by 3. This is what helped me.” Share builds it for you.']
   ];
+  function ehcCur() { var d = S.ehcDay || 9; if (S.ehcLast && S.ehcLast !== dayKey()) d = Math.min(21, d + 1); return d; }
   function ehcNext(d) {
     for (var i = 1; i < EHC.length; i++) { var m = EHC[i].match(/Day (\d+):\s*(.*)/); if (m && +m[1] > d) return 'Next milestone: Day ' + m[1] + ', ' + m[2].replace(/[^\x20-\x7E\u2019]/g, '').trim(); }
     return 'You finished the challenge.';
@@ -246,7 +247,7 @@
     ];
     var done = MOVES.filter(function (m) { return mv[m.k]; }).length, C = 2 * Math.PI * 52, off = C * (1 - done / 3);
     var streak = (S.streak || 6), cv = 1140, goal = 1500, cvp = Math.round(cv / goal * 100);
-    var ehc = Math.min(21, S.ehcDay || 9), ehcToday = S.ehcLast === dayKey();
+    var ehc = ehcCur(), ehcToday = S.ehcLast === dayKey();
     var spark = [12, 18, 9, 26, 22, 31, 38], mx = Math.max.apply(null, spark);
     var pts = spark.map(function (v, i) { return (i * (120 / (spark.length - 1))).toFixed(1) + ',' + (34 - v / mx * 30).toFixed(1); }).join(' ');
     var ans = askI > -1 ? ASKS[askI][1].replace('{m}', s.min) : '';
@@ -682,7 +683,7 @@
     else if (act === 'mode') { S.mode = k; save(); go(k === 'admin' ? '/admin/campaigns' : '/today'); }
     else if (act === 'plan') { toast('Demo: plan changes are made on the live app.'); }
     else if (act === 'move') { S.moves = S.moves || {}; var dk = dayKey(); S.moves[dk] = S.moves[dk] || {}; S.moves[dk][k] = !S.moves[dk][k]; save(); render(); if (S.moves[dk][k]) toast('Nice. One more down.'); }
-    else if (act === 'ehc') { if (S.ehcLast !== dayKey()) { S.ehcLast = dayKey(); S.ehcDay = Math.min(21, (S.ehcDay || 9)); save(); render(); toast('Checked in for day ' + S.ehcDay + '.'); } }
+    else if (act === 'ehc') { if (S.ehcLast !== dayKey()) { S.ehcDay = ehcCur(); S.ehcLast = dayKey(); save(); render(); toast('Checked in for day ' + S.ehcDay + '.'); } }
     else if (act === 'ask') { askI = askI === +k ? -1 : +k; render(); }
     else if (act === 'demo') { toast(k); }
     else if (act === 'logout') { setAuthed(false); S.mode = 'dist'; save(); go('/login'); }
