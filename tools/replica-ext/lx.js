@@ -488,7 +488,10 @@
     [m].concat(pick.social).forEach(function(p){ pick.cap[p] = defaultCap(p, name, msg, link); });
     var tm = new Date(Date.now() + 864e5); document.getElementById('lx-wdate').value = tm.getFullYear() + '-' + ('0' + (tm.getMonth() + 1)).slice(-2) + '-' + ('0' + tm.getDate()).slice(-2);
     document.getElementById('lx-wtime').value = '540';
-    rPreview(); document.getElementById('lx-pv').classList.add('show');
+    document.getElementById('lx-pvtabs').innerHTML = ''; document.getElementById('lx-cap').value = '';
+    document.getElementById('lx-phone').innerHTML = '<div class="lx-prep">' + (window.LXL ? window.LXL.row(1, 'Preparing your posts…', 'Building a version for each platform', 34) : 'Preparing…') + '</div>';
+    document.getElementById('lx-pv').classList.add('show');
+    setTimeout(function(){ if (pend) rPreview(); }, 900);
   }
   function finishSend(){
     var m = pick.method || 'sms', plats = [m].concat(pick.social), sched = '';

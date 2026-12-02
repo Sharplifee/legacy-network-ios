@@ -9,7 +9,7 @@ EXT = pathlib.Path(__file__).resolve().parent
 
 s = HTML.read_text(encoding='utf-8')
 css = (EXT / 'lx.css').read_text(encoding='utf-8')
-js = (EXT / 'lx.js').read_text(encoding='utf-8')
+js = (EXT / 'loaders.js').read_text(encoding='utf-8') + '\n' + (EXT / 'lx.js').read_text(encoding='utf-8')
 
 # 1. strip any previous injection
 s = re.sub(r'<style id="lx-css">.*?</style>', '', s, flags=re.S)

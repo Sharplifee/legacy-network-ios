@@ -225,3 +225,4 @@ body.lr-public #app{background:#f4f5f7}
 .lx-ph-ttside{position:absolute;right:10px;bottom:90px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px;z-index:2}
 .lx-ph-ttside small{font-size:9px;margin-bottom:8px}
 .lx-ph-ttcap{position:absolute;left:10px;right:50px;bottom:14px;font-size:11px;line-height:15px;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.lx-prep{height:550px;display:flex;align-items:center;justify-content:center}
