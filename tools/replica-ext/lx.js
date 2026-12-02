@@ -634,9 +634,10 @@
     if ((t = e.target.closest('[data-lx-sample]'))){ fillSample(t.closest('.view')); return; }
     if ((t = e.target.closest('[data-lx-place]'))){
       var root = t.closest('.view'); if (!validatePay(root)){ toast('Please fix the highlighted fields.'); return; }
-      var auto = root.querySelector('#lx-auto').checked; wipeCard(root);
+      var auto = root.querySelector('#lx-auto').checked, kind = t.getAttribute('data-lx-place'); wipeCard(root);
+      var run = function(){
       var no = orderNo();
-      if (t.getAttribute('data-lx-place') === 'cart'){
+      if (kind === 'cart'){
         var lines = cartLines(), tt = totals(lines);
         load().orders.unshift({no:no, total:tt.total, items:lines, autoship:auto, ts:Date.now()}); mem.cart = []; save(); syncCartIcons();
         var cxx = cartCtx(cur.p.h); if (cxx && cxx.share) advance(cxx.share, 3);
@@ -648,6 +649,8 @@
         advance(bh, 3);
         nav('x-bd', {h:bh, step:'success'});
       }
+      };
+      if (window.LXL) window.LXL.busy(4, kind === 'cart' ? 'Processing your order…' : 'Setting up your membership…', 'This only takes a moment', 1300, run); else run();
       return; }
     if ((t = e.target.closest('[data-lx-shop]'))){ var cx2 = cartCtx(cur.p && cur.p.h); if (document.body.classList.contains('lr-public')) nav('x-gstore', {h:(cx2 && cx2.from) || (cur.p && cur.p.h) || rid(12)}); else window.LN.go('store'); return; }
     if ((t = e.target.closest('[data-lx-open]'))){ nav('x-funnel', {pid:+t.getAttribute('data-lx-open'), h:cur.p.h}); return; }
@@ -680,7 +683,7 @@
     if ((t = e.target.closest('[data-lx-pvtab]'))){ pend.tab = t.getAttribute('data-lx-pvtab'); rPreview(); return; }
     if ((t = e.target.closest('[data-lx-when]'))){ pick.when = t.getAttribute('data-lx-when'); rPreview(); return; }
     if ((t = e.target.closest('[data-lx-pvclose]'))){ document.getElementById('lx-pv').classList.remove('show'); return; }
-    if ((t = e.target.closest('[data-lx-confirm]'))){ finishSend(); return; }
+    if ((t = e.target.closest('[data-lx-confirm]'))){ var later = pick.when === 'later'; if (window.LXL) window.LXL.busy(2, later ? 'Scheduling…' : 'Sending…', 'Getting each platform ready', 900, finishSend); else finishSend(); return; }
     if ((t = e.target.closest('[data-lx-send]'))){ doSend(); return; }
     if ((t = e.target.closest('[data-lx-pick]'))){ rPicker(); document.getElementById('lx-sheet').classList.add('show'); return; }
     if ((t = e.target.closest('[data-lx-sheetclose]'))){ document.getElementById('lx-sheet').classList.remove('show'); syncShare(); return; }

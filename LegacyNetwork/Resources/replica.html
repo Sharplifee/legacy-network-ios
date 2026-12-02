@@ -1308,10 +1308,23 @@ body.lr-public #app{background:#f4f5f7}
     '.lxl-row{display:inline-flex;align-items:center;gap:10px;font-family:"Open Sans",-apple-system,sans-serif}' +
     '.lxl-row b{display:block;font-size:13px;font-weight:600}.lxl-row small{display:block;font-size:11px;color:#8a8d91}';
   if (!document.getElementById('lxl-css')){ var st = document.createElement('style'); st.id = 'lxl-css'; st.textContent = CSS; document.head.appendChild(st); }
+  CSS += '.lxl-busy{position:fixed;inset:0;z-index:2500;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}.lxl-busy.on{opacity:1}' +
+    '.lxl-busy .lxl-row b{font-size:15px;color:#212529}.lxl-busy .lxl-row small{font-size:12px}' +
+    '#splash .lxl{color:#fff;display:block}';
+  if (document.getElementById('lxl-css')) document.getElementById('lxl-css').textContent = CSS;
   window.LXL = {
     svg: function(v, size){ v = (v >= 1 && v <= 4) ? v : 1; return build(v, size || 28); },
+    busy: function(v, title, sub, ms, done){
+      var d = document.createElement('div'); d.className = 'lxl-busy'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
+      d.innerHTML = window.LXL.row(v, title, sub, 46); document.body.appendChild(d);
+      requestAnimationFrame(function(){ d.classList.add('on'); });
+      setTimeout(function(){ d.classList.remove('on'); setTimeout(function(){ d.remove(); }, 160); if (done) done(); }, ms || 900);
+    },
     row: function(v, title, sub, size){ return '<span class="lxl-row">' + window.LXL.svg(v, size) + '<span><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span></span>'; }
   };
+  /* launch screen: the logo builds itself in */
+  var sp = document.getElementById('splash'), im = sp && sp.querySelector('img');
+  if (im){ var w = document.createElement('div'); w.innerHTML = build(3, 128); im.replaceWith(w.firstChild); }
 })();
 
 /* LX add-on for the Legacy replica.
@@ -1950,9 +1963,10 @@ body.lr-public #app{background:#f4f5f7}
     if ((t = e.target.closest('[data-lx-sample]'))){ fillSample(t.closest('.view')); return; }
     if ((t = e.target.closest('[data-lx-place]'))){
       var root = t.closest('.view'); if (!validatePay(root)){ toast('Please fix the highlighted fields.'); return; }
-      var auto = root.querySelector('#lx-auto').checked; wipeCard(root);
+      var auto = root.querySelector('#lx-auto').checked, kind = t.getAttribute('data-lx-place'); wipeCard(root);
+      var run = function(){
       var no = orderNo();
-      if (t.getAttribute('data-lx-place') === 'cart'){
+      if (kind === 'cart'){
         var lines = cartLines(), tt = totals(lines);
         load().orders.unshift({no:no, total:tt.total, items:lines, autoship:auto, ts:Date.now()}); mem.cart = []; save(); syncCartIcons();
         var cxx = cartCtx(cur.p.h); if (cxx && cxx.share) advance(cxx.share, 3);
@@ -1964,6 +1978,8 @@ body.lr-public #app{background:#f4f5f7}
         advance(bh, 3);
         nav('x-bd', {h:bh, step:'success'});
       }
+      };
+      if (window.LXL) window.LXL.busy(4, kind === 'cart' ? 'Processing your order…' : 'Setting up your membership…', 'This only takes a moment', 1300, run); else run();
       return; }
     if ((t = e.target.closest('[data-lx-shop]'))){ var cx2 = cartCtx(cur.p && cur.p.h); if (document.body.classList.contains('lr-public')) nav('x-gstore', {h:(cx2 && cx2.from) || (cur.p && cur.p.h) || rid(12)}); else window.LN.go('store'); return; }
     if ((t = e.target.closest('[data-lx-open]'))){ nav('x-funnel', {pid:+t.getAttribute('data-lx-open'), h:cur.p.h}); return; }
@@ -1996,7 +2012,7 @@ body.lr-public #app{background:#f4f5f7}
     if ((t = e.target.closest('[data-lx-pvtab]'))){ pend.tab = t.getAttribute('data-lx-pvtab'); rPreview(); return; }
     if ((t = e.target.closest('[data-lx-when]'))){ pick.when = t.getAttribute('data-lx-when'); rPreview(); return; }
     if ((t = e.target.closest('[data-lx-pvclose]'))){ document.getElementById('lx-pv').classList.remove('show'); return; }
-    if ((t = e.target.closest('[data-lx-confirm]'))){ finishSend(); return; }
+    if ((t = e.target.closest('[data-lx-confirm]'))){ var later = pick.when === 'later'; if (window.LXL) window.LXL.busy(2, later ? 'Scheduling…' : 'Sending…', 'Getting each platform ready', 900, finishSend); else finishSend(); return; }
     if ((t = e.target.closest('[data-lx-send]'))){ doSend(); return; }
     if ((t = e.target.closest('[data-lx-pick]'))){ rPicker(); document.getElementById('lx-sheet').classList.add('show'); return; }
     if ((t = e.target.closest('[data-lx-sheetclose]'))){ document.getElementById('lx-sheet').classList.remove('show'); syncShare(); return; }

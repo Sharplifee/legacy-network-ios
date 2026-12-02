@@ -22,8 +22,21 @@
     '.lxl-row{display:inline-flex;align-items:center;gap:10px;font-family:"Open Sans",-apple-system,sans-serif}' +
     '.lxl-row b{display:block;font-size:13px;font-weight:600}.lxl-row small{display:block;font-size:11px;color:#8a8d91}';
   if (!document.getElementById('lxl-css')){ var st = document.createElement('style'); st.id = 'lxl-css'; st.textContent = CSS; document.head.appendChild(st); }
+  CSS += '.lxl-busy{position:fixed;inset:0;z-index:2500;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}.lxl-busy.on{opacity:1}' +
+    '.lxl-busy .lxl-row b{font-size:15px;color:#212529}.lxl-busy .lxl-row small{font-size:12px}' +
+    '#splash .lxl{color:#fff;display:block}';
+  if (document.getElementById('lxl-css')) document.getElementById('lxl-css').textContent = CSS;
   window.LXL = {
     svg: function(v, size){ v = (v >= 1 && v <= 4) ? v : 1; return build(v, size || 28); },
+    busy: function(v, title, sub, ms, done){
+      var d = document.createElement('div'); d.className = 'lxl-busy'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
+      d.innerHTML = window.LXL.row(v, title, sub, 46); document.body.appendChild(d);
+      requestAnimationFrame(function(){ d.classList.add('on'); });
+      setTimeout(function(){ d.classList.remove('on'); setTimeout(function(){ d.remove(); }, 160); if (done) done(); }, ms || 900);
+    },
     row: function(v, title, sub, size){ return '<span class="lxl-row">' + window.LXL.svg(v, size) + '<span><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span></span>'; }
   };
+  /* launch screen: the logo builds itself in */
+  var sp = document.getElementById('splash'), im = sp && sp.querySelector('img');
+  if (im){ var w = document.createElement('div'); w.innerHTML = build(3, 128); im.replaceWith(w.firstChild); }
 })();
