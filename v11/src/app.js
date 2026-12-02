@@ -220,18 +220,73 @@
   /* ---------- views: today ---------- */
   function nextSession() { for (var i = 0; i < SESSIONS.length; i++) { var s = SESSIONS[i], d = doneCount(i); if (d < s.lessons.length) return i; } return SESSIONS.length - 1; }
   function doneCount(i) { return SESSIONS[i].lessons.filter(function (l, j) { return S.done[i + '.' + j]; }).length; }
+  function dayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  var askI = -1;
+  var ASKS = [
+    ['How close am I to Bronze?', 'You’re at 1,140 of 1,500 CV, so 360 to go. One customer on a monthly pack usually covers most of that. Your warmest person right now is at the top of “Ready for you.”'],
+    ['What should I do first today?', 'Start with move one: it takes about {m} minutes and unlocks the next session. Then reply to the person who just opened your invite while it’s fresh.'],
+    ['What do I send someone who wants more energy?', 'Send the Energy product video from the library with a short personal line, like “You mentioned being wiped out by 3. This is what helped me.” Share builds it for you.']
+  ];
+  function ehcNext(d) {
+    for (var i = 1; i < EHC.length; i++) { var m = EHC[i].match(/Day (\d+):\s*(.*)/); if (m && +m[1] > d) return 'Next milestone: Day ' + m[1] + ', ' + m[2].replace(/[^\x20-\x7E\u2019]/g, '').trim(); }
+    return 'You finished the challenge.';
+  }
   function vToday() {
     var h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
     var ni = nextSession(), s = SESSIONS[ni], dc = doneCount(ni), pct = Math.round(dc / s.lessons.length * 100);
     var inv = S.shares.length, opened = S.shares.filter(function (x) { return (x.stage || 0) >= 1; }).length;
-    var body = pageH(greet + ', ' + ME.first, 'One small step <em>today.</em>') +
-      '<a class="hero-card" href="/learn/' + ni + '" data-go style="display:block">' + (window.LXL ? '<span class="hero-globe">' + LXL.svg(1, 170) + '</span>' : '') +
-      '<img class="hero-art" src="' + s.img + '" alt=""><span class="eyebrow light"><i>01</i>Your next step</span><h2>' + esc(s.label) + '</h2><p>' + s.lessons.length + ' lessons · ' + s.min + ' minutes</p>' +
-      '<div class="bar"><i style="width:' + pct + '%"></i></div><div class="row"><span>' + dc + ' of ' + s.lessons.length + ' done</span><b style="color:#fff">' + (dc ? 'Continue' : 'Begin') + ' →</b></div></a>' +
-      '<section class="chapter">' + ch('02', 'Share something') +
-      '<a class="list" href="/share" data-go style="display:block"><div class="li"><span class="ic">' + I.share + '</span><span class="tx"><b>Send someone a personal invite</b><span>Pick from the library, preview it, send it.</span></span>' + I.chev + '</div></a></section>' +
-      '<section class="chapter">' + ch('03', 'This month') + '<div class="grid2"><div class="stat"><small>Earned</small><b>$57.25</b></div><div class="stat"><small>Invites sent</small><b>' + inv + '</b></div><div class="stat"><small>Opened</small><b>' + opened + '</b></div><div class="stat"><small>Your level</small><b style="font-size:1.15rem;margin-top:.5rem">Training</b></div></div></section>' +
-      '<section class="chapter">' + ch('04', 'Coming up') + '<div class="list"><a class="li" href="/learn/events" data-go><span class="pthumb"><img src="' + EVENTS[0].img + '" alt=""></span><span class="tx"><b>' + esc(EVENTS[0].t) + '</b><span>' + EVENTS[0].d + ' · ' + EVENTS[0].at + '</span></span>' + I.chev + '</a></div></section>';
+    var people = S.shares.filter(function (x) { return (x.stage || 0) >= 1; }).map(function (x) { return { name: x.name, stage: x.stage, date: x.date, real: 1 }; })
+      .concat(SAMPLE_INVITES).sort(function (a, b) { return b.stage - a.stage; }).slice(0, 4);
+    var hot = people[0];
+    var mv = (S.moves && S.moves[dayKey()]) || {};
+    var MOVES = [
+      { k: 'learn', tag: 'Training · ' + s.min + ' min', tone: 'blue', t: (dc ? 'Finish ' : 'Start ') + s.label, why: 'Your next session. ' + dc + ' of ' + s.lessons.length + ' lessons done.', href: '/learn/' + ni, cta: dc ? 'Continue' : 'Begin' },
+      { k: 'follow', tag: 'Ready now', tone: 'hot', t: 'Follow up with ' + hot.name, why: STAGES[hot.stage] + ' on ' + hot.date + '. Reach out while it’s fresh.', href: '/grow', cta: 'Open' },
+      { k: 'share', tag: 'Two minutes', tone: 'gold', t: 'Invite one new person', why: 'Pick what they care about and we write the message in your voice.', href: '/share', cta: 'Share' }
+    ];
+    var done = MOVES.filter(function (m) { return mv[m.k]; }).length, C = 2 * Math.PI * 52, off = C * (1 - done / 3);
+    var streak = (S.streak || 6), cv = 1140, goal = 1500, cvp = Math.round(cv / goal * 100);
+    var ehc = Math.min(21, S.ehcDay || 9), ehcToday = S.ehcLast === dayKey();
+    var spark = [12, 18, 9, 26, 22, 31, 38], mx = Math.max.apply(null, spark);
+    var pts = spark.map(function (v, i) { return (i * (120 / (spark.length - 1))).toFixed(1) + ',' + (34 - v / mx * 30).toFixed(1); }).join(' ');
+    var ans = askI > -1 ? ASKS[askI][1].replace('{m}', s.min) : '';
+
+    var hero = '<section class="td-hero">' + (window.LXL ? '<span class="td-globe" aria-hidden="true">' + LXL.svg(1, 260) + '</span>' : '') +
+      '<div class="td-hero-tx"><span class="eyebrow light">' + greet + ', ' + esc(ME.first) + '</span>' +
+      '<h1>' + (done === 3 ? 'All three done. <em>That’s a win.</em>' : (3 - done) + (3 - done === 1 ? ' move' : ' moves') + ' and you’re <em>done today.</em>') + '</h1>' +
+      '<div class="td-chips"><span class="td-chip fire">' + I.trophy + streak + '-day streak</span><span class="td-chip">' + I.cal + 'Day ' + ehc + ' of 21</span></div>' +
+      '<div class="td-rank"><div class="td-rank-h"><span>Star → Bronze</span><b>' + (goal - cv).toLocaleString() + ' CV to go</b></div><div class="td-rank-bar"><i style="width:' + cvp + '%"></i></div><small>' + cv.toLocaleString() + ' of ' + goal.toLocaleString() + ' CV this month</small></div></div>' +
+      '<div class="td-ring" role="img" aria-label="' + done + ' of 3 moves done today"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="tr-base"/><circle cx="60" cy="60" r="52" class="tr-val" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + off.toFixed(1) + '"/></svg><span><b>' + done + '<i>/3</i></b>today</span></div></section>';
+
+    var moves = '<section class="chapter">' + ch('01', 'Your moves today') + '<div class="td-moves">' + MOVES.map(function (m, i) {
+      var d = !!mv[m.k];
+      return '<div class="td-move ' + m.tone + (d ? ' done' : '') + '"><button class="td-check" data-act="move" data-k="' + m.k + '" aria-pressed="' + d + '" aria-label="Mark done: ' + esc(m.t) + '">' + I.check + '</button>' +
+        '<div class="td-move-tx"><span class="td-tag">' + esc(m.tag) + '</span><b>' + esc(m.t) + '</b><span>' + esc(m.why) + '</span></div>' +
+        '<a class="btn sm td-go" href="' + m.href + '" data-go>' + m.cta + '</a></div>';
+    }).join('') + '</div></section>';
+
+    var ready = '<section class="chapter">' + ch('02', 'Ready for you') + '<div class="td-people">' + people.map(function (p) {
+      var heat = [0, 34, 67, 100][p.stage] || 10, ini = p.name.replace('Sample Contact ', '').charAt(0);
+      return '<a class="td-person" href="/grow" data-go><span class="td-av">' + esc(ini) + '</span><b>' + esc(p.name) + '</b><span>' + esc(STAGES[p.stage]) + '</span>' +
+        '<span class="td-heat" aria-label="Interest ' + heat + '%"><i style="width:' + heat + '%"></i></span><small>' + esc(p.date) + (p.real ? '' : ' · sample') + '</small></a>';
+    }).join('') + '</div></section>';
+
+    var nums = '<section class="chapter">' + ch('03', 'This month') + '<div class="td-kpis">' +
+      '<div class="td-kpi big"><small>Earned</small><b>$57.25</b><svg class="td-spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '"/></svg><span class="up">Last 7 weeks</span></div>' +
+      '<div class="td-kpi"><small>Invites sent</small><b>' + inv + '</b></div><div class="td-kpi"><small>Opened</small><b>' + opened + '</b></div>' +
+      '<div class="td-kpi"><small>Your level</small><b class="sm">Training</b></div></div></section>';
+
+    var dots = ''; for (var i = 1; i <= 21; i++) dots += '<i class="' + (i < ehc || (i === ehc && ehcToday) ? 'on' : i === ehc ? 'now' : '') + '">' + i + '</i>';
+    var health = '<section class="chapter">' + ch('04', 'Elite Health Challenge') + '<div class="td-ehc"><div class="td-ehc-h"><div><b>Day ' + ehc + ' of 21</b><span>' + esc(ehcNext(ehc)) + '</span></div>' +
+      '<button class="btn sm ' + (ehcToday ? 'ok' : 'blue') + '" data-act="ehc"' + (ehcToday ? ' disabled' : '') + '>' + (ehcToday ? 'Checked in' : 'Check in') + '</button></div><div class="td-days">' + dots + '</div></div></section>';
+
+    var ask = '<section class="chapter">' + ch('05', 'Ask Legacy') + '<div class="td-ask"><div class="td-ask-chips">' + ASKS.map(function (a, i) {
+      return '<button class="pill" data-act="ask" data-k="' + i + '" aria-pressed="' + (askI === i) + '">' + esc(a[0]) + '</button>'; }).join('') + '</div>' +
+      (ans ? '<div class="td-ans">' + I.info + '<p>' + esc(ans) + '</p></div>' : '<p class="td-ask-hint">Tap a question. Answers come from your numbers and Legacy’s training.</p>') + '</div></section>';
+
+    var up = '<section class="chapter">' + ch('06', 'Coming up') + '<div class="list"><a class="li" href="/learn/events" data-go><span class="pthumb"><img src="' + EVENTS[0].img + '" alt=""></span><span class="tx"><b>' + esc(EVENTS[0].t) + '</b><span>' + EVENTS[0].d + ' · ' + EVENTS[0].at + '</span></span>' + I.chev + '</a></div></section>';
+
+    var body = '<div class="td">' + hero + '<div class="td-grid"><div class="td-col">' + moves + ready + ask + '</div><div class="td-col">' + nums + health + up + '</div></div></div>';
     return shell('today', 'Today', body);
   }
 
@@ -626,6 +681,9 @@
     else if (act === 'text') { var on = root.classList.toggle('text-lg'); try { localStorage.setItem('lnv11-text', on ? 'lg' : 'md'); } catch (x) {} render(); }
     else if (act === 'mode') { S.mode = k; save(); go(k === 'admin' ? '/admin/campaigns' : '/today'); }
     else if (act === 'plan') { toast('Demo: plan changes are made on the live app.'); }
+    else if (act === 'move') { S.moves = S.moves || {}; var dk = dayKey(); S.moves[dk] = S.moves[dk] || {}; S.moves[dk][k] = !S.moves[dk][k]; save(); render(); if (S.moves[dk][k]) toast('Nice. One more down.'); }
+    else if (act === 'ehc') { if (S.ehcLast !== dayKey()) { S.ehcLast = dayKey(); S.ehcDay = Math.min(21, (S.ehcDay || 9)); save(); render(); toast('Checked in for day ' + S.ehcDay + '.'); } }
+    else if (act === 'ask') { askI = askI === +k ? -1 : +k; render(); }
     else if (act === 'demo') { toast(k); }
     else if (act === 'logout') { setAuthed(false); S.mode = 'dist'; save(); go('/login'); }
   });
