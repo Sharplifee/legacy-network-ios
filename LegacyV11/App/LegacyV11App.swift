@@ -35,6 +35,7 @@ struct ReplicaScreen: View {
             }
             .ignoresSafeArea()
             ReplicaWebView(edges: edges)
+                .ignoresSafeArea()
         }
     }
 }
@@ -228,7 +229,8 @@ struct ReplicaWebView: UIViewRepresentable {
             var stack = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
             var layers = [], base = null;
             for (var i = 0; i < stack.length; i++) {
-              var c = parse(getComputedStyle(stack[i]).backgroundColor);
+              var cs = getComputedStyle(stack[i]), c = parse(cs.backgroundColor);
+              if ((!c || c[3] === 0) && /gradient/.test(cs.backgroundImage)) { var g = cs.backgroundImage.match(/rgba?\([^)]*\)/g); if (g) { for (var gi = g.length - 1; gi >= 0; gi--) { var gc = parse(g[gi]); if (gc && gc[3] >= 0.99) { c = gc; break; } } } }
               if (!c || c[3] === 0) continue;
               if (c[3] >= 0.99) { base = c; break; }
               layers.push(c);

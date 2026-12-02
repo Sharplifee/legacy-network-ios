@@ -190,12 +190,31 @@
 
   /* ---------- views: gate ---------- */
   function vLogin() {
-    return '<div class="gate"><a class="btn clear sm gate-back" href="/">' + I.back + 'Home</a><form class="gate-card" data-form="login" novalidate>' +
+    var seen = false; try { seen = sessionStorage.getItem('lnIntro') === '1'; } catch (e) {}
+    return '<div class="gate' + (seen ? ' shown' : ' intro') + '"><video class="gate-intro" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" poster="' + (seen ? '/img/intro-last.jpg' : '/img/intro-first.jpg') + '" data-src="/img/intro.mp4"' + (seen ? ' data-seen="1"' : '') + '></video>' +
+      '<a class="btn clear sm gate-back" href="/">' + I.back + 'Home</a><form class="gate-card" data-form="login" novalidate>' +
       '<img class="gate-logo" src="/img/logo.png" alt="Legacy Network">' +
       '<div class="seg" role="group" aria-label="Account type"><button type="button" aria-pressed="true" data-act="seg">Distributor</button><button type="button" aria-pressed="false" data-act="seg">Customer</button></div>' +
       '<label class="gate-field"><span class="sr">Email</span><input type="email" placeholder="Email" autocomplete="username"></label>' +
       '<label class="gate-field"><span class="sr">Password</span><input type="password" placeholder="Password" autocomplete="current-password"></label>' +
       '<button class="btn white" type="submit">Log In</button><p class="gate-note">Demo app — tap Log In, nothing needs entering.</p></form></div>';
+  }
+
+  /* Login intro: the globe draws in, turns to dust, then the sign-in fades in over the final blue. Plays once per visit. */
+  function gateIntro() {
+    var g = $('.gate'), v = g && g.querySelector('.gate-intro'); if (!v || v.getAttribute('data-ready')) return;
+    v.setAttribute('data-ready', '1');
+    var shown = false, show = function () { if (shown) return; shown = true; g.classList.add('shown'); g.classList.remove('intro'); try { sessionStorage.setItem('lnIntro', '1'); } catch (e) {} };
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var src = v.getAttribute('data-src');
+    // The phone app packs the video into the page; WebKit plays it most reliably as a blob.
+    if (src.indexOf('data:') === 0) { try { var b = atob(src.split(',')[1]), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); src = URL.createObjectURL(new Blob([u], { type: 'video/mp4' })); } catch (e) { show(); return; } }
+    if (v.getAttribute('data-seen') || reduce) { show(); v.poster = v.poster.replace('intro-first', 'intro-last'); return; }
+    v.src = src; v.muted = true;
+    v.addEventListener('timeupdate', function () { if (v.currentTime >= 1.6) show(); });
+    v.addEventListener('ended', show); v.addEventListener('error', show);
+    setTimeout(show, 4500);
+    var pl = v.play(); if (pl && pl.catch) pl.catch(show);
   }
 
   /* ---------- views: today ---------- */
@@ -510,7 +529,7 @@
       else if (sub.indexOf('view/') === 0) html = vFunnel(h, sub.slice(5));
       if (html) app.innerHTML = html; return;
     }
-    if (p === '/login') { if (authed()) return go('/today', true); app.innerHTML = vLogin(); return; }
+    if (p === '/login') { if (authed()) return go('/today', true); app.innerHTML = vLogin(); gateIntro(); return; }
     if (!authed()) return go('/login', true);
     var R = [[/^\/today$/, vToday], [/^\/learn$/, vLearn], [/^\/learn\/(\d+)$/, function (m) { return vSession(+m[1]); }], [/^\/learn\/events$/, vEvents], [/^\/learn\/library$/, vLibrary],
       [/^\/share$/, vShare], [/^\/grow$/, vGrow], [/^\/grow\/levels$/, vLevels], [/^\/shop$/, vShop], [/^\/cart$/, function () { return vCart(); }], [/^\/checkout$/, function () { return vCheckout(); }],
@@ -519,6 +538,7 @@
     for (var i = 0; i < R.length; i++) { m = p.match(R[i][0]); if (m) { html = R[i][1](m); break; } }
     if (!html) return go('/today', true);
     app.innerHTML = html;
+    gateIntro();
     var titles = { '/today': 'Today', '/learn': 'Learn', '/share': 'Share', '/grow': 'Grow', '/shop': 'Shop', '/me': 'Me' };
     document.title = (titles[p] ? titles[p] + ' · ' : '') + 'Legacy Network';
   }
