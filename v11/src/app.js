@@ -224,12 +224,13 @@
   }
   function vLibrary() {
     var rows = [['The Importance of Supplementation', 'Product Power Education', '/img/p/vitapak.webp'], ['Why Synergy', 'Product Power Education', '/img/l/globe.webp'], ['Ingredient Q&A', 'Product Power Education', '/img/p/biome-actives.webp'], ['Vitalift and Energy', 'Product Power Education', '/img/p/e9.webp'], ['Women’s Health', 'Product Power Education', '/img/l/table.webp'], ['History of ProArgi-9+', 'Product Training', '/img/p/proargi-9.webp'], ['Purify — The Elite Health Challenge', 'Product Training', '/img/p/purify-150.webp'], ['Cardiovascular Health', 'Product Usage', '/img/p/proargi-9.webp'], ['Core Nutrition', 'Product Usage', '/img/p/vitapak.webp'], ['Gut Health / Microbiome', 'Product Usage', '/img/p/biome-shake.webp'], ['Immune', 'Product Usage', '/img/p/proargi-9-proguard.webp'], ['Transition Questions and Storyline Training', 'Support document', '/img/l/table.webp']];
-    return shell('learn', '', pageH('Library', 'Product & business <em>education.</em>') + '<div class="list">' + rows.map(function (r) { return '<div class="li"><span class="pthumb' + (r[2].indexOf('/img/p/') === 0 ? ' shot' : '') + '"><img src="' + r[2] + '" alt=""></span><span class="tx"><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></span></div>'; }).join('') + '</div>', { back: '/learn', backLabel: 'Learn' });
+    return shell('learn', '', pageH('Library', 'Product & business <em>education.</em>') + '<div class="list">' + rows.map(function (r) { return '<div class="li"><span class="pthumb' + (isShot(r[2]) ? ' shot' : '') + '"><img src="' + r[2] + '" alt=""></span><span class="tx"><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></span></div>'; }).join('') + '</div>', { back: '/learn', backLabel: 'Learn' });
   }
 
   /* ---------- views: share ---------- */
+  function isShot(src) { return /^\/img\/p\/|;shot=1;/.test(src || ''); }
   function thumbHtml(it, cls) {
-    var c = cat(it.c), prodShot = it.img && it.img.indexOf('/img/p/') === 0;
+    var c = cat(it.c), prodShot = isShot(it.img);
     return '<div class="thumb t-' + it.c + (prodShot ? ' shot' : ' photo') + (cls ? ' ' + cls : '') + '">' + (it.img ? '<img src="' + it.img + '" alt="" loading="lazy">' : I[c.ic]) + '<span class="k">' + esc(c.n) + '</span></div>';
   }
   function libCard(it, pick) {

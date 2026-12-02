@@ -8,9 +8,10 @@ OUT = ROOT / 'LegacyV11' / 'Resources' / 'v11.html'
 MIME = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml'}
 def data_uri(rel):
     f = SRC / rel.lstrip('/')
-    return 'data:%s;base64,%s' % (MIME[f.suffix.lower()], base64.b64encode(f.read_bytes()).decode())
+    shot = ';shot=1' if rel.startswith('/img/p/') else ''   # product photos keep a marker so the app still shows them whole
+    return 'data:%s%s;base64,%s' % (MIME[f.suffix.lower()], shot, base64.b64encode(f.read_bytes()).decode())
 def inline_imgs(text):
-    return re.sub(r'/img/[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp|svg)', lambda m: data_uri(m.group(0)) if (SRC / m.group(0).lstrip('/')).exists() else m.group(0), text)
+    return re.sub(r'/img/[A-Za-z0-9_./-]+?\.(?:png|jpe?g|webp|svg)', lambda m: data_uri(m.group(0)) if (SRC / m.group(0).lstrip('/')).exists() else m.group(0), text)
 html = (SRC / 'app.html').read_text()
 css = inline_imgs((SRC / 'app.css').read_text())
 js = (SRC / 'loaders.js').read_text() + '\n' + inline_imgs((SRC / 'app.js').read_text())
