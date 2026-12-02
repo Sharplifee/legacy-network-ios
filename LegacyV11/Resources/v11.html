@@ -279,6 +279,30 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .gate .gate-back{width:auto;min-height:36px}
+/* real imagery */
+.thumb{overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb.shot{background:#fff}
+.thumb.shot img{object-fit:contain;padding:8%}
+.thumb.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.45))}
+.thumb .k{position:relative;z-index:1}
+.thumb.shot .k{background:rgba(15,27,45,.72)}
+.thumb>svg{z-index:1}
+.sthumb{position:relative;width:64px;height:50px;border-radius:12px;overflow:hidden;flex:none}
+.sthumb img{width:100%;height:100%;object-fit:cover}
+.sthumb i{position:absolute;inset:0;display:grid;place-items:center;background:rgba(49,113,204,.75);color:#fff}
+.sthumb i svg{width:22px;height:22px}
+.pthumb{width:52px;height:52px;border-radius:12px;overflow:hidden;flex:none;background:var(--tint)}
+.pthumb.lg{width:64px;height:64px}
+.pthumb img{width:100%;height:100%;object-fit:cover}
+.pthumb.shot{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.pthumb.shot img{object-fit:contain;padding:6%}
+.banner{width:100%;max-height:200px;object-fit:cover;border-radius:var(--r-l);margin:.6rem 0 0}
+.hero-art{position:absolute;right:16px;top:16px;width:72px;height:56px;border-radius:12px;object-fit:cover;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.hero-card .eyebrow,.hero-card h2,.hero-card>p{position:relative;max-width:calc(100% - 84px)}
+.ev-img{width:100%;aspect-ratio:16/7;object-fit:cover}
+.photo-hero{background-size:cover;background-position:center}
+.ph-link .thumb.shot img{padding:4%}
 </style>
 </head>
 <body>
@@ -390,30 +414,32 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
     { t: 'Business Accelerator', m: 3, min: 3, tier: 'Builder' },
     { t: 'Automation Mastery', m: 4, min: 4, tier: 'Pro' }
   ];
+  var SIMG = ['/img/t/s0.webp','/img/t/s1.webp','/img/t/s2.webp','/img/t/s3.webp','/img/t/s4.webp','/img/t/s5.webp','/img/t/s6.webp','/img/t/s7.webp','/img/t/s8.webp'];
   SESSIONS.forEach(function (s, i) {
+    s.img = SIMG[i];
     if (!s.lessons) { s.lessons = []; var each = Math.max(1, Math.round(s.min / s.m)); for (var j = 0; j < s.m; j++) s.lessons.push(['Lesson ' + (j + 1), each]); }
     s.label = i === 0 ? s.t : 'Session ' + i + ': ' + s.t;
   });
   var EVENTS = [
-    { t: 'Product Power Call: L’amara', d: 'Tue, Mar 3, 2026', at: '6:00 PM MT', x: 'Microbiome and digestive health, and how targeted products support purification, balance and long-term gut vitality.' },
-    { t: 'Business Presentation', d: 'Thu, Feb 19, 2026', at: '7:00 PM MT', x: 'Invite your guests and team members to learn about the Legacy business and the products that fuel the income model.' },
-    { t: 'Training: Automate Your Business', d: 'Tue, Feb 17, 2026', at: '7:00 PM MT', x: 'Learn how automation is about to make building your business simple.' }
+    { img: '/img/p/lamara-signature-collection.webp', t: 'Product Power Call: L’amara', d: 'Tue, Mar 3, 2026', at: '6:00 PM MT', x: 'Microbiome and digestive health, and how targeted products support purification, balance and long-term gut vitality.' },
+    { img: '/img/l/summit.webp', t: 'Business Presentation', d: 'Thu, Feb 19, 2026', at: '7:00 PM MT', x: 'Invite your guests and team members to learn about the Legacy business and the products that fuel the income model.' },
+    { img: '/img/l/table.webp', t: 'Training: Automate Your Business', d: 'Tue, Feb 17, 2026', at: '7:00 PM MT', x: 'Learn how automation is about to make building your business simple.' }
   ];
   var LEVELS = ['Training', 'Star', 'Bronze', 'Silver', 'Gold', 'Team Leader', 'Team Manager', 'Team Director', 'Team Elite', 'Pearl Executive', 'Emerald Executive', 'Diamond Executive', 'Presidential Executive'];
   var LEVEL_REQ = ['Complete your Entrepreneurship Training.', 'Sponsor at least two team members, one on each side.', 'Accumulate 1,500 CV weak leg volume.', 'Accumulate 3,000 CV weak leg volume.', 'Accumulate 4,500 CV weak leg volume.', 'Accumulate 6,000 CV weak leg volume.', 'Accumulate 14,000 CV weak leg volume.', 'Accumulate 30,000 CV weak leg volume.', 'Accumulate 60,000 CV weak leg volume.', 'Accumulate 100,000 CV weak leg volume.', 'Accumulate 200,000 CV weak leg volume.', 'Accumulate 300,000 CV weak leg volume.', 'Accumulate 400,000 CV weak leg volume.'];
   var PRODUCTS = [
-    { id: 1, n: 'Heart Health', d: 'Are these numbers real? Yes, and we can prove it.', p: 89.95, pri: 1, c: 'pack' },
-    { id: 2, n: 'Women’s Health', d: 'Balance. Confidence. Feeling good again.', p: 79.95, pri: 1, c: 'pack' },
-    { id: 3, n: 'Beauty Essentials', d: 'Individual Synergy product', p: 49.95, c: 'prod' },
-    { id: 4, n: 'Biome Actives', d: 'Individual Synergy product', p: 59.95, c: 'prod' },
-    { id: 5, n: 'Biome DTX', d: 'Individual Synergy product', p: 54.95, c: 'prod' },
-    { id: 6, n: 'Biome Shake', d: 'Individual Synergy product', p: 64.95, c: 'prod' },
-    { id: 7, n: 'Core Nutrition 150', d: 'Individual Synergy product', p: 119.95, c: 'prod' },
-    { id: 8, n: 'Core Nutrition 200', d: 'Individual Synergy product', p: 159.95, c: 'prod' },
-    { id: 9, n: 'Energy 120', d: 'Individual Synergy product', p: 44.95, c: 'prod' },
-    { id: 10, n: 'Heart Health 140', d: 'Individual Synergy product', p: 69.95, c: 'prod' },
-    { id: 11, n: 'Immune 115', d: 'Individual Synergy product', p: 39.95, c: 'prod' },
-    { id: 12, n: 'Immune 200', d: 'Individual Synergy product', p: 54.95, c: 'prod' }
+    { id: 1, img: '/img/p/proargi-9.webp', n: 'Heart Health', d: 'Are these numbers real? Yes, and we can prove it.', p: 89.95, pri: 1, c: 'pack' },
+    { id: 2, img: '/img/l/table.webp', life: 1, n: 'Women’s Health', d: 'Balance. Confidence. Feeling good again.', p: 79.95, pri: 1, c: 'pack' },
+    { img: '/img/p/beauty-essentials.webp', id: 3, n: 'Beauty Essentials', d: 'Individual Synergy product', p: 49.95, c: 'prod' },
+    { img: '/img/p/biome-actives.webp', id: 4, n: 'Biome Actives', d: 'Individual Synergy product', p: 59.95, c: 'prod' },
+    { img: '/img/p/biome-dtx.webp', id: 5, n: 'Biome DTX', d: 'Individual Synergy product', p: 54.95, c: 'prod' },
+    { img: '/img/p/biome-shake.webp', id: 6, n: 'Biome Shake', d: 'Individual Synergy product', p: 64.95, c: 'prod' },
+    { img: '/img/p/vitapak.webp', id: 7, n: 'Core Nutrition 150', d: 'Individual Synergy product', p: 119.95, c: 'prod' },
+    { img: '/img/p/vitapak.webp', id: 8, n: 'Core Nutrition 200', d: 'Individual Synergy product', p: 159.95, c: 'prod' },
+    { img: '/img/p/e9.webp', id: 9, n: 'Energy 120', d: 'Individual Synergy product', p: 44.95, c: 'prod' },
+    { img: '/img/p/proargi-9.webp', id: 10, n: 'Heart Health 140', d: 'Individual Synergy product', p: 69.95, c: 'prod' },
+    { img: '/img/p/proargi-9-proguard.webp', id: 11, n: 'Immune 115', d: 'Individual Synergy product', p: 39.95, c: 'prod' },
+    { img: '/img/p/proargi-9-proguard.webp', id: 12, n: 'Immune 200', d: 'Individual Synergy product', p: 54.95, c: 'prod' }
   ];
   function prod(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === +id) return PRODUCTS[i]; return null; }
   var CATS = [
@@ -421,6 +447,7 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
     { k: 'binfo', n: 'Business Info', ic: 'info' }, { k: 'pinfo', n: 'Product Info', ic: 'info' }, { k: 'test', n: 'Testimonials', ic: 'quote' }
   ];
   function cat(k) { for (var i = 0; i < CATS.length; i++) if (CATS[i].k === k) return CATS[i]; return CATS[0]; }
+  var LIBIMG = {501:'/img/l/group.webp',502:'/img/l/summit.webp',511:'/img/p/e9.webp',512:'/img/p/proargi-9.webp',513:'/img/p/proargi-9-proguard.webp',514:'/img/p/lamara-signature-collection.webp',515:'/img/p/biome-shake.webp',516:'/img/p/proargi-9.webp',517:'/img/l/sunset.webp',518:'/img/p/proargi-9-active.webp',521:'/img/l/founder.webp',522:'/img/l/table.webp',531:'/img/l/globe.webp',532:'/img/l/table.webp',541:'/img/p/purify-150.webp',542:'/img/p/vitapak.webp',543:'/img/p/proargi-9.webp',551:'/img/l/panels.webp',552:'/img/l/group.webp'};
   var LIB = [
     [501, 'bfun', 'Business Introduction'], [502, 'bfun', 'Business Overview'],
     [511, 'pfun', 'Energy'], [512, 'pfun', 'Heart'], [513, 'pfun', 'Immune'], [514, 'pfun', 'L’amara'], [515, 'pfun', 'Microbiome'], [516, 'pfun', 'ProArgi-9+'], [517, 'pfun', 'Sexual Health'], [518, 'pfun', 'Sports Performance'],
@@ -428,7 +455,7 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
     [531, 'binfo', 'Why Synergy'], [532, 'binfo', 'Transition Questions & Storyline'],
     [541, 'pinfo', 'The Elite Health Challenge'], [542, 'pinfo', 'The Importance of Supplementation'], [543, 'pinfo', 'History of ProArgi-9+'],
     [551, 'test', 'Elite Health Challenge Check-In'], [552, 'test', 'Member Stories']
-  ].map(function (a) { return { id: a[0], c: a[1], t: a[2] }; });
+  ].map(function (a) { return { id: a[0], c: a[1], t: a[2], img: LIBIMG[a[0]] }; });
   function item(id) { for (var i = 0; i < LIB.length; i++) if (LIB[i].id === +id) return LIB[i]; return null; }
   var EHC = ['Welcome to the Elite Health Challenge!', '🎉 Day 1: Today is YOUR Day!', 'Day 2: How Are You Feeling Today? 💙', 'Day 3: Find What Works For YOU', 'Day 4: Make It Easy To Succeed', 'Day 5: Look At What You Are Already Doing! 💙', 'Day 6: Trust the Process 💙', 'Day 7: One Full Week! 🎉', 'Day 8: Welcome to Phase 2! 🎉', 'Day 15: Look How Far You’ve Come! 🎉', 'Day 21: YOU DID IT! 🎉'];
   var EHC_DAY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 23];
@@ -510,12 +537,12 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
     var inv = S.shares.length, opened = S.shares.filter(function (x) { return (x.stage || 0) >= 1; }).length;
     var body = pageH(greet + ', ' + ME.first, 'One small step <em>today.</em>') +
       '<a class="hero-card" href="/learn/' + ni + '" data-go style="display:block">' + (window.LXL ? '<span class="hero-globe">' + LXL.svg(1, 170) + '</span>' : '') +
-      '<span class="eyebrow light"><i>01</i>Your next step</span><h2>' + esc(s.label) + '</h2><p>' + s.lessons.length + ' lessons · ' + s.min + ' minutes</p>' +
+      '<img class="hero-art" src="' + s.img + '" alt=""><span class="eyebrow light"><i>01</i>Your next step</span><h2>' + esc(s.label) + '</h2><p>' + s.lessons.length + ' lessons · ' + s.min + ' minutes</p>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div><div class="row"><span>' + dc + ' of ' + s.lessons.length + ' done</span><b style="color:#fff">' + (dc ? 'Continue' : 'Begin') + ' →</b></div></a>' +
       '<section class="chapter">' + ch('02', 'Share something') +
       '<a class="list" href="/share" data-go style="display:block"><div class="li"><span class="ic">' + I.share + '</span><span class="tx"><b>Send someone a personal invite</b><span>Pick from the library, preview it, send it.</span></span>' + I.chev + '</div></a></section>' +
       '<section class="chapter">' + ch('03', 'This month') + '<div class="grid2"><div class="stat"><small>Earned</small><b>$57.25</b></div><div class="stat"><small>Invites sent</small><b>' + inv + '</b></div><div class="stat"><small>Opened</small><b>' + opened + '</b></div><div class="stat"><small>Your level</small><b style="font-size:1.15rem;margin-top:.5rem">Training</b></div></div></section>' +
-      '<section class="chapter">' + ch('04', 'Coming up') + '<div class="list"><a class="li" href="/learn/events" data-go><span class="ic">' + I.cal + '</span><span class="tx"><b>' + esc(EVENTS[0].t) + '</b><span>' + EVENTS[0].d + ' · ' + EVENTS[0].at + '</span></span>' + I.chev + '</a></div></section>';
+      '<section class="chapter">' + ch('04', 'Coming up') + '<div class="list"><a class="li" href="/learn/events" data-go><span class="pthumb"><img src="' + EVENTS[0].img + '" alt=""></span><span class="tx"><b>' + esc(EVENTS[0].t) + '</b><span>' + EVENTS[0].d + ' · ' + EVENTS[0].at + '</span></span>' + I.chev + '</a></div></section>';
     return shell('today', 'Today', body);
   }
 
@@ -524,7 +551,7 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
     var body = pageH('Training', 'Learn at <em>your pace.</em>', 'Nine short sessions. Most take under ten minutes.') + '<div class="list">' +
       SESSIONS.map(function (s, i) {
         var dc = doneCount(i), all = dc === s.lessons.length;
-        return '<a class="li" href="/learn/' + i + '" data-go><span class="num' + (all ? ' done' : '') + '">' + (all ? I.check.replace('<svg', '<svg width="18" height="18"') : (i === 0 ? '★' : i)) + '</span><span class="tx"><b>' + esc(i === 0 ? s.t : s.t) + (s.tier ? ' <span class="tag gold">' + s.tier + '</span>' : '') + '</b><span>' + s.lessons.length + ' lessons · ' + s.min + ' min' + (dc && !all ? ' · ' + dc + ' done' : '') + '</span></span>' + I.chev + '</a>';
+        return '<a class="li" href="/learn/' + i + '" data-go><span class="sthumb"><img src="' + s.img + '" alt="">' + (all ? '<i>' + I.check + '</i>' : '') + '</span><span class="tx"><small class="muted" style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase">' + (i === 0 ? 'Start here' : 'Session ' + i) + '</small><b>' + esc(s.t) + (s.tier ? ' <span class="tag gold">' + s.tier + '</span>' : '') + '</b><span>' + s.lessons.length + ' lessons · ' + s.min + ' min' + (dc && !all ? ' · ' + dc + ' done' : '') + '</span></span>' + I.chev + '</a>';
       }).join('') + '</div>' +
       '<section class="chapter">' + ch('More', 'Keep learning') + '<div class="list">' +
       '<a class="li" href="/learn/events" data-go><span class="ic">' + I.cal + '</span><span class="tx"><b>Events</b><span>Live calls and presentations</span></span>' + I.chev + '</a>' +
@@ -534,7 +561,7 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
   function vSession(i) {
     var s = SESSIONS[i]; if (!s) return vLearn();
     var locked = s.tier && false;
-    var body = pageH(i === 0 ? 'Start here' : 'Session ' + i, esc(s.t), s.intro || (s.lessons.length + ' lessons · about ' + s.min + ' minutes.')) +
+    var body = '<img class="banner" src="' + s.img + '" alt="">' + pageH(i === 0 ? 'Start here' : 'Session ' + i, esc(s.t), s.intro || (s.lessons.length + ' lessons · about ' + s.min + ' minutes.')) +
       (s.tier ? '<p class="note" style="margin:-.6rem 0 1rem">Included with the ' + s.tier + ' plan.</p>' : '') +
       '<div class="list">' + s.lessons.map(function (l, j) {
         var d = S.done[i + '.' + j];
@@ -544,19 +571,23 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
     return shell('learn', '', body, { back: '/learn', backLabel: 'Learn' });
   }
   function vEvents() {
-    return shell('learn', '', pageH('Events', 'Live calls & <em>presentations.</em>') + '<div class="list">' + EVENTS.map(function (e) {
-      return '<div class="li" style="align-items:flex-start"><span class="ic">' + I.cal + '</span><span class="tx"><b>' + esc(e.t) + '</b><span>' + e.d + ' · ' + e.at + '</span><span style="margin-top:.4rem;color:var(--ink)">' + esc(e.x) + '</span></span></div>';
+    return shell('learn', '', pageH('Events', 'Live calls & <em>presentations.</em>') + '<div>' + EVENTS.map(function (e) {
+      return '<div class="card" style="margin-bottom:1rem"><img class="ev-img" src="' + e.img + '" alt=""><div class="pad"><b style="display:block;font-size:1.05rem">' + esc(e.t) + '</b><span class="muted" style="font-size:.85rem">' + e.d + ' · ' + e.at + '</span><p style="margin-top:.5rem;font-size:.92rem">' + esc(e.x) + '</p></div></div>'; return '<div><b>' + esc(e.t) + '</b><span>' + e.d + ' · ' + e.at + '</span><span style="margin-top:.4rem;color:var(--ink)">' + esc(e.x) + '</span></span></div>';
     }).join('') + '</div><p class="note">Zoom details are shared inside each event on the live app.</p>', { back: '/learn', backLabel: 'Learn' });
   }
   function vLibrary() {
-    var rows = [['The Importance of Supplementation', 'Product Power Education'], ['Why Synergy', 'Product Power Education'], ['Ingredient Q&A', 'Product Power Education'], ['Vitalift and Energy', 'Product Power Education'], ['Women’s Health', 'Product Power Education'], ['History of ProArgi-9+', 'Product Training'], ['Purify — The Elite Health Challenge', 'Product Training'], ['Cardiovascular Health', 'Product Usage'], ['Core Nutrition', 'Product Usage'], ['Gut Health / Microbiome', 'Product Usage'], ['Immune', 'Product Usage'], ['Transition Questions and Storyline Training', 'Support document']];
-    return shell('learn', '', pageH('Library', 'Product & business <em>education.</em>') + '<div class="list">' + rows.map(function (r) { return '<div class="li"><span class="ic">' + (r[1] === 'Support document' ? I.doc : I.play) + '</span><span class="tx"><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></span></div>'; }).join('') + '</div>', { back: '/learn', backLabel: 'Learn' });
+    var rows = [['The Importance of Supplementation', 'Product Power Education', '/img/p/vitapak.webp'], ['Why Synergy', 'Product Power Education', '/img/l/globe.webp'], ['Ingredient Q&A', 'Product Power Education', '/img/p/biome-actives.webp'], ['Vitalift and Energy', 'Product Power Education', '/img/p/e9.webp'], ['Women’s Health', 'Product Power Education', '/img/l/table.webp'], ['History of ProArgi-9+', 'Product Training', '/img/p/proargi-9.webp'], ['Purify — The Elite Health Challenge', 'Product Training', '/img/p/purify-150.webp'], ['Cardiovascular Health', 'Product Usage', '/img/p/proargi-9.webp'], ['Core Nutrition', 'Product Usage', '/img/p/vitapak.webp'], ['Gut Health / Microbiome', 'Product Usage', '/img/p/biome-shake.webp'], ['Immune', 'Product Usage', '/img/p/proargi-9-proguard.webp'], ['Transition Questions and Storyline Training', 'Support document', '/img/l/table.webp']];
+    return shell('learn', '', pageH('Library', 'Product & business <em>education.</em>') + '<div class="list">' + rows.map(function (r) { return '<div class="li"><span class="pthumb' + (r[2].indexOf('/img/p/') === 0 ? ' shot' : '') + '"><img src="' + r[2] + '" alt=""></span><span class="tx"><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></span></div>'; }).join('') + '</div>', { back: '/learn', backLabel: 'Learn' });
   }
 
   /* ---------- views: share ---------- */
+  function thumbHtml(it, cls) {
+    var c = cat(it.c), prodShot = it.img && it.img.indexOf('/img/p/') === 0;
+    return '<div class="thumb t-' + it.c + (prodShot ? ' shot' : ' photo') + (cls ? ' ' + cls : '') + '">' + (it.img ? '<img src="' + it.img + '" alt="" loading="lazy">' : I[c.ic]) + '<span class="k">' + esc(c.n) + '</span></div>';
+  }
   function libCard(it, pick) {
     var c = cat(it.c), on = D.sel.indexOf(it.id) > -1;
-    return '<button class="lib-card" ' + (pick ? 'data-act="pick" aria-pressed="' + on + '"' : 'data-open="' + it.id + '"') + ' data-id="' + it.id + '"><div class="thumb t-' + it.c + '">' + I[c.ic] + '<span class="k">' + esc(c.n) + '</span></div>' + (pick ? '<span class="ck">' + I.check + '</span>' : '') + '<h3>' + esc(it.t) + '</h3></button>';
+    return '<button class="lib-card" ' + (pick ? 'data-act="pick" aria-pressed="' + on + '"' : 'data-open="' + it.id + '"') + ' data-id="' + it.id + '">' + thumbHtml(it) + (pick ? '<span class="ck">' + I.check + '</span>' : '') + '<h3>' + esc(it.t) + '</h3></button>';
   }
   function vShare() {
     var st = D.step, bar = '<div class="steps" aria-hidden="true">' + [0, 1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '"></i>'; }).join('') + '</div>', body;
@@ -594,7 +625,7 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
   }
   function phone(p) {
     var it = item(D.sel[0]) || LIB[0], c = cat(it.c), cap = esc(D.cap[p] || '').replace(/\n/g, '<br>'), me = esc(ME.name), handle = ME.name.toLowerCase().replace(/\s+/g, ''), to = esc(D.name || 'Contact');
-    var th = function (cls) { return '<div class="thumb t-' + it.c + (cls ? ' ' + cls : '') + '">' + I[c.ic] + '<span class="k">' + esc(it.t) + '</span></div>'; };
+    var th = function (cls) { return thumbHtml(it, cls); };
     var link = '<div class="ph-link">' + th() + '<div class="l"><b>' + me + ' invited you</b><span>' + esc(location.host) + '</span></div></div>', b;
     if (p === 'sms') b = '<div class="ph-top" style="flex-direction:column;gap:2px;background:#f6f6f6;border-bottom:1px solid #e5e5e5"><b>' + to + '</b><small style="font-size:9px;color:#888">Text Message</small></div><div class="ph-chat"><div class="bub" style="background:#34C759;color:#fff">' + cap + '</div>' + link + '</div>';
     else if (p === 'whatsapp') b = '<div class="ph-top" style="background:#075E54;color:#fff"><b>' + to + '</b></div><div class="ph-chat" style="background:#ECE5DD"><div class="bub" style="background:#DCF8C6">' + cap + '<span style="display:block;text-align:right;font-size:8px;color:#667">' + clock() + ' ✓✓</span></div>' + link + '</div>';
@@ -634,7 +665,7 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
   /* ---------- views: shop ---------- */
   var shopTab = 'all';
   function prodRow(p, guest) {
-    return '<div class="prod"><span class="pi">' + I.shop + '</span><span class="tx" style="flex:1;min-width:0"><b style="display:block">' + esc(p.n) + (p.pri ? ' <span class="tag">Popular</span>' : '') + '</b><span class="muted" style="font-size:.82rem">' + esc(p.d) + '</span><b style="display:block;margin-top:.2rem">' + money(p.p) + '</b></span><button class="btn ghost sm" data-act="add" data-k="' + p.id + '">Add</button></div>';
+    return '<div class="prod"><span class="pthumb lg' + (p.life ? '' : ' shot') + '"><img src="' + p.img + '" alt="" loading="lazy"></span><span class="tx" style="flex:1;min-width:0"><b style="display:block">' + esc(p.n) + (p.pri ? ' <span class="tag">Popular</span>' : '') + '</b><span class="muted" style="font-size:.82rem">' + esc(p.d) + '</span><b style="display:block;margin-top:.2rem">' + money(p.p) + '</b></span><button class="btn ghost sm" data-act="add" data-k="' + p.id + '">Add</button></div>';
   }
   function vShop() {
     var list = PRODUCTS.filter(function (p) { return shopTab === 'all' || p.c === shopTab; });
@@ -647,7 +678,7 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
   function vCart(pub) {
     var lines = cartLines(), t = totals(lines);
     var body = pageH('', 'Your <em>cart.</em>') + (lines.length ?
-      '<div class="card">' + lines.map(function (l) { return '<div class="prod"><span class="pi">' + I.shop + '</span><span class="tx" style="flex:1;min-width:0"><b style="display:block">' + esc(l.n) + '</b><span class="muted" style="font-size:.82rem">' + money(l.p) + ' each</span><br><button class="link" style="font-size:.8rem" data-act="rm" data-k="' + l.id + '">Remove</button></span><span style="text-align:right"><span class="qty"><button data-act="qty" data-k="' + l.id + '" data-d="-1" aria-label="One less">−</button><span>' + l.q + '</span><button data-act="qty" data-k="' + l.id + '" data-d="1" aria-label="One more">+</button></span><b style="display:block;margin-top:.3rem">' + money(l.p * l.q) + '</b></span></div>'; }).join('') + '</div>' +
+      '<div class="card">' + lines.map(function (l) { var pp = prod(l.id); return '<div class="prod"><span class="pthumb' + (pp.life ? '' : ' shot') + '"><img src="' + pp.img + '" alt=""></span><span class="tx" style="flex:1;min-width:0"><b style="display:block">' + esc(l.n) + '</b><span class="muted" style="font-size:.82rem">' + money(l.p) + ' each</span><br><button class="link" style="font-size:.8rem" data-act="rm" data-k="' + l.id + '">Remove</button></span><span style="text-align:right"><span class="qty"><button data-act="qty" data-k="' + l.id + '" data-d="-1" aria-label="One less">−</button><span>' + l.q + '</span><button data-act="qty" data-k="' + l.id + '" data-d="1" aria-label="One more">+</button></span><b style="display:block;margin-top:.3rem">' + money(l.p * l.q) + '</b></span></div>'; }).join('') + '</div>' +
       '<div class="card pad" style="margin-top:1rem">' + sumHtml(t) + '</div><div class="foot-bar"><a class="btn" href="' + (pub ? '/i/' + pub + '/checkout' : '/checkout') + '" data-go>Checkout</a></div>'
       : '<div class="card empty">' + I.cart + '<p>Your cart is empty.</p><a class="btn sm" style="margin-top:1rem" href="' + (pub ? '/i/' + pub + '/store' : '/shop') + '" data-go>Start shopping</a></div>');
     return pub ? pubShell(body, { back: '/i/' + pub + '/store', cart: pub }) : shell('shop', '', body, { back: '/shop', backLabel: 'Shop' });
@@ -731,7 +762,7 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
   function vInvite(h) {
     var s = shareByHash(h) || demoShare(h); advance(h, 1);
     var vid = ytId(s.video);
-    var body = '<div class="pub-hero"><div class="who"><img src="' + ME.photo + '" alt=""><div><h1>' + esc(ME.name) + ' invited you</h1><p>' + (s.demo ? 'to take a look at Legacy Network.' : 'Hi ' + esc(s.name.split(' ')[0]) + ', here’s what I wanted to share with you.') + '</p></div></div></div>' +
+    var body = '<div class="pub-hero photo-hero" style="background-image:linear-gradient(160deg,rgba(63,130,221,.82),rgba(31,79,153,.92)),url(/img/l/sunset.webp)"><div class="who"><img src="' + ME.photo + '" alt=""><div><h1>' + esc(ME.name) + ' invited you</h1><p>' + (s.demo ? 'to take a look at Legacy Network.' : 'Hi ' + esc(s.name.split(' ')[0]) + ', here’s what I wanted to share with you.') + '</p></div></div></div>' +
       '<main>' + (vid ? '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0" title="Personal video" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' : '') +
       (s.message ? '<div class="msg" id="msg"></div>' : '') +
       '<section class="chapter">' + ch('01', 'Shared with you') + '<div class="lib" style="margin-top:.8rem">' + s.items.map(function (id) { var it = item(id); return it ? libCard(it, false) : ''; }).join('') + '</div></section>' +
@@ -742,7 +773,7 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
   }
   function funnelDoc(it) {
     var c = cat(it.c), t = esc(it.t);
-    return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font-family:-apple-system,"Open Sans",Arial,sans-serif;color:#0f1b2d}.h{background:linear-gradient(160deg,#3f82dd,#3171CC 40%,#1f4f99);color:#fff;padding:64px 22px 56px;text-align:center}.h small{letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:700;opacity:.85}.h h1{font-size:34px;margin:10px 0 8px;letter-spacing:-.03em}.h p{max-width:520px;margin:0 auto;opacity:.9;line-height:1.5}.s{max-width:720px;margin:0 auto;padding:34px 22px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.b{background:#f4f8fe;border-radius:16px;padding:18px}.b b{display:block;margin-bottom:6px}.b span{font-size:13px;color:#4f5f78}.ph{border:2px dashed #c9d6e8;border-radius:16px;padding:26px;text-align:center;color:#4f5f78;font-size:13px;margin-top:18px}</style></head><body><div class="h"><small>' + esc(c.n) + '</small><h1>' + t + '</h1><p>A short guided presentation about ' + t + '.</p></div><div class="s"><div class="g"><div class="b"><b>Step 1</b><span>Watch the overview</span></div><div class="b"><b>Step 2</b><span>See how it works</span></div><div class="b"><b>Step 3</b><span>Take the next step</span></div></div><div class="ph">Funnel content placeholder — demo</div></div></body></html>';
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font-family:-apple-system,"Open Sans",Arial,sans-serif;color:#0f1b2d}.h{background:linear-gradient(160deg,#3f82dd,#3171CC 40%,#1f4f99);color:#fff;padding:64px 22px 56px;text-align:center}.h small{letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:700;opacity:.85}.h h1{font-size:34px;margin:10px 0 8px;letter-spacing:-.03em}.h p{max-width:520px;margin:0 auto;opacity:.9;line-height:1.5}.s{max-width:720px;margin:0 auto;padding:34px 22px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.b{background:#f4f8fe;border-radius:16px;padding:18px}.b b{display:block;margin-bottom:6px}.b span{font-size:13px;color:#4f5f78}.ph{border:2px dashed #c9d6e8;border-radius:16px;padding:26px;text-align:center;color:#4f5f78;font-size:13px;margin-top:18px}</style></head><body><div class="h"><small>' + esc(c.n) + '</small><h1>' + t + '</h1><p>A short guided presentation about ' + t + '.</p>' + (it.img ? '<img src="' + it.img + '" alt="" style="display:block;max-width:420px;width:80%;margin:26px auto 0;border-radius:18px;background:#fff">' : '') + '</div><div class="s"><div class="g"><div class="b"><b>Step 1</b><span>Watch the overview</span></div><div class="b"><b>Step 2</b><span>See how it works</span></div><div class="b"><b>Step 3</b><span>Take the next step</span></div></div><div class="ph">Funnel content placeholder — demo</div></div></body></html>';
   }
   function vFunnel(h, id) {
     var it = item(id) || LIB[0]; advance(h, 2);
