@@ -272,16 +272,16 @@
         '<span class="td-heat" aria-label="Interest ' + heat + '%"><i style="width:' + heat + '%"></i></span><small>' + esc(p.date) + (p.real ? '' : ' · sample') + '</small></a>';
     }).join('') + '</div></section>';
 
-    var nums = '<section class="chapter">' + ch('03', 'This month') + '<div class="td-kpis">' +
+    var nums = '<section class="chapter">' + ch('04', 'This month') + '<div class="td-kpis">' +
       '<div class="td-kpi big"><small>Earned</small><b>$57.25</b><svg class="td-spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '"/></svg><span class="up">Last 7 weeks</span></div>' +
       '<div class="td-kpi"><small>Invites sent</small><b>' + inv + '</b></div><div class="td-kpi"><small>Opened</small><b>' + opened + '</b></div>' +
       '<div class="td-kpi"><small>Your level</small><b class="sm">Training</b></div></div></section>';
 
     var dots = ''; for (var i = 1; i <= 21; i++) dots += '<i class="' + (i < ehc || (i === ehc && ehcToday) ? 'on' : i === ehc ? 'now' : '') + '">' + i + '</i>';
-    var health = '<section class="chapter">' + ch('04', 'Elite Health Challenge') + '<div class="td-ehc"><div class="td-ehc-h"><div><b>Day ' + ehc + ' of 21</b><span>' + esc(ehcNext(ehc)) + '</span></div>' +
+    var health = '<section class="chapter">' + ch('05', 'Elite Health Challenge') + '<div class="td-ehc"><div class="td-ehc-h"><div><b>Day ' + ehc + ' of 21</b><span>' + esc(ehcNext(ehc)) + '</span></div>' +
       '<button class="btn sm ' + (ehcToday ? 'ok' : 'blue') + '" data-act="ehc"' + (ehcToday ? ' disabled' : '') + '>' + (ehcToday ? 'Checked in' : 'Check in') + '</button></div><div class="td-days">' + dots + '</div></div></section>';
 
-    var ask = '<section class="chapter">' + ch('05', 'Ask Legacy') + '<div class="td-ask"><div class="td-ask-chips">' + ASKS.map(function (a, i) {
+    var ask = '<section class="chapter">' + ch('03', 'Ask Legacy') + '<div class="td-ask"><div class="td-ask-chips">' + ASKS.map(function (a, i) {
       return '<button class="pill" data-act="ask" data-k="' + i + '" aria-pressed="' + (askI === i) + '">' + esc(a[0]) + '</button>'; }).join('') + '</div>' +
       (ans ? '<div class="td-ans">' + I.info + '<p>' + esc(ans) + '</p></div>' : '<p class="td-ask-hint">Tap a question. Answers come from your numbers and Legacy’s training.</p>') + '</div></section>';
 
