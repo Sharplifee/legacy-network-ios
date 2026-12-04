@@ -13,11 +13,11 @@ def data_uri(rel):
 def inline_imgs(text):
     return re.sub(r'/img/[A-Za-z0-9_./-]+?\.(?:png|jpe?g|webp|svg|mp4)', lambda m: data_uri(m.group(0)) if (SRC / m.group(0).lstrip('/')).exists() else m.group(0), text)
 html = (SRC / 'app.html').read_text()
-css = inline_imgs((SRC / 'app.css').read_text() + '\n' + (SRC / 'app-b.css').read_text() + '\n' + (SRC / 'app-m.css').read_text())
-js = (SRC / 'loaders.js').read_text() + '\n' + inline_imgs((SRC / 'app-b.js').read_text() + '\n' + (SRC / 'app-m.js').read_text() + '\n' + (SRC / 'app.js').read_text())
-html = html.replace('<link rel="stylesheet" href="/app.css">\n<link rel="stylesheet" href="/app-b.css">\n<link rel="stylesheet" href="/app-m.css">', '<style>' + css + '</style>')
-html = html.replace('<script src="/loaders.js"></script>\n<script src="/app-b.js"></script>\n<script src="/app-m.js"></script>\n<script src="/app.js"></script>', '<script>window.__LNV11_APP=true;</script><script>' + js.replace('</script', '<\\/script') + '</script>')
+css = inline_imgs((SRC / 'app.css').read_text())
+js = (SRC / 'loaders.js').read_text() + '\n' + inline_imgs((SRC / 'app.js').read_text())
+html = html.replace('<link rel="stylesheet" href="/app.css">', '<style>' + css + '</style>')
+html = html.replace('<script src="/loaders.js"></script>\n<script src="/app.js"></script>', '<script>window.__LNV11_APP=true;</script><script>' + js.replace('</script', '<\\/script') + '</script>')
 html = re.sub(r'<link rel="(?:manifest|apple-touch-icon|icon)"[^>]*>\n?', '', html)
-assert '/app.js' not in html and '/app.css' not in html and '/app-m.js' not in html and '/app-b.css' not in html
+assert '/app.js' not in html and '/app.css' not in html
 OUT.write_text(html)
 print('wrote', OUT.relative_to(ROOT), len(html), 'bytes')
