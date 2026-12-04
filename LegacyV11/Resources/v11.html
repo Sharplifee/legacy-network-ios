@@ -12,7 +12,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500..700;1,500..700&family=Manrope:wght@300..800&display=swap">
 <style>/* Legacy Network V11 member app. Same brand tokens and "chapters" language as the V11 site. */
 :root{
   --navy:#1f4f99;--navy-2:#173d7a;--navy-3:#0f2c5c;--ink:#0f1b2d;--muted:#4f5f78;--blue:#3171CC;--blue-2:#3f82dd;--sky:#bcd6f8;--gold:#ffd9a8;
@@ -316,177 +315,6 @@ main{padding:.4rem 1.1rem 2rem;max-width:760px;margin:0 auto}
 .cal-d b{font-size:.95rem}
 .cal-d.has{border-color:var(--blue)}
 .cal-i{font-size:.62rem;line-height:1.2;color:var(--blue);background:rgba(49,113,204,.08);border-radius:6px;padding:2px 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-
-/* ---------- Today (coach home) ---------- */
-main:has(.td){max-width:1100px}
-.td{padding-top:.4rem}
-.td-hero{position:relative;overflow:hidden;isolation:isolate;background:var(--hero);color:#fff;border-radius:var(--r-l);padding:1.6rem 1.4rem 1.5rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.2rem;align-items:center;box-shadow:0 30px 60px -30px rgba(31,79,153,.9)}
-.td-globe{position:absolute;right:-70px;top:-60px;width:300px;opacity:.16;z-index:-1;pointer-events:none}
-.td-globe svg{width:100%;height:auto}
-.td-hero h1{color:#fff;font-size:clamp(1.7rem,1.2rem + 2.2vw,2.7rem);margin:.5rem 0 .9rem;max-width:16ch}
-.td-hero h1 em{font-style:normal;font-weight:300;color:#d6e6fb}
-.td-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.1rem}
-.td-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .75rem;border-radius:99px;background:rgba(255,255,255,.14);font-size:.8rem;font-weight:700;backdrop-filter:blur(6px)}
-.td-chip svg{width:15px;height:15px}
-.td-chip.fire{background:rgba(255,217,168,.22);color:var(--gold)}
-.td-rank{background:rgba(9,30,66,.28);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:.8rem .9rem;max-width:30rem}
-.td-rank-h{display:flex;justify-content:space-between;gap:.6rem;font-size:.82rem;font-weight:700}
-.td-rank-h b{color:var(--gold)}
-.td-rank-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.18);margin:.55rem 0 .4rem;overflow:hidden}
-.td-rank-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9cc5ff,var(--gold));animation:grow 1.2s var(--ease) both}
-.td-rank small{font-size:.74rem;color:rgba(255,255,255,.75)}
-.td-ring{position:relative;width:132px;height:132px;flex:none}
-.td-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.td-ring circle{fill:none;stroke-width:10}
-.tr-base{stroke:rgba(255,255,255,.18)}
-.tr-val{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .8s var(--ease)}
-.td-ring span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.8);letter-spacing:.04em;text-transform:uppercase}
-.td-ring b{font-size:2.2rem;line-height:1;color:#fff;letter-spacing:-.04em;text-transform:none}
-.td-ring b i{font-style:normal;font-size:1.1rem;opacity:.65}
-@keyframes grow{from{width:0}}
-.td-grid{display:grid;gap:0 1.6rem}
-.td-moves{display:grid;gap:.7rem}
-.td-move{display:flex;align-items:center;gap:.9rem;background:#fff;border-radius:var(--r);padding:.95rem 1rem;box-shadow:var(--shadow);position:relative;transition:opacity .3s,transform .3s var(--ease)}
-.td-move::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--blue)}
-.td-move.hot::before{background:#e0703b}.td-move.gold::before{background:#e3a43a}
-.td-move.done{opacity:.6}
-.td-move.done b{text-decoration:line-through;text-decoration-thickness:2px}
-.td-check{width:44px;height:44px;flex:none;border-radius:14px;border:2px solid var(--line);color:transparent;display:grid;place-items:center;transition:all .25s var(--ease)}
-.td-check svg{width:18px;height:18px}
-.td-check[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff;transform:scale(1.04)}
-.td-move-tx{flex:1;min-width:0;display:grid;gap:.1rem}
-.td-move-tx b{font-size:1rem;line-height:1.3}
-.td-move-tx>span:last-child{font-size:.84rem;color:var(--muted);line-height:1.4}
-.td-tag{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
-.td-move.hot .td-tag{color:#c25a26}.td-move.gold .td-tag{color:#a8730f}
-.td-go{flex:none;background:var(--tint);color:var(--blue)}
-.td-people{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,1fr);gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.3rem;scrollbar-width:none}
-.td-people::-webkit-scrollbar{display:none}
-.td-person{scroll-snap-align:start;background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:1rem;display:grid;gap:.15rem;align-content:start}
-.td-person b{font-size:.95rem;line-height:1.25;margin-top:.5rem}
-.td-person>span:not(.td-av):not(.td-heat){font-size:.8rem;color:var(--muted)}
-.td-person small{font-size:.72rem;color:var(--muted);margin-top:.3rem}
-.td-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(140deg,#3f82dd,#1f4f99)}
-.td-heat{height:6px;border-radius:99px;background:var(--tint);overflow:hidden;margin-top:.5rem}
-.td-heat i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3f82dd,#e0703b)}
-.td-kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem}
-.td-kpi{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:.9rem 1rem}
-.td-kpi.big{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:1rem;align-items:end;background:var(--ink);color:#fff}
-.td-kpi small{display:block;font-size:.74rem;font-weight:600;color:var(--muted)}
-.td-kpi.big small{color:rgba(255,255,255,.7)}
-.td-kpi b{display:block;font-size:1.5rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.td-kpi.big b{font-size:2.3rem;grid-row:2}
-.td-kpi b.sm{font-size:1.05rem;margin-top:.45rem}
-.td-spark{grid-column:2;grid-row:1/3;width:100%;height:56px;align-self:center}
-.td-spark polyline{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.td-kpi .up{grid-column:1/-1;font-size:.74rem;color:rgba(255,255,255,.6);margin-top:.2rem}
-.td-ehc{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:1rem}
-.td-ehc-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.9rem}
-.td-ehc-h b{display:block;font-size:1.05rem}
-.td-ehc-h span{font-size:.84rem;color:var(--muted)}
-.btn.ok{background:var(--ok)}.btn.blue{background:var(--blue)}
-.btn[disabled]{opacity:.85;cursor:default}
-.td-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem}
-.td-days i{font-style:normal;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:.74rem;font-weight:700;background:var(--tint);color:var(--muted)}
-.td-days i.on{background:var(--ok);color:#fff}
-.td-days i.now{background:#fff;color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
-.td-ask{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:1rem}
-.td-ask-chips{display:flex;flex-wrap:wrap;gap:.45rem}
-.td-ask .pill[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:none}
-.td-ask-hint{font-size:.84rem;color:var(--muted);margin-top:.8rem}
-.td-ans{display:flex;gap:.7rem;margin-top:.9rem;padding:.9rem;border-radius:14px;background:var(--tint);animation:up .3s var(--ease)}
-.td-ans svg{width:20px;height:20px;flex:none;color:var(--blue);margin-top:.1rem}
-.td-ans p{font-size:.92rem;line-height:1.5}
-@media(min-width:900px){.td-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.td-hero{padding:2.2rem 2.2rem 2rem}.td-ring{width:170px;height:170px}.td-ring b{font-size:2.8rem}}
-@media(max-width:520px){.td-hero{grid-template-columns:1fr}.td-ring{position:absolute;right:1rem;top:1.1rem;width:84px;height:84px}.td-ring span{font-size:.55rem}.td-ring b{font-size:1.4rem}.td-ring b i{font-size:.8rem}.td-hero h1{max-width:11ch}.td-kpis{grid-template-columns:1fr 1fr}.td-kpi.big b{font-size:2rem}}
-@media(prefers-reduced-motion:reduce){.td-rank-bar i,.td-ans{animation:none}.tr-val{transition:none}}
-.td-grid>.td-col{min-width:0}
-.td-hero,.td .chapter{animation:tdIn .6s var(--ease) both}
-.td .chapter:nth-child(2){animation-delay:.08s}.td .chapter:nth-child(3){animation-delay:.16s}
-@keyframes tdIn{from{opacity:0;transform:translateY(14px)}}
-@media(prefers-reduced-motion:reduce){.td-hero,.td .chapter{animation:none}}
-.td-ehc-h .btn{white-space:nowrap}
-.td-ask .pill{white-space:normal;text-align:left;line-height:1.3;padding-block:.45rem;max-width:100%}
-
-/* ===== Glass (Apple-style translucent material) for bars, tab bar, sheets ===== */
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-.top{background:rgba(244,248,254,.5);backdrop-filter:blur(28px) saturate(1.9);-webkit-backdrop-filter:blur(28px) saturate(1.9);box-shadow:inset 0 -1px 0 rgba(255,255,255,.7),0 1px 0 rgba(11,31,58,.05)}
-.tabs{background:rgba(255,255,255,.48);backdrop-filter:blur(26px) saturate(2);-webkit-backdrop-filter:blur(26px) saturate(2);border:1px solid rgba(255,255,255,.7);border-radius:30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(11,31,58,.05),0 16px 38px -14px rgba(11,31,58,.38)}
-.tabs::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%)}
-.tabs a{position:relative;border-radius:22px;padding:6px 0;transition:background .2s,color .2s}
-.tabs a[aria-current=page]{background:rgba(49,113,204,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
-.tabs .share-tab,.tabs .share-tab[aria-current=page]{background:none;box-shadow:none}
-.tabs .share-tab span{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 4px rgba(255,255,255,.45),0 10px 22px -8px rgba(31,79,153,.7)}
-.sheet-bg{background:rgba(15,27,45,.26);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.sheet{background:rgba(255,255,255,.8);backdrop-filter:blur(34px) saturate(1.8);-webkit-backdrop-filter:blur(34px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 -10px 40px -18px rgba(11,31,58,.4)}
-.toast{background:rgba(22,32,50,.62);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 30px -12px rgba(11,31,58,.5)}
-.busy{background:rgba(244,248,254,.55);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
-.pub-top{background:rgba(22,44,88,.66);backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8);box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)}
-@media(min-width:1024px){
-  .tabs{border-radius:0;border:0;border-right:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.55);box-shadow:inset -1px 0 0 rgba(11,31,58,.06)}
-  .tabs::before{background:linear-gradient(90deg,rgba(255,255,255,.4),rgba(255,255,255,0) 70%)}
-  .tabs a{padding:12px 14px;border-radius:12px}
-  .tabs .share-tab{padding:0}
-  .tabs .share-tab span{display:flex;align-items:center;justify-content:center}
-}
-}
-
-/* ===== Versions: Original / Boomers (50+) / Millennials (chosen in Me › App version, shared with the website) ===== */
-.gen-opt{align-items:flex-start}
-.gen-dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #9fb1cb;margin-top:.1rem}
-.gen-opt[aria-checked=true] .gen-dot{border-color:var(--blue);background:radial-gradient(circle,var(--blue) 45%,transparent 50%)}
-.gen-opt[aria-checked=true] .tx b{color:var(--blue)}
-/* Boomers: guided share card */
-.gd-card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:1.2rem}
-.gd-q{font-size:1.2rem;font-weight:700;line-height:1.3}
-.gd-s{color:var(--muted);margin:.4rem 0 1rem}
-.gd-opts{display:grid;gap:.6rem}
-.gd-opt{display:flex;align-items:center;gap:.9rem;width:100%;text-align:left;padding:.8rem .9rem;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);min-height:4.4rem;transition:border-color .16s,background .16s}
-.gd-opt:hover,.gd-opt:focus-visible{border-color:var(--blue);background:#fff}
-.gd-t{flex:1;min-width:0}.gd-t b{display:block;font-size:1.05rem}.gd-t span{display:block;font-size:.85rem;color:var(--muted)}
-.gd-opt .chev{width:20px;height:20px;color:var(--blue);flex:none}
-.gd-foot{margin-top:.9rem;font-size:.85rem;color:var(--muted);font-weight:600}
-/* Millennials: content library strip on Today */
-.ml-strip{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.1rem .1rem .6rem;margin-inline:-.1rem;scrollbar-width:none}
-.ml-strip::-webkit-scrollbar{display:none}
-.ml-card{flex:0 0 9.2rem;scroll-snap-align:start;text-align:left;display:grid;gap:.15rem}
-.ml-img{display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#0b0f17;margin-bottom:.4rem}
-.ml-img img{width:100%;height:100%;object-fit:cover;transition:scale .4s var(--ease)}
-.ml-img.shot{background:linear-gradient(180deg,#f6f8fb,#e3e8f0)}
-.ml-img.shot img{object-fit:contain;padding:12%;mix-blend-mode:multiply}
-.ml-card:hover .ml-img img{scale:1.04}
-.ml-card b{font-size:.92rem;line-height:1.25}
-.ml-card span:last-child{font-size:.75rem;color:var(--muted)}
-.ml-note{font-size:.85rem;color:var(--muted)}
-.ml-note a{color:var(--blue);font-weight:700}
-
-/* --- Boomers: larger print, serif headings, warm and solid, no game jargon --- */
-html[data-gen=boomers]{font-size:115%;--navy:#173d7a;--navy-2:#123266;--navy-3:#0f2a55;--blue:#1f5fb8;--muted:#3a4a62;--ink:#121a26;--bg:#fbf8f2;--tint:#f2ece0;--line:#d9d2c3;--gold:#f3c98b;--hero:linear-gradient(165deg,#1f5fb8,#173d7a 55%,#0f2a55)}
-html[data-gen=boomers].text-lg{font-size:128%}
-html[data-gen=boomers] body{letter-spacing:0;line-height:1.6}
-html[data-gen=boomers] h1,html[data-gen=boomers] h2,html[data-gen=boomers] h3,html[data-gen=boomers] .gd-q{font-family:"Lora",Georgia,serif;font-weight:700;letter-spacing:-.005em;line-height:1.2}
-html[data-gen=boomers] h1 em,html[data-gen=boomers] h2 em{font-weight:600;font-style:italic;color:#9a6a1c}
-html[data-gen=boomers] .td-hero h1 em{color:var(--gold)}
-html[data-gen=boomers] .td-chip.fire,html[data-gen=boomers] .td-rank{display:none}
-html[data-gen=boomers] .eyebrow{font-size:.8rem;letter-spacing:.06em}
-html[data-gen=boomers] .li .tx b{font-size:1.02rem}
-html[data-gen=boomers] .li .tx span{font-size:.9rem}
-html[data-gen=boomers] .note{font-size:.88rem}
-html[data-gen=boomers] .top,html[data-gen=boomers] .tabs,html[data-gen=boomers] .sheet{background:#fffdf9;backdrop-filter:none;-webkit-backdrop-filter:none}
-html[data-gen=boomers] .tabs::before{display:none}
-html[data-gen=boomers] .tabs{border:1.5px solid var(--line)}
-html[data-gen=boomers] .tabs a span{font-size:.8rem;font-weight:700}
-html[data-gen=boomers] .btn{min-height:3.1rem;font-size:1rem}
-
-/* --- Millennials: dark, sharp, media-first --- */
-html[data-gen=millennials]{--navy:#14213d;--navy-2:#0f1830;--navy-3:#080d1a;--ink:#0b0f17;--muted:#5a6476;--blue:#3d7bff;--blue-2:#6b9bff;--sky:#9fc0ff;--gold:#7ce3c4;--bg:#f5f6f9;--tint:#eceff5;--line:#e1e5ec;--hero:radial-gradient(60% 70% at 85% 10%,rgba(61,123,255,.45),transparent 65%),radial-gradient(45% 55% at 0% 100%,rgba(124,227,196,.16),transparent 70%),linear-gradient(165deg,#0b1222,#0a0f1c 60%,#070a13)}
-html[data-gen=millennials] h1,html[data-gen=millennials] h2,html[data-gen=millennials] h3{font-family:"Manrope",var(--sans);font-weight:800;letter-spacing:-.045em}
-html[data-gen=millennials] h1 em,html[data-gen=millennials] h2 em{font-weight:300;background:linear-gradient(90deg,var(--blue),#8a6bff 60%,#7ce3c4);-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-gen=millennials] .td-hero h1 em{background:linear-gradient(90deg,#9fc0ff,#b9a6ff 55%,#7ce3c4);-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-gen=millennials] .eyebrow i{background:var(--ink);color:#fff;border-radius:6px}
-html[data-gen=millennials] .btn{border-radius:12px}
-html[data-gen=millennials] .tabs a[aria-current=page]{background:rgba(11,15,23,.08)}
-html[data-gen=millennials] .tabs .share-tab span{background:linear-gradient(135deg,#3d7bff,#8a6bff)}
 </style>
 </head>
 <body>
@@ -541,13 +369,6 @@ html[data-gen=millennials] .tabs .share-tab span{background:linear-gradient(135d
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var root = document.documentElement, app = document.getElementById('app');
-  /* Version (same as the website's Settings): original, boomers (50+), millennials. Same facts, different look, words and emphasis. */
-  var GENS = [{ k: 'original', n: 'Original', d: 'The standard Legacy app.' }, { k: 'boomers', n: 'Boomers · 50+', d: 'Larger print, plain words, and a guided share each day.' }, { k: 'millennials', n: 'Millennials', d: 'Bold and quick. The content library right on your home screen.' }];
-  var GEN = 'original';
-  try { GEN = localStorage.getItem('ln-gen') || 'original'; } catch (e) {}
-  if (!/^(original|boomers|millennials)$/.test(GEN)) GEN = 'original';
-  root.dataset.gen = GEN;
-  function G(o, b, m) { return GEN === 'boomers' ? b : GEN === 'millennials' ? m : o; }
 
   /* ---------- state ---------- */
   var KEY = 'lnv11';
@@ -662,8 +483,8 @@ html[data-gen=millennials] .tabs .share-tab span{background:linear-gradient(135d
   var DM = [{ k: 'sms', n: 'Text', c: '#34C759' }, { k: 'whatsapp', n: 'WhatsApp', c: '#25D366' }, { k: 'line', n: 'LINE', c: '#06C755' }, { k: 'email', n: 'Email', c: '#3171CC' }];
   var SOC = [{ k: 'instagram', n: 'Instagram', c: '#D62976' }, { k: 'facebook', n: 'Facebook', c: '#1877F2' }, { k: 'tiktok', n: 'TikTok', c: '#111' }];
   var PN = { sms: 'Text', whatsapp: 'WhatsApp', line: 'LINE', email: 'Email', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
-  var D = { step: 0, aud: GEN === 'millennials' ? 'younger' : 'older', cult: 'us', name: '', contact: '', method: 'sms', social: [], sel: [], tab: 'bfun', msg: '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: null };
-  function resetDraft() { D = { step: 0, aud: GEN === 'millennials' ? 'younger' : 'older', cult: 'us', name: '', contact: '', method: 'sms', social: [], sel: [], tab: 'bfun', msg: '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: null }; }
+  var D = { step: 0, aud: 'older', cult: 'us', name: '', contact: '', method: 'sms', social: [], sel: [], tab: 'bfun', msg: '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: null };
+  function resetDraft() { D = { step: 0, aud: 'older', cult: 'us', name: '', contact: '', method: 'sms', social: [], sel: [], tab: 'bfun', msg: '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: null }; }
   function ytId(u) { var m = String(u || '').trim().match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#].*)?$/); return m ? m[1] : ''; }
   function shareByHash(h) { for (var i = 0; i < S.shares.length; i++) if (S.shares[i].hash === h) return S.shares[i]; return null; }
   function advance(h, st) { var s = shareByHash(h); if (s && (s.stage || 0) < st) { s.stage = st; save(); } }
@@ -716,9 +537,9 @@ html[data-gen=millennials] .tabs .share-tab span{background:linear-gradient(135d
   function tabs(active) {
     function t(href, key, label, ic) { return '<a href="' + href + '" data-go' + (active === key ? ' aria-current="page"' : '') + '>' + I[ic] + '<span>' + label + '</span></a>'; }
     if (S.mode === 'admin') return '<nav class="tabs" aria-label="Main">' + t('/today', 'today', 'Today', 'home') + t('/admin/campaigns', 'campaigns', 'Campaigns', 'mail') + t('/learn', 'learn', 'Learn', 'learn') + t('/grow', 'grow', 'Team', 'grow') + t('/me', 'me', 'Me', 'user') + '</nav>';
-    return '<nav class="tabs" aria-label="Main">' + t('/today', 'today', G('Today', 'Home', 'Today'), 'home') + t('/learn', 'learn', G('Learn', 'Lessons', 'Learn'), 'learn') +
+    return '<nav class="tabs" aria-label="Main">' + t('/today', 'today', 'Today', 'home') + t('/learn', 'learn', 'Learn', 'learn') +
       '<a href="/share" data-go class="share-tab"' + (active === 'share' ? ' aria-current="page"' : '') + ' aria-label="Share"><span>' + I.share + '</span><em class="sr">Share</em></a>' +
-      t('/grow', 'grow', G('Grow', 'People', 'Team'), 'grow') + t('/shop', 'shop', G('Shop', 'Store', 'Shop'), 'shop') + '</nav>';
+      t('/grow', 'grow', 'Grow', 'grow') + t('/shop', 'shop', 'Shop', 'shop') + '</nav>';
   }
   function top(title, opt) {
     opt = opt || {};
@@ -764,85 +585,18 @@ html[data-gen=millennials] .tabs .share-tab span{background:linear-gradient(135d
   /* ---------- views: today ---------- */
   function nextSession() { for (var i = 0; i < SESSIONS.length; i++) { var s = SESSIONS[i], d = doneCount(i); if (d < s.lessons.length) return i; } return SESSIONS.length - 1; }
   function doneCount(i) { return SESSIONS[i].lessons.filter(function (l, j) { return S.done[i + '.' + j]; }).length; }
-  function dayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-  var askI = -1;
-  var ASKS = [
-    ['How close am I to Bronze?', 'You’re at 1,140 of 1,500 CV, so 360 to go. One customer on a monthly pack usually covers most of that. Your warmest person right now is at the top of “Ready for you.”'],
-    ['What should I do first today?', 'Start with move one: it takes about {m} minutes and unlocks the next session. Then reply to the person who just opened your invite while it’s fresh.'],
-    ['What do I send someone who wants more energy?', 'Send the Energy product video from the library with a short personal line, like “You mentioned being wiped out by 3. This is what helped me.” Share builds it for you.']
-  ];
-  function ehcCur() { var d = S.ehcDay || 9; if (S.ehcLast && S.ehcLast !== dayKey()) d = Math.min(21, d + 1); return d; }
-  function ehcNext(d) {
-    for (var i = 1; i < EHC.length; i++) { var m = EHC[i].match(/Day (\d+):\s*(.*)/); if (m && +m[1] > d) return 'Next milestone: Day ' + m[1] + ', ' + m[2].replace(/[^\x20-\x7E\u2019]/g, '').trim(); }
-    return 'You finished the challenge.';
-  }
   function vToday() {
     var h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
     var ni = nextSession(), s = SESSIONS[ni], dc = doneCount(ni), pct = Math.round(dc / s.lessons.length * 100);
     var inv = S.shares.length, opened = S.shares.filter(function (x) { return (x.stage || 0) >= 1; }).length;
-    var people = S.shares.filter(function (x) { return (x.stage || 0) >= 1; }).map(function (x) { return { name: x.name, stage: x.stage, date: x.date, real: 1 }; })
-      .concat(SAMPLE_INVITES).sort(function (a, b) { return b.stage - a.stage; }).slice(0, 4);
-    var hot = people[0];
-    var mv = (S.moves && S.moves[dayKey()]) || {};
-    var MOVES = [
-      { k: 'learn', tag: 'Training · ' + s.min + ' min', tone: 'blue', t: (dc ? 'Finish ' : 'Start ') + s.label, why: 'Your next session. ' + dc + ' of ' + s.lessons.length + ' lessons done.', href: '/learn/' + ni, cta: dc ? 'Continue' : 'Begin' },
-      { k: 'follow', tag: G('Ready now', 'Has a question', 'Hot lead'), tone: 'hot', t: G('Follow up with ', 'Say hello to ', 'Hit up ') + hot.name, why: STAGES[hot.stage] + ' on ' + hot.date + '. ' + G('Reach out while it’s fresh.', 'A friendly note now is perfect timing.', 'Strike while it’s warm.'), href: '/grow', cta: 'Open' },
-      { k: 'share', tag: G('Two minutes', 'Easy', 'Two minutes'), tone: 'gold', t: G('Invite one new person', 'Share something helpful with one person', 'Send one thing from the library'), why: G('Pick what they care about and we write the message in your voice.', 'Choose who. We write a kind note for you to send by text or email.', 'It’s already made. Pick it, tweak it, send it.'), href: '/share', cta: G('Share', 'Start', 'Send') }
-    ];
-    var done = MOVES.filter(function (m) { return mv[m.k]; }).length, C = 2 * Math.PI * 52, off = C * (1 - done / 3);
-    var streak = (S.streak || 6), cv = 1140, goal = 1500, cvp = Math.round(cv / goal * 100);
-    var ehc = ehcCur(), ehcToday = S.ehcLast === dayKey();
-    var spark = [12, 18, 9, 26, 22, 31, 38], mx = Math.max.apply(null, spark);
-    var pts = spark.map(function (v, i) { return (i * (120 / (spark.length - 1))).toFixed(1) + ',' + (34 - v / mx * 30).toFixed(1); }).join(' ');
-    var ans = askI > -1 ? ASKS[askI][1].replace('{m}', s.min) : '';
-
-    var hero = '<section class="td-hero">' + (window.LXL ? '<span class="td-globe" aria-hidden="true">' + LXL.svg(1, 260) + '</span>' : '') +
-      '<div class="td-hero-tx"><span class="eyebrow light">' + greet + ', ' + esc(ME.first) + '</span>' +
-      '<h1>' + (GEN === 'boomers' ? (done === 3 ? 'All done for today. <em>Well done.</em>' : 'Here is your simple <em>list for today.</em>') : done === 3 ? 'All three done. <em>That’s a win.</em>' : (3 - done) + (3 - done === 1 ? ' move' : ' moves') + ' and you’re <em>done today.</em>') + '</h1>' +
-      '<div class="td-chips"><span class="td-chip fire">' + I.trophy + streak + '-day streak</span><span class="td-chip">' + I.cal + 'Day ' + ehc + ' of 21</span></div>' +
-      '<div class="td-rank"><div class="td-rank-h"><span>Star → Bronze</span><b>' + (goal - cv).toLocaleString() + ' CV to go</b></div><div class="td-rank-bar"><i style="width:' + cvp + '%"></i></div><small>' + cv.toLocaleString() + ' of ' + goal.toLocaleString() + ' CV this month</small></div></div>' +
-      '<div class="td-ring" role="img" aria-label="' + done + ' of 3 moves done today"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="tr-base"/><circle cx="60" cy="60" r="52" class="tr-val" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + off.toFixed(1) + '"/></svg><span><b>' + done + '<i>/3</i></b>today</span></div></section>';
-
-    var moves = '<section class="chapter">' + ch('01', G('Your moves today', 'Your list for today', 'Today’s game plan')) + '<div class="td-moves">' + MOVES.map(function (m, i) {
-      var d = !!mv[m.k];
-      return '<div class="td-move ' + m.tone + (d ? ' done' : '') + '"><button class="td-check" data-act="move" data-k="' + m.k + '" aria-pressed="' + d + '" aria-label="Mark done: ' + esc(m.t) + '">' + I.check + '</button>' +
-        '<div class="td-move-tx"><span class="td-tag">' + esc(m.tag) + '</span><b>' + esc(m.t) + '</b><span>' + esc(m.why) + '</span></div>' +
-        '<a class="btn sm td-go" href="' + m.href + '" data-go>' + m.cta + '</a></div>';
-    }).join('') + '</div></section>';
-
-    var ready = '<section class="chapter">' + ch('02', G('Ready for you', 'People who replied', 'Who’s interested')) + '<div class="td-people">' + people.map(function (p) {
-      var heat = [0, 34, 67, 100][p.stage] || 10, ini = p.name.replace('Sample Contact ', '').charAt(0);
-      return '<a class="td-person" href="/grow" data-go><span class="td-av">' + esc(ini) + '</span><b>' + esc(p.name) + '</b><span>' + esc(STAGES[p.stage]) + '</span>' +
-        '<span class="td-heat" aria-label="Interest ' + heat + '%"><i style="width:' + heat + '%"></i></span><small>' + esc(p.date) + (p.real ? '' : ' · sample') + '</small></a>';
-    }).join('') + '</div></section>';
-
-    var nums = '<section class="chapter">' + ch('03', G('This month', 'Your month', 'This month')) + '<div class="td-kpis">' +
-      '<div class="td-kpi big"><small>Earned</small><b>$57.25</b><svg class="td-spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '"/></svg><span class="up">Last 7 weeks</span></div>' +
-      '<div class="td-kpi"><small>Invites sent</small><b>' + inv + '</b></div><div class="td-kpi"><small>Opened</small><b>' + opened + '</b></div>' +
-      '<div class="td-kpi"><small>Your level</small><b class="sm">Training</b></div></div></section>';
-
-    var dots = ''; for (var i = 1; i <= 21; i++) dots += '<i class="' + (i < ehc || (i === ehc && ehcToday) ? 'on' : i === ehc ? 'now' : '') + '">' + i + '</i>';
-    var health = '<section class="chapter">' + ch('04', 'Elite Health Challenge') + '<div class="td-ehc"><div class="td-ehc-h"><div><b>Day ' + ehc + ' of 21</b><span>' + esc(ehcNext(ehc)) + '</span></div>' +
-      '<button class="btn sm ' + (ehcToday ? 'ok' : 'blue') + '" data-act="ehc"' + (ehcToday ? ' disabled' : '') + '>' + (ehcToday ? 'Checked in' : 'Check in') + '</button></div><div class="td-days">' + dots + '</div></div></section>';
-
-    var ask = '<section class="chapter">' + ch('05', G('Ask Legacy', 'Ask a question', 'Ask Legacy')) + '<div class="td-ask"><div class="td-ask-chips">' + ASKS.map(function (a, i) {
-      return '<button class="pill" data-act="ask" data-k="' + i + '" aria-pressed="' + (askI === i) + '">' + esc(a[0]) + '</button>'; }).join('') + '</div>' +
-      (ans ? '<div class="td-ans">' + I.info + '<p>' + esc(ans) + '</p></div>' : '<p class="td-ask-hint">Tap a question. Answers come from your numbers and Legacy’s training.</p>') + '</div></section>';
-
-    var up = '<section class="chapter">' + ch('06', 'Coming up') + '<div class="list"><a class="li" href="/learn/events" data-go><span class="pthumb"><img src="' + EVENTS[0].img + '" alt=""></span><span class="tx"><b>' + esc(EVENTS[0].t) + '</b><span>' + EVENTS[0].d + ' · ' + EVENTS[0].at + '</span></span>' + I.chev + '</a></div></section>';
-
-    var topBlock = '';
-    if (GEN === 'boomers') {
-      var pool = [512, 541, 511, 552, 516, 542], dn = new Date().getDate(), picks = [0, 1, 2].map(function (j) { return item(pool[(dn + j * 2) % pool.length]); });
-      topBlock = '<section class="chapter gd">' + ch('Today', 'Your share for today') + '<div class="gd-card"><p class="gd-q">Which one would you like to share today?</p><p class="gd-s">Pick one and I will write a kind note for you. You choose who gets it, and you can send it by text or email.</p><div class="gd-opts">' +
-        picks.map(function (it) { return '<button class="gd-opt" data-act="qs" data-k="' + it.id + '"><span class="pthumb' + (isShot(it.img) ? ' shot' : '') + '"><img src="' + it.img + '" alt=""></span><span class="gd-t"><b>' + esc(it.t) + '</b><span>' + esc(cat(it.c).n) + '</span></span>' + I.chev + '</button>'; }).join('') +
-        '</div><p class="gd-foot">Step 1 of 3 · about two minutes · nothing is posted online</p></div></section>';
-    } else if (GEN === 'millennials') {
-      topBlock = '<section class="chapter ml">' + ch('Library', 'Grab & send') + '<div class="ml-strip">' + LIB.slice(2, 10).concat(LIB.slice(0, 2)).map(function (it) {
-        return '<button class="ml-card" data-act="qs" data-k="' + it.id + '"><span class="ml-img' + (isShot(it.img) ? ' shot' : '') + '"><img src="' + it.img + '" alt=""></span><b>' + esc(it.t) + '</b><span>' + esc(cat(it.c).n) + '</span></button>'; }).join('') +
-        '</div><p class="ml-note">Everything’s already made. Pick one, make it yours, send. <a href="/share" data-go>Open the full library</a></p></section>';
-    }
-    var body = '<div class="td">' + hero + topBlock + '<div class="td-grid"><div class="td-col">' + moves + ready + ask + '</div><div class="td-col">' + nums + health + up + '</div></div></div>';
+    var body = pageH(greet + ', ' + ME.first, 'One small step <em>today.</em>') +
+      '<a class="hero-card" href="/learn/' + ni + '" data-go style="display:block">' + (window.LXL ? '<span class="hero-globe">' + LXL.svg(1, 170) + '</span>' : '') +
+      '<img class="hero-art" src="' + s.img + '" alt=""><span class="eyebrow light"><i>01</i>Your next step</span><h2>' + esc(s.label) + '</h2><p>' + s.lessons.length + ' lessons · ' + s.min + ' minutes</p>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div><div class="row"><span>' + dc + ' of ' + s.lessons.length + ' done</span><b style="color:#fff">' + (dc ? 'Continue' : 'Begin') + ' →</b></div></a>' +
+      '<section class="chapter">' + ch('02', 'Share something') +
+      '<a class="list" href="/share" data-go style="display:block"><div class="li"><span class="ic">' + I.share + '</span><span class="tx"><b>Send someone a personal invite</b><span>Pick from the library, preview it, send it.</span></span>' + I.chev + '</div></a></section>' +
+      '<section class="chapter">' + ch('03', 'This month') + '<div class="grid2"><div class="stat"><small>Earned</small><b>$57.25</b></div><div class="stat"><small>Invites sent</small><b>' + inv + '</b></div><div class="stat"><small>Opened</small><b>' + opened + '</b></div><div class="stat"><small>Your level</small><b style="font-size:1.15rem;margin-top:.5rem">Training</b></div></div></section>' +
+      '<section class="chapter">' + ch('04', 'Coming up') + '<div class="list"><a class="li" href="/learn/events" data-go><span class="pthumb"><img src="' + EVENTS[0].img + '" alt=""></span><span class="tx"><b>' + esc(EVENTS[0].t) + '</b><span>' + EVENTS[0].d + ' · ' + EVENTS[0].at + '</span></span>' + I.chev + '</a></div></section>';
     return shell('today', 'Today', body);
   }
 
@@ -1039,8 +793,7 @@ html[data-gen=millennials] .tabs .share-tab span{background:linear-gradient(135d
       '<a class="li" href="/notifications" data-go><span class="ic">' + I.bell + '</span><span class="tx"><b>Notifications</b></span>' + I.chev + '</a>' +
       '<div class="li"><span class="ic">' + I.gear + '</span><span class="tx"><b>Language</b><span>English</span></span></div>' +
       '<div class="li"><span class="ic">' + I.lock + '</span><span class="tx"><b>Password</b><span>Change on the live app</span></span></div></div></section>' +
-      '<section class="chapter">' + ch('03', 'App version') + '<div class="list" role="radiogroup" aria-label="App version">' + GENS.map(function (g) { return '<button class="li gen-opt" role="radio" aria-checked="' + (GEN === g.k) + '" data-act="gen" data-k="' + g.k + '"><span class="gen-dot" aria-hidden="true"></span><span class="tx"><b>' + g.n + '</b><span>' + g.d + '</span></span></button>'; }).join('') + '</div><p class="note">Also changes the website on this device. Same facts, prices and products in every version.</p></section>' +
-      '<section class="chapter">' + ch('04', 'View as') + '<div class="seg" style="background:var(--tint)" role="group" aria-label="View as"><button data-act="mode" data-k="dist" aria-pressed="' + (S.mode === 'dist') + '" style="' + (S.mode === 'dist' ? 'background:#fff;color:var(--navy)' : 'color:var(--muted)') + '">Distributor</button><button data-act="mode" data-k="admin" aria-pressed="' + (S.mode === 'admin') + '" style="' + (S.mode === 'admin' ? 'background:#fff;color:var(--navy)' : 'color:var(--muted)') + '">Admin</button></div></section>' +
+      '<section class="chapter">' + ch('03', 'View as') + '<div class="seg" style="background:var(--tint)" role="group" aria-label="View as"><button data-act="mode" data-k="dist" aria-pressed="' + (S.mode === 'dist') + '" style="' + (S.mode === 'dist' ? 'background:#fff;color:var(--navy)' : 'color:var(--muted)') + '">Distributor</button><button data-act="mode" data-k="admin" aria-pressed="' + (S.mode === 'admin') + '" style="' + (S.mode === 'admin' ? 'background:#fff;color:var(--navy)' : 'color:var(--muted)') + '">Admin</button></div></section>' +
       '<div style="margin-top:2rem"><button class="btn ghost block" data-act="logout">Log out</button></div><p class="note" style="text-align:center;margin-top:1rem">Legacy Ntw®k</p>';
     return shell(S.mode === 'admin' ? 'me' : '', 'Me', body);
   }
@@ -1238,12 +991,7 @@ html[data-gen=millennials] .tabs .share-tab span{background:linear-gradient(135d
     else if (act === 'text') { var on = root.classList.toggle('text-lg'); try { localStorage.setItem('lnv11-text', on ? 'lg' : 'md'); } catch (x) {} render(); }
     else if (act === 'mode') { S.mode = k; save(); go(k === 'admin' ? '/admin/campaigns' : '/today'); }
     else if (act === 'plan') { toast('Demo: plan changes are made on the live app.'); }
-    else if (act === 'move') { S.moves = S.moves || {}; var dk = dayKey(); S.moves[dk] = S.moves[dk] || {}; S.moves[dk][k] = !S.moves[dk][k]; save(); render(); if (S.moves[dk][k]) toast('Nice. One more down.'); }
-    else if (act === 'ehc') { if (S.ehcLast !== dayKey()) { S.ehcDay = ehcCur(); S.ehcLast = dayKey(); save(); render(); toast('Checked in for day ' + S.ehcDay + '.'); } }
-    else if (act === 'ask') { askI = askI === +k ? -1 : +k; render(); }
     else if (act === 'demo') { toast(k); }
-    else if (act === 'gen') { if (k !== GEN && /^(original|boomers|millennials)$/.test(k)) { GEN = k; root.dataset.gen = k; try { localStorage.setItem('ln-gen', k); } catch (x) {} resetDraft(); render(); toast('Switched to ' + GENS.filter(function (g) { return g.k === k; })[0].n + '.'); } }
-    else if (act === 'qs') { var qi = item(k); if (qi) { resetDraft(); D.sel = [qi.id]; D.tab = qi.c; D.step = 1; go('/share'); } }
     else if (act === 'logout') { setAuthed(false); S.mode = 'dist'; save(); go('/login'); }
   });
   function readDraft() {
