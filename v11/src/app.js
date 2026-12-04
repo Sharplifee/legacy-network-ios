@@ -4,6 +4,13 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var root = document.documentElement, app = document.getElementById('app');
+  /* Version (same as the website's Settings): original, boomers (50+), millennials. Same facts, different look, words and emphasis. */
+  var GENS = [{ k: 'original', n: 'Original', d: 'The standard Legacy app.' }, { k: 'boomers', n: 'Boomers · 50+', d: 'Larger print, plain words, and a guided share each day.' }, { k: 'millennials', n: 'Millennials', d: 'Bold and quick. The content library right on your home screen.' }];
+  var GEN = 'original';
+  try { GEN = localStorage.getItem('ln-gen') || 'original'; } catch (e) {}
+  if (!/^(original|boomers|millennials)$/.test(GEN)) GEN = 'original';
+  root.dataset.gen = GEN;
+  function G(o, b, m) { return GEN === 'boomers' ? b : GEN === 'millennials' ? m : o; }
 
   /* ---------- state ---------- */
   var KEY = 'lnv11';
@@ -118,8 +125,8 @@
   var DM = [{ k: 'sms', n: 'Text', c: '#34C759' }, { k: 'whatsapp', n: 'WhatsApp', c: '#25D366' }, { k: 'line', n: 'LINE', c: '#06C755' }, { k: 'email', n: 'Email', c: '#3171CC' }];
   var SOC = [{ k: 'instagram', n: 'Instagram', c: '#D62976' }, { k: 'facebook', n: 'Facebook', c: '#1877F2' }, { k: 'tiktok', n: 'TikTok', c: '#111' }];
   var PN = { sms: 'Text', whatsapp: 'WhatsApp', line: 'LINE', email: 'Email', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
-  var D = { step: 0, aud: 'older', cult: 'us', name: '', contact: '', method: 'sms', social: [], sel: [], tab: 'bfun', msg: '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: null };
-  function resetDraft() { D = { step: 0, aud: 'older', cult: 'us', name: '', contact: '', method: 'sms', social: [], sel: [], tab: 'bfun', msg: '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: null }; }
+  var D = { step: 0, aud: GEN === 'millennials' ? 'younger' : 'older', cult: 'us', name: '', contact: '', method: 'sms', social: [], sel: [], tab: 'bfun', msg: '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: null };
+  function resetDraft() { D = { step: 0, aud: GEN === 'millennials' ? 'younger' : 'older', cult: 'us', name: '', contact: '', method: 'sms', social: [], sel: [], tab: 'bfun', msg: '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: null }; }
   function ytId(u) { var m = String(u || '').trim().match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#].*)?$/); return m ? m[1] : ''; }
   function shareByHash(h) { for (var i = 0; i < S.shares.length; i++) if (S.shares[i].hash === h) return S.shares[i]; return null; }
   function advance(h, st) { var s = shareByHash(h); if (s && (s.stage || 0) < st) { s.stage = st; save(); } }
@@ -172,9 +179,9 @@
   function tabs(active) {
     function t(href, key, label, ic) { return '<a href="' + href + '" data-go' + (active === key ? ' aria-current="page"' : '') + '>' + I[ic] + '<span>' + label + '</span></a>'; }
     if (S.mode === 'admin') return '<nav class="tabs" aria-label="Main">' + t('/today', 'today', 'Today', 'home') + t('/admin/campaigns', 'campaigns', 'Campaigns', 'mail') + t('/learn', 'learn', 'Learn', 'learn') + t('/grow', 'grow', 'Team', 'grow') + t('/me', 'me', 'Me', 'user') + '</nav>';
-    return '<nav class="tabs" aria-label="Main">' + t('/today', 'today', 'Today', 'home') + t('/learn', 'learn', 'Learn', 'learn') +
+    return '<nav class="tabs" aria-label="Main">' + t('/today', 'today', G('Today', 'Home', 'Today'), 'home') + t('/learn', 'learn', G('Learn', 'Lessons', 'Learn'), 'learn') +
       '<a href="/share" data-go class="share-tab"' + (active === 'share' ? ' aria-current="page"' : '') + ' aria-label="Share"><span>' + I.share + '</span><em class="sr">Share</em></a>' +
-      t('/grow', 'grow', 'Grow', 'grow') + t('/shop', 'shop', 'Shop', 'shop') + '</nav>';
+      t('/grow', 'grow', G('Grow', 'People', 'Team'), 'grow') + t('/shop', 'shop', G('Shop', 'Store', 'Shop'), 'shop') + '</nav>';
   }
   function top(title, opt) {
     opt = opt || {};
@@ -242,8 +249,8 @@
     var mv = (S.moves && S.moves[dayKey()]) || {};
     var MOVES = [
       { k: 'learn', tag: 'Training · ' + s.min + ' min', tone: 'blue', t: (dc ? 'Finish ' : 'Start ') + s.label, why: 'Your next session. ' + dc + ' of ' + s.lessons.length + ' lessons done.', href: '/learn/' + ni, cta: dc ? 'Continue' : 'Begin' },
-      { k: 'follow', tag: 'Ready now', tone: 'hot', t: 'Follow up with ' + hot.name, why: STAGES[hot.stage] + ' on ' + hot.date + '. Reach out while it’s fresh.', href: '/grow', cta: 'Open' },
-      { k: 'share', tag: 'Two minutes', tone: 'gold', t: 'Invite one new person', why: 'Pick what they care about and we write the message in your voice.', href: '/share', cta: 'Share' }
+      { k: 'follow', tag: G('Ready now', 'Has a question', 'Hot lead'), tone: 'hot', t: G('Follow up with ', 'Say hello to ', 'Hit up ') + hot.name, why: STAGES[hot.stage] + ' on ' + hot.date + '. ' + G('Reach out while it’s fresh.', 'A friendly note now is perfect timing.', 'Strike while it’s warm.'), href: '/grow', cta: 'Open' },
+      { k: 'share', tag: G('Two minutes', 'Easy', 'Two minutes'), tone: 'gold', t: G('Invite one new person', 'Share something helpful with one person', 'Send one thing from the library'), why: G('Pick what they care about and we write the message in your voice.', 'Choose who. We write a kind note for you to send by text or email.', 'It’s already made. Pick it, tweak it, send it.'), href: '/share', cta: G('Share', 'Start', 'Send') }
     ];
     var done = MOVES.filter(function (m) { return mv[m.k]; }).length, C = 2 * Math.PI * 52, off = C * (1 - done / 3);
     var streak = (S.streak || 6), cv = 1140, goal = 1500, cvp = Math.round(cv / goal * 100);
@@ -254,25 +261,25 @@
 
     var hero = '<section class="td-hero">' + (window.LXL ? '<span class="td-globe" aria-hidden="true">' + LXL.svg(1, 260) + '</span>' : '') +
       '<div class="td-hero-tx"><span class="eyebrow light">' + greet + ', ' + esc(ME.first) + '</span>' +
-      '<h1>' + (done === 3 ? 'All three done. <em>That’s a win.</em>' : (3 - done) + (3 - done === 1 ? ' move' : ' moves') + ' and you’re <em>done today.</em>') + '</h1>' +
+      '<h1>' + (GEN === 'boomers' ? (done === 3 ? 'All done for today. <em>Well done.</em>' : 'Here is your simple <em>list for today.</em>') : done === 3 ? 'All three done. <em>That’s a win.</em>' : (3 - done) + (3 - done === 1 ? ' move' : ' moves') + ' and you’re <em>done today.</em>') + '</h1>' +
       '<div class="td-chips"><span class="td-chip fire">' + I.trophy + streak + '-day streak</span><span class="td-chip">' + I.cal + 'Day ' + ehc + ' of 21</span></div>' +
       '<div class="td-rank"><div class="td-rank-h"><span>Star → Bronze</span><b>' + (goal - cv).toLocaleString() + ' CV to go</b></div><div class="td-rank-bar"><i style="width:' + cvp + '%"></i></div><small>' + cv.toLocaleString() + ' of ' + goal.toLocaleString() + ' CV this month</small></div></div>' +
       '<div class="td-ring" role="img" aria-label="' + done + ' of 3 moves done today"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="tr-base"/><circle cx="60" cy="60" r="52" class="tr-val" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + off.toFixed(1) + '"/></svg><span><b>' + done + '<i>/3</i></b>today</span></div></section>';
 
-    var moves = '<section class="chapter">' + ch('01', 'Your moves today') + '<div class="td-moves">' + MOVES.map(function (m, i) {
+    var moves = '<section class="chapter">' + ch('01', G('Your moves today', 'Your list for today', 'Today’s game plan')) + '<div class="td-moves">' + MOVES.map(function (m, i) {
       var d = !!mv[m.k];
       return '<div class="td-move ' + m.tone + (d ? ' done' : '') + '"><button class="td-check" data-act="move" data-k="' + m.k + '" aria-pressed="' + d + '" aria-label="Mark done: ' + esc(m.t) + '">' + I.check + '</button>' +
         '<div class="td-move-tx"><span class="td-tag">' + esc(m.tag) + '</span><b>' + esc(m.t) + '</b><span>' + esc(m.why) + '</span></div>' +
         '<a class="btn sm td-go" href="' + m.href + '" data-go>' + m.cta + '</a></div>';
     }).join('') + '</div></section>';
 
-    var ready = '<section class="chapter">' + ch('02', 'Ready for you') + '<div class="td-people">' + people.map(function (p) {
+    var ready = '<section class="chapter">' + ch('02', G('Ready for you', 'People who replied', 'Who’s interested')) + '<div class="td-people">' + people.map(function (p) {
       var heat = [0, 34, 67, 100][p.stage] || 10, ini = p.name.replace('Sample Contact ', '').charAt(0);
       return '<a class="td-person" href="/grow" data-go><span class="td-av">' + esc(ini) + '</span><b>' + esc(p.name) + '</b><span>' + esc(STAGES[p.stage]) + '</span>' +
         '<span class="td-heat" aria-label="Interest ' + heat + '%"><i style="width:' + heat + '%"></i></span><small>' + esc(p.date) + (p.real ? '' : ' · sample') + '</small></a>';
     }).join('') + '</div></section>';
 
-    var nums = '<section class="chapter">' + ch('03', 'This month') + '<div class="td-kpis">' +
+    var nums = '<section class="chapter">' + ch('03', G('This month', 'Your month', 'This month')) + '<div class="td-kpis">' +
       '<div class="td-kpi big"><small>Earned</small><b>$57.25</b><svg class="td-spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '"/></svg><span class="up">Last 7 weeks</span></div>' +
       '<div class="td-kpi"><small>Invites sent</small><b>' + inv + '</b></div><div class="td-kpi"><small>Opened</small><b>' + opened + '</b></div>' +
       '<div class="td-kpi"><small>Your level</small><b class="sm">Training</b></div></div></section>';
@@ -281,13 +288,24 @@
     var health = '<section class="chapter">' + ch('04', 'Elite Health Challenge') + '<div class="td-ehc"><div class="td-ehc-h"><div><b>Day ' + ehc + ' of 21</b><span>' + esc(ehcNext(ehc)) + '</span></div>' +
       '<button class="btn sm ' + (ehcToday ? 'ok' : 'blue') + '" data-act="ehc"' + (ehcToday ? ' disabled' : '') + '>' + (ehcToday ? 'Checked in' : 'Check in') + '</button></div><div class="td-days">' + dots + '</div></div></section>';
 
-    var ask = '<section class="chapter">' + ch('05', 'Ask Legacy') + '<div class="td-ask"><div class="td-ask-chips">' + ASKS.map(function (a, i) {
+    var ask = '<section class="chapter">' + ch('05', G('Ask Legacy', 'Ask a question', 'Ask Legacy')) + '<div class="td-ask"><div class="td-ask-chips">' + ASKS.map(function (a, i) {
       return '<button class="pill" data-act="ask" data-k="' + i + '" aria-pressed="' + (askI === i) + '">' + esc(a[0]) + '</button>'; }).join('') + '</div>' +
       (ans ? '<div class="td-ans">' + I.info + '<p>' + esc(ans) + '</p></div>' : '<p class="td-ask-hint">Tap a question. Answers come from your numbers and Legacy’s training.</p>') + '</div></section>';
 
     var up = '<section class="chapter">' + ch('06', 'Coming up') + '<div class="list"><a class="li" href="/learn/events" data-go><span class="pthumb"><img src="' + EVENTS[0].img + '" alt=""></span><span class="tx"><b>' + esc(EVENTS[0].t) + '</b><span>' + EVENTS[0].d + ' · ' + EVENTS[0].at + '</span></span>' + I.chev + '</a></div></section>';
 
-    var body = '<div class="td">' + hero + '<div class="td-grid"><div class="td-col">' + moves + ready + ask + '</div><div class="td-col">' + nums + health + up + '</div></div></div>';
+    var topBlock = '';
+    if (GEN === 'boomers') {
+      var pool = [512, 541, 511, 552, 516, 542], dn = new Date().getDate(), picks = [0, 1, 2].map(function (j) { return item(pool[(dn + j * 2) % pool.length]); });
+      topBlock = '<section class="chapter gd">' + ch('Today', 'Your share for today') + '<div class="gd-card"><p class="gd-q">Which one would you like to share today?</p><p class="gd-s">Pick one and I will write a kind note for you. You choose who gets it, and you can send it by text or email.</p><div class="gd-opts">' +
+        picks.map(function (it) { return '<button class="gd-opt" data-act="qs" data-k="' + it.id + '"><span class="pthumb' + (isShot(it.img) ? ' shot' : '') + '"><img src="' + it.img + '" alt=""></span><span class="gd-t"><b>' + esc(it.t) + '</b><span>' + esc(cat(it.c).n) + '</span></span>' + I.chev + '</button>'; }).join('') +
+        '</div><p class="gd-foot">Step 1 of 3 · about two minutes · nothing is posted online</p></div></section>';
+    } else if (GEN === 'millennials') {
+      topBlock = '<section class="chapter ml">' + ch('Library', 'Grab & send') + '<div class="ml-strip">' + LIB.slice(2, 10).concat(LIB.slice(0, 2)).map(function (it) {
+        return '<button class="ml-card" data-act="qs" data-k="' + it.id + '"><span class="ml-img' + (isShot(it.img) ? ' shot' : '') + '"><img src="' + it.img + '" alt=""></span><b>' + esc(it.t) + '</b><span>' + esc(cat(it.c).n) + '</span></button>'; }).join('') +
+        '</div><p class="ml-note">Everything’s already made. Pick one, make it yours, send. <a href="/share" data-go>Open the full library</a></p></section>';
+    }
+    var body = '<div class="td">' + hero + topBlock + '<div class="td-grid"><div class="td-col">' + moves + ready + ask + '</div><div class="td-col">' + nums + health + up + '</div></div></div>';
     return shell('today', 'Today', body);
   }
 
@@ -484,7 +502,8 @@
       '<a class="li" href="/notifications" data-go><span class="ic">' + I.bell + '</span><span class="tx"><b>Notifications</b></span>' + I.chev + '</a>' +
       '<div class="li"><span class="ic">' + I.gear + '</span><span class="tx"><b>Language</b><span>English</span></span></div>' +
       '<div class="li"><span class="ic">' + I.lock + '</span><span class="tx"><b>Password</b><span>Change on the live app</span></span></div></div></section>' +
-      '<section class="chapter">' + ch('03', 'View as') + '<div class="seg" style="background:var(--tint)" role="group" aria-label="View as"><button data-act="mode" data-k="dist" aria-pressed="' + (S.mode === 'dist') + '" style="' + (S.mode === 'dist' ? 'background:#fff;color:var(--navy)' : 'color:var(--muted)') + '">Distributor</button><button data-act="mode" data-k="admin" aria-pressed="' + (S.mode === 'admin') + '" style="' + (S.mode === 'admin' ? 'background:#fff;color:var(--navy)' : 'color:var(--muted)') + '">Admin</button></div></section>' +
+      '<section class="chapter">' + ch('03', 'App version') + '<div class="list" role="radiogroup" aria-label="App version">' + GENS.map(function (g) { return '<button class="li gen-opt" role="radio" aria-checked="' + (GEN === g.k) + '" data-act="gen" data-k="' + g.k + '"><span class="gen-dot" aria-hidden="true"></span><span class="tx"><b>' + g.n + '</b><span>' + g.d + '</span></span></button>'; }).join('') + '</div><p class="note">Also changes the website on this device. Same facts, prices and products in every version.</p></section>' +
+      '<section class="chapter">' + ch('04', 'View as') + '<div class="seg" style="background:var(--tint)" role="group" aria-label="View as"><button data-act="mode" data-k="dist" aria-pressed="' + (S.mode === 'dist') + '" style="' + (S.mode === 'dist' ? 'background:#fff;color:var(--navy)' : 'color:var(--muted)') + '">Distributor</button><button data-act="mode" data-k="admin" aria-pressed="' + (S.mode === 'admin') + '" style="' + (S.mode === 'admin' ? 'background:#fff;color:var(--navy)' : 'color:var(--muted)') + '">Admin</button></div></section>' +
       '<div style="margin-top:2rem"><button class="btn ghost block" data-act="logout">Log out</button></div><p class="note" style="text-align:center;margin-top:1rem">Legacy Ntw®k</p>';
     return shell(S.mode === 'admin' ? 'me' : '', 'Me', body);
   }
@@ -686,6 +705,8 @@
     else if (act === 'ehc') { if (S.ehcLast !== dayKey()) { S.ehcDay = ehcCur(); S.ehcLast = dayKey(); save(); render(); toast('Checked in for day ' + S.ehcDay + '.'); } }
     else if (act === 'ask') { askI = askI === +k ? -1 : +k; render(); }
     else if (act === 'demo') { toast(k); }
+    else if (act === 'gen') { if (k !== GEN && /^(original|boomers|millennials)$/.test(k)) { GEN = k; root.dataset.gen = k; try { localStorage.setItem('ln-gen', k); } catch (x) {} resetDraft(); render(); toast('Switched to ' + GENS.filter(function (g) { return g.k === k; })[0].n + '.'); } }
+    else if (act === 'qs') { var qi = item(k); if (qi) { resetDraft(); D.sel = [qi.id]; D.tab = qi.c; D.step = 1; go('/share'); } }
     else if (act === 'logout') { setAuthed(false); S.mode = 'dist'; save(); go('/login'); }
   });
   function readDraft() {

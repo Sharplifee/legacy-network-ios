@@ -2,7 +2,7 @@
 (() => {
   const d = document, root = d.documentElement;
   const $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.gen === 'boomers';
 
   /* Intro: remove once it has played */
   const intro = $('#intro');
