@@ -227,7 +227,7 @@
       <div class="row" data-r><a class="btn btn-blue btn-lg" href="/contact">Talk with a real person${arrow}</a><a class="btn btn-line btn-lg" href="#start">Start the health challenge</a></div>
     </div></section>`);
     add(faq('tint', { h: 'Common questions, <em>plain answers.</em>', p: 'The things people ask us most. If your question is not here, we are happy to talk it through with you.', q: [
-      ['Do I need to be good with technology?', 'No. The app is simple, and your mentor will help you set it up and show you each step until it feels comfortable.'],
+      ['Do I need to be good with technology?', 'No. The app is simple, and your mentor will help you set it up and show you each step until it feels comfortable. Many of our members had never used anything like it before.'],
       ['Do I have to use Facebook or social media?', 'No. You can share by text message or email with people you already know. Posting online is completely optional.'],
       ['Do I have to sell to my friends and family?', 'Never with pressure. You share what has helped you, only with people you choose, using a kind note we help you write. If they are not interested, that is perfectly fine.'],
       ['What does it cost?', 'It is free to start. Full access is $39.99 a month, and you can cancel any time. Builder is $50 and Pro is $75 a month if you later want the extra business sessions.'],
@@ -247,7 +247,7 @@
     </div></section>`);
     add(faq('tint', { h: 'Real talk. <em>Straight answers.</em>', p: 'The questions people actually ask before they join.', q: [
       ['Is this one of those network marketing things?', 'It is a team-based business built around Synergy WorldWide products, so yes, you can earn by sharing and by helping others do the same. The difference is how it works here: a ready-made content library and an app that handles the busywork, so you share with people who are actually interested instead of pitching everyone you know.'],
-      ['Do I have to recruit my friends?', 'No. You can simply use the products and share what works for you. Building a team is your call, not a requirement.'],
+      ['Do I have to recruit my friends?', 'No. Plenty of people just use the products and share what works for them. Building a team is your call, not a requirement.'],
       ['Do I have to make my own content?', 'No. The library is stocked with videos, graphics and posts. Pick one, personalize it, send it.'],
       ['How much time does it take?', 'As much as you give it. The daily game plan takes a few minutes, and the training sessions are short enough for a lunch break.'],
       ['What does it cost?', 'Free to start. Full access is $39.99 a month, Builder $50, Pro $75. Month to month, cancel any time.'],
