@@ -444,31 +444,3 @@ main:has(.td){max-width:1100px}
 .ml-card span:last-child{font-size:.75rem;color:var(--muted)}
 .ml-note{font-size:.85rem;color:var(--muted)}
 .ml-note a{color:var(--blue);font-weight:700}
-
-/* --- Boomers: larger print, serif headings, warm and solid, no game jargon --- */
-html[data-gen=boomers]{font-size:115%;--navy:#173d7a;--navy-2:#123266;--navy-3:#0f2a55;--blue:#1f5fb8;--muted:#3a4a62;--ink:#121a26;--bg:#fbf8f2;--tint:#f2ece0;--line:#d9d2c3;--gold:#f3c98b;--hero:linear-gradient(165deg,#1f5fb8,#173d7a 55%,#0f2a55)}
-html[data-gen=boomers].text-lg{font-size:128%}
-html[data-gen=boomers] body{letter-spacing:0;line-height:1.6}
-html[data-gen=boomers] h1,html[data-gen=boomers] h2,html[data-gen=boomers] h3,html[data-gen=boomers] .gd-q{font-family:"Lora",Georgia,serif;font-weight:700;letter-spacing:-.005em;line-height:1.2}
-html[data-gen=boomers] h1 em,html[data-gen=boomers] h2 em{font-weight:600;font-style:italic;color:#9a6a1c}
-html[data-gen=boomers] .td-hero h1 em{color:var(--gold)}
-html[data-gen=boomers] .td-chip.fire,html[data-gen=boomers] .td-rank{display:none}
-html[data-gen=boomers] .eyebrow{font-size:.8rem;letter-spacing:.06em}
-html[data-gen=boomers] .li .tx b{font-size:1.02rem}
-html[data-gen=boomers] .li .tx span{font-size:.9rem}
-html[data-gen=boomers] .note{font-size:.88rem}
-html[data-gen=boomers] .top,html[data-gen=boomers] .tabs,html[data-gen=boomers] .sheet{background:#fffdf9;backdrop-filter:none;-webkit-backdrop-filter:none}
-html[data-gen=boomers] .tabs::before{display:none}
-html[data-gen=boomers] .tabs{border:1.5px solid var(--line)}
-html[data-gen=boomers] .tabs a span{font-size:.8rem;font-weight:700}
-html[data-gen=boomers] .btn{min-height:3.1rem;font-size:1rem}
-
-/* --- Millennials: dark, sharp, media-first --- */
-html[data-gen=millennials]{--navy:#14213d;--navy-2:#0f1830;--navy-3:#080d1a;--ink:#0b0f17;--muted:#5a6476;--blue:#3d7bff;--blue-2:#6b9bff;--sky:#9fc0ff;--gold:#7ce3c4;--bg:#f5f6f9;--tint:#eceff5;--line:#e1e5ec;--hero:radial-gradient(60% 70% at 85% 10%,rgba(61,123,255,.45),transparent 65%),radial-gradient(45% 55% at 0% 100%,rgba(124,227,196,.16),transparent 70%),linear-gradient(165deg,#0b1222,#0a0f1c 60%,#070a13)}
-html[data-gen=millennials] h1,html[data-gen=millennials] h2,html[data-gen=millennials] h3{font-family:"Manrope",var(--sans);font-weight:800;letter-spacing:-.045em}
-html[data-gen=millennials] h1 em,html[data-gen=millennials] h2 em{font-weight:300;background:linear-gradient(90deg,var(--blue),#8a6bff 60%,#7ce3c4);-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-gen=millennials] .td-hero h1 em{background:linear-gradient(90deg,#9fc0ff,#b9a6ff 55%,#7ce3c4);-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-gen=millennials] .eyebrow i{background:var(--ink);color:#fff;border-radius:6px}
-html[data-gen=millennials] .btn{border-radius:12px}
-html[data-gen=millennials] .tabs a[aria-current=page]{background:rgba(11,15,23,.08)}
-html[data-gen=millennials] .tabs .share-tab span{background:linear-gradient(135deg,#3d7bff,#8a6bff)}

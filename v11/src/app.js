@@ -11,6 +11,8 @@
   if (!/^(original|boomers|millennials)$/.test(GEN)) GEN = 'original';
   root.dataset.gen = GEN;
   function G(o, b, m) { return GEN === 'boomers' ? b : GEN === 'millennials' ? m : o; }
+  /* Boomers and Millennials are separate apps (app-b.js, app-m.js) that share this file's data, state and deep pages. */
+  function VAR() { return GEN !== 'original' && window.LNG && window.LNG[GEN] ? window.LNG[GEN] : null; }
 
   /* ---------- state ---------- */
   var KEY = 'lnv11';
@@ -191,7 +193,7 @@
       '<a class="ico-btn" href="/notifications" data-go aria-label="Notifications">' + I.bell + (S.seen.notifs ? '' : '<b class="dot"></b>') + '</a>' +
       '<a href="/me" data-go aria-label="Your account"><img class="avatar" src="' + ME.photo + '" alt=""></a></header>';
   }
-  function shell(active, title, body, opt) { return '<div class="shell"><img class="rail-logo" src="/img/logo-blue.png" alt="Legacy Network">' + top(title, opt) + '<main id="main">' + body + '</main>' + tabs(active) + '</div>'; }
+  function shell(active, title, body, opt) { var V = VAR(); if (V && V.shell) return V.shell(active, title, body, opt || {}); return '<div class="shell"><img class="rail-logo" src="/img/logo-blue.png" alt="Legacy Network">' + top(title, opt) + '<main id="main">' + body + '</main>' + tabs(active) + '</div>'; }
   function pageH(eyebrow, h, p) { return '<div class="page-h">' + (eyebrow ? '<span class="eyebrow">' + eyebrow + '</span>' : '') + '<h1>' + h + '</h1>' + (p ? '<p>' + p + '</p>' : '') + '</div>'; }
   function ch(n, label) { return '<span class="eyebrow"><i>' + n + '</i>' + label + '</span>'; }
 
@@ -606,6 +608,8 @@
     }
     if (p === '/login') { if (authed()) return go('/today', true); app.innerHTML = vLogin(); gateIntro(); return; }
     if (!authed()) return go('/login', true);
+    var V = VAR();
+    if (V) { var vh = V.route(p); if (vh) { app.innerHTML = vh; document.title = (V.title(p) || '') + 'Legacy Network'; V.after && V.after(p); return; } }
     var R = [[/^\/today$/, vToday], [/^\/learn$/, vLearn], [/^\/learn\/(\d+)$/, function (m) { return vSession(+m[1]); }], [/^\/learn\/events$/, vEvents], [/^\/learn\/library$/, vLibrary],
       [/^\/share$/, vShare], [/^\/grow$/, vGrow], [/^\/grow\/levels$/, vLevels], [/^\/shop$/, vShop], [/^\/cart$/, function () { return vCart(); }], [/^\/checkout$/, function () { return vCheckout(); }],
       [/^\/thanks\/([A-Za-z0-9-]+)$/, function (m) { return vThanks(m[1]); }], [/^\/shop\/orders$/, vOrders], [/^\/shop\/autoship$/, vAutoship], [/^\/me$/, vMe], [/^\/me\/plan$/, vPlan], [/^\/notifications$/, vNotifs],
@@ -705,7 +709,7 @@
     else if (act === 'ehc') { if (S.ehcLast !== dayKey()) { S.ehcDay = ehcCur(); S.ehcLast = dayKey(); save(); render(); toast('Checked in for day ' + S.ehcDay + '.'); } }
     else if (act === 'ask') { askI = askI === +k ? -1 : +k; render(); }
     else if (act === 'demo') { toast(k); }
-    else if (act === 'gen') { if (k !== GEN && /^(original|boomers|millennials)$/.test(k)) { GEN = k; root.dataset.gen = k; try { localStorage.setItem('ln-gen', k); } catch (x) {} resetDraft(); render(); toast('Switched to ' + GENS.filter(function (g) { return g.k === k; })[0].n + '.'); } }
+    else if (act === 'gen') { setGen(k); }
     else if (act === 'qs') { var qi = item(k); if (qi) { resetDraft(); D.sel = [qi.id]; D.tab = qi.c; D.step = 1; go('/share'); } }
     else if (act === 'logout') { setAuthed(false); S.mode = 'dist'; save(); go('/login'); }
   });
@@ -732,6 +736,10 @@
     var fe = t.closest && t.closest('.field.err'); if (fe) fe.classList.remove('err');
   });
 
+  function setGen(k) { if (k !== GEN && /^(original|boomers|millennials)$/.test(k)) { GEN = k; root.dataset.gen = k; try { localStorage.setItem('ln-gen', k); } catch (x) {} resetDraft(); go('/today', true); toast('Switched to ' + GENS.filter(function (g) { return g.k === k; })[0].n + '.'); } }
+  function capFor(o, p) { var keep = D; D = { step: 0, aud: o.aud || 'older', cult: o.cult || 'us', name: o.name || '', contact: '', method: 'sms', social: [], sel: o.sel || [], tab: 'bfun', msg: o.msg || '', video: '', cap: {}, pvTab: null, when: 'now', date: '', time: 540, hash: o.hash || 'preview' }; var out = defaultCap(p || 'sms'); D = keep; return out; }
+  function recordShare(o) { var s = { hash: o.hash || rid(16), name: o.name || 'Someone', contact: o.contact || '', platforms: o.platforms || ['sms'], captions: o.captions || {}, items: o.items || [], message: (o.message || '').slice(0, 1000), video: '', scheduled: '', at: 0, aud: o.aud || 'older', cult: 'us', date: today(), ts: Date.now(), stage: 0 }; S.shares.unshift(s); save(); return s; }
+  window.LNA = { S: S, save: save, go: go, render: render, toast: toast, busy: busy, sheet: sheet, closeSheet: closeSheet, esc: esc, I: I, ME: ME, SESSIONS: SESSIONS, EVENTS: EVENTS, LEVELS: LEVELS, LEVEL_REQ: LEVEL_REQ, PRODUCTS: PRODUCTS, prod: prod, LIB: LIB, CATS: CATS, cat: cat, item: item, isShot: isShot, EHC: EHC, EHC_DAY: EHC_DAY, ehcCur: ehcCur, dayKey: dayKey, PLANS: PLANS, STAGES: STAGES, SAMPLE_INVITES: SAMPLE_INVITES, PN: PN, rid: rid, today: today, inviteUrl: inviteUrl, capFor: capFor, recordShare: recordShare, cartCount: cartCount, addToCart: addToCart, setAuthed: setAuthed, GENS: GENS, gen: function () { return GEN; }, setGen: setGen, root: root };
   try { if (localStorage.getItem('lnv11-text') === 'lg') root.classList.add('text-lg'); } catch (e) {}
   render();
 })();
