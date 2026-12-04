@@ -23,13 +23,13 @@
   function toast(m) { $$('.toast').forEach(function (t) { t.remove(); }); var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = m; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
   function busy(v, t, s, ms, fn) { var d = document.createElement('div'); d.className = 'busy'; d.setAttribute('role', 'status'); d.innerHTML = window.LXL ? LXL.row(v, t, s, 48) : t; document.body.appendChild(d); setTimeout(function () { d.remove(); fn && fn(); }, ms || 900); }
   var I = {
-    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
-    learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5 12 4l10 4.5L12 13z"/><path d="M6 10.5V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/></svg>',
-    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
-    grow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5 5.8 17M12 11.5l6.2 5.5"/></svg>',
-    shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="a" cx="12" cy="12" r="5.4"/><path d="M12 3a9 9 0 1 1-8.6 6.3"/><path d="M12 8.4v3.8l2.5 1.6"/><circle cx="4.4" cy="5.4" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect class="a" x="7" y="2.8" width="14.2" height="11.6" rx="3.2"/><rect x="2.8" y="6.6" width="14.6" height="12" rx="3.2"/><path d="M8.6 10.4v4.4l3.9-2.2z" fill="currentColor"/><path d="M6 21.4h8.2"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M21 3 10.4 13.6l3.3 7.1z"/><path d="M21 3 3 10.2l7.4 3.4 3.3 7.1z"/><path d="M21 3 10.4 13.6"/></svg>',
+    grow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="a" cx="12" cy="12.4" r="8.2"/><circle cx="12" cy="5.8" r="2.6"/><circle cx="5.8" cy="16.8" r="2.6"/><circle cx="18.2" cy="16.8" r="2.6"/><path d="m10.7 8.1-3.5 6.4M13.3 8.1l3.5 6.4M8.4 16.8h7.2"/></svg>',
+    shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M4.8 9h14.4l-1 10.3a2 2 0 0 1-2 1.7H7.8a2 2 0 0 1-2-1.7z"/><path d="M4.8 9h14.4l-1 10.3a2 2 0 0 1-2 1.7H7.8a2 2 0 0 1-2-1.7z"/><path d="M8.8 9V7.1a3.2 3.2 0 0 1 6.4 0V9"/><path d="M9.4 13a2.6 2.6 0 0 0 5.2 0"/></svg>',
     cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6"/></svg>',
-    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M6 16.4V11a6 6 0 0 1 12 0v5.4l1.6 2.1H4.4z"/><path d="M6 16.4V11a6 6 0 0 1 12 0v5.4l1.6 2.1H4.4z"/><path d="M10 21a2.1 2.1 0 0 0 4 0M12 3.2V2"/></svg>',
     chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
@@ -37,15 +37,16 @@
     funnel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
     quote: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4H8.5c0 2 1 3 2.5 3.5V17c-3-.5-5-2.8-5-6.5zm8 0h4v4h-2.5c0 2 1 3 2.5 3.5V17c-3-.5-5-2.8-5-6.5z"/></svg>',
-    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
-    trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect class="a" x="3.4" y="9.6" width="17.2" height="11" rx="2.6"/><rect x="3.4" y="4.8" width="17.2" height="15.8" rx="3"/><path d="M3.4 9.6h17.2M8 2.8v3.6M16 2.8v3.6"/><circle cx="8.4" cy="14.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M7 3.6h10v5.6a5 5 0 0 1-10 0z"/><path d="M7 3.6h10v5.6a5 5 0 0 1-10 0z"/><path d="M7 5.6H4v1.2A3.2 3.2 0 0 0 7.2 10M17 5.6h3v1.2A3.2 3.2 0 0 1 16.8 10M12 14.2v3.6M8.2 20.6h7.6"/></svg>',
     money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2.1-1 2-2.5 2c-1.2 0-2.1-.5-2.6-1.3M12 6.5v11"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
     sms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 3z"/><path d="M8 10h8M8 13h5"/></svg>',
-    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="a" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4.4 20.4c1.2-3.7 4.1-5.6 7.6-5.6s6.4 1.9 7.6 5.6"/></svg>',
     gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>',
-    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>'
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M12 20s-7.4-4.4-9-9.4A4.9 4.9 0 0 1 12 7a4.9 4.9 0 0 1 9 3.6c-1.6 5-9 9.4-9 9.4z"/><path d="M12 20s-7.4-4.4-9-9.4A4.9 4.9 0 0 1 12 7a4.9 4.9 0 0 1 9 3.6c-1.6 5-9 9.4-9 9.4z"/><path d="M7 12h2.4l1.4-2.6 2.2 4.6 1.2-2H17"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M8.5 2.8h7l4 4v11.4a2 2 0 0 1-2 2h-9z"/><path d="M6.5 5.2h7.4l3.6 3.6v10.4a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V7.2a2 2 0 0 1 2-2z"/><path d="M8.2 13h6M8.2 16.6h4"/></svg>'
   };
 
   /* ---------- real content (from the live Legacy Network app) ---------- */
@@ -171,15 +172,15 @@
   window.addEventListener('popstate', render);
   function tabs(active) {
     function t(href, key, label, ic) { return '<a href="' + href + '" data-go' + (active === key ? ' aria-current="page"' : '') + '>' + I[ic] + '<span>' + label + '</span></a>'; }
-    if (S.mode === 'admin') return '<nav class="tabs" aria-label="Main">' + t('/today', 'today', 'Today', 'home') + t('/admin/campaigns', 'campaigns', 'Campaigns', 'mail') + t('/learn', 'learn', 'Learn', 'learn') + t('/grow', 'grow', 'Team', 'grow') + t('/me', 'me', 'Me', 'user') + '</nav>';
-    return '<nav class="tabs" aria-label="Main">' + t('/today', 'today', 'Today', 'home') + t('/learn', 'learn', 'Learn', 'learn') +
-      '<a href="/share" data-go class="share-tab"' + (active === 'share' ? ' aria-current="page"' : '') + ' aria-label="Share"><span>' + I.share + '</span><em class="sr">Share</em></a>' +
-      t('/grow', 'grow', 'Grow', 'grow') + t('/shop', 'shop', 'Shop', 'shop') + '</nav>';
+    if (S.mode === 'admin') return '<nav class="tabs" aria-label="Main">' + t('/learn', 'learn', 'Learn', 'learn') + t('/today', 'today', 'Today', 'home') + t('/admin/campaigns', 'campaigns', 'Campaigns', 'mail') + t('/grow', 'grow', 'Team', 'grow') + t('/me', 'me', 'Me', 'user') + '</nav>';
+    return '<nav class="tabs" aria-label="Main">' + t('/learn', 'learn', 'Learn', 'learn') + t('/today', 'today', 'Today', 'home') +
+      '<a href="/share" data-go class="share-tab"' + (active === 'share' ? ' aria-current="page"' : '') + ' aria-label="Share"><span>' + I.share + '</span><em>Share</em></a>' +
+      t('/grow', 'grow', 'Team', 'grow') + t('/shop', 'shop', 'Shop', 'shop') + '</nav>';
   }
   function top(title, opt) {
     opt = opt || {};
     var n = cartCount();
-    return '<header class="top">' + (opt.back ? '<a class="back" href="' + opt.back + '" data-go>' + I.back + (opt.backLabel || 'Back') + '</a><span class="t"></span>' : '<span class="t">' + esc(title) + '</span>') +
+    return '<header class="top">' + (opt.back ? '<a class="back" href="' + opt.back + '" data-go>' + I.back + (opt.backLabel || 'Back') + '</a><span class="t"></span>' : '<span class="t"><img class="t-logo" src="/img/logo-blue.png" alt="Legacy Network"><span class="sr">' + esc(title) + '</span></span>') +
       (opt.cart ? '<a class="ico-btn" href="/cart" data-go aria-label="Cart, ' + n + ' items">' + I.cart + (n ? '<b>' + n + '</b>' : '') + '</a>' : '') +
       '<a class="ico-btn" href="/notifications" data-go aria-label="Notifications">' + I.bell + (S.seen.notifs ? '' : '<b class="dot"></b>') + '</a>' +
       '<a href="/me" data-go aria-label="Your account"><img class="avatar" src="' + ME.photo + '" alt=""></a></header>';
@@ -293,15 +294,31 @@
 
   /* ---------- views: learn ---------- */
   function vLearn() {
-    var body = pageH('Training', 'Learn at <em>your pace.</em>', 'Nine short sessions. Most take under ten minutes.') + '<div class="list">' +
-      SESSIONS.map(function (s, i) {
-        var dc = doneCount(i), all = dc === s.lessons.length;
-        return '<a class="li" href="/learn/' + i + '" data-go><span class="sthumb"><img src="' + s.img + '" alt="">' + (all ? '<i>' + I.check + '</i>' : '') + '</span><span class="tx"><small class="muted" style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase">' + (i === 0 ? 'Start here' : 'Session ' + i) + '</small><b>' + esc(s.t) + (s.tier ? ' <span class="tag gold">' + s.tier + '</span>' : '') + '</b><span>' + s.lessons.length + ' lessons · ' + s.min + ' min' + (dc && !all ? ' · ' + dc + ' done' : '') + '</span></span>' + I.chev + '</a>';
-      }).join('') + '</div>' +
-      '<section class="chapter">' + ch('More', 'Keep learning') + '<div class="list">' +
-      '<a class="li" href="/learn/events" data-go><span class="ic">' + I.cal + '</span><span class="tx"><b>Events</b><span>Live calls and presentations</span></span>' + I.chev + '</a>' +
-      '<a class="li" href="/learn/library" data-go><span class="ic">' + I.doc + '</span><span class="tx"><b>Library</b><span>Product and business education</span></span>' + I.chev + '</a></div></section>';
-    return shell('learn', 'Learn', body);
+    var ni = nextSession(), s = SESSIONS[ni], total = 0, doneAll = 0, minLeft = 0;
+    SESSIONS.forEach(function (x, i) { total += x.lessons.length; var d = doneCount(i); doneAll += d; x.lessons.forEach(function (l, j) { if (!S.done[i + '.' + j]) minLeft += l[1]; }); });
+    var li = 0; while (li < s.lessons.length - 1 && S.done[ni + '.' + li]) li++;
+    var les = s.lessons[li], pct = Math.round(doneAll / total * 100), C = 2 * Math.PI * 30;
+    var ehc = ehcCur(), ehcToday = S.ehcLast === dayKey(), hot = S.shares.filter(function (x) { return (x.stage || 0) >= 1; }).length || 2;
+    var hero = '<section class="lh">' + (window.LXL ? '<span class="lh-globe" aria-hidden="true">' + LXL.svg(1, 300) + '</span>' : '') +
+      '<div class="lh-top"><span class="lh-k"><i></i>' + (doneAll ? 'Up next' : 'Start here') + ' · ' + (ni === 0 ? 'Welcome' : 'Session ' + ni) + '</span>' +
+      '<span class="lh-ring" role="img" aria-label="' + pct + '% of training complete"><svg viewBox="0 0 68 68"><circle cx="34" cy="34" r="30" class="r0"/><circle cx="34" cy="34" r="30" class="r1" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + (C * (1 - pct / 100)).toFixed(1) + '"/></svg><b>' + pct + '<small>%</small></b></span></div>' +
+      '<h1>' + esc(s.t) + '</h1>' +
+      '<a class="lh-play" href="/learn/' + ni + '" data-go><span class="lh-art"><img src="' + s.img + '" alt=""><i>' + I.play + '</i></span><span class="lh-ptx"><small>Lesson ' + (li + 1) + ' of ' + s.lessons.length + ' · ' + les[1] + ' min</small><b>' + esc(les[0]) + '</b></span><span class="lh-go">' + (doneAll ? 'Continue' : 'Begin') + I.chev + '</span></a>' +
+      '<div class="lh-stats"><div><b>' + doneAll + '<small>/' + total + '</small></b><span>Lessons</span></div><div><b>' + minLeft + '<small> min</small></b><span>Remaining</span></div><div><b>' + (S.streak || 6) + '<small> days</small></b><span>Streak</span></div></div></section>';
+    var quick = '<section class="chapter">' + ch('01', 'Next for you') + '<div class="lq">' +
+      '<a class="lq-c c1" href="/share" data-go><span class="lq-i">' + I.share + '</span><b>Share with someone</b><span>We write the message. Two minutes.</span></a>' +
+      '<a class="lq-c c2" href="/grow" data-go><span class="lq-i">' + I.grow + '</span><b>' + hot + ' people to follow up</b><span>They opened what you sent.</span></a>' +
+      '<a class="lq-c c3" href="/today" data-go><span class="lq-i">' + I.heart + '</span><b>Day ' + ehc + ' of 21</b><span>' + (ehcToday ? 'Checked in today.' : 'Check in on your health challenge.') + '</span></a></div></section>';
+    var path = '<section class="chapter">' + ch('02', 'Your training path') + '<div class="list jl">' +
+      SESSIONS.map(function (x, i) {
+        var dc = doneCount(i), n = x.lessons.length, all = dc === n, cur = i === ni && !all, p = Math.round(dc / n * 100);
+        return '<a class="li jr' + (all ? ' done' : cur ? ' cur' : '') + '" href="/learn/' + i + '" data-go><span class="jr-ring" style="--p:' + p + '"><span class="sthumb"><img src="' + x.img + '" alt="">' + (all ? '<i>' + I.check + '</i>' : '') + '</span></span>' +
+          '<span class="tx"><small class="jr-k">' + (i === 0 ? 'Start here' : 'Session ' + i) + (cur ? ' <em>Now</em>' : '') + '</small><b>' + esc(x.t) + (x.tier ? ' <span class="tag gold">' + x.tier + '</span>' : '') + '</b><span>' + n + ' lessons · ' + x.min + ' min' + (dc && !all ? ' · ' + dc + ' done' : all ? ' · Complete' : '') + '</span></span>' + I.chev + '</a>';
+      }).join('') + '</div></section>' +
+      '<section class="chapter">' + ch('03', 'Keep learning') + '<div class="lm">' +
+      '<a class="lm-c" href="/learn/events" data-go><img src="' + EVENTS[0].img + '" alt=""><span><small>' + I.cal + 'Live</small><b>Events</b><em>Calls and presentations</em></span></a>' +
+      '<a class="lm-c" href="/learn/library" data-go><img src="/img/l/globe.webp" alt=""><span><small>' + I.doc + 'On demand</small><b>Library</b><em>Product and business education</em></span></a></div></section>';
+    return shell('learn', 'Learn', '<div class="lw">' + hero + quick + path + '</div>');
   }
   function vSession(i) {
     var s = SESSIONS[i]; if (!s) return vLearn();
@@ -572,7 +589,7 @@
   var PUB = /^\/i\/([A-Za-z0-9]{4,40})(?:\/(store|cart|checkout|join|thanks\/[A-Za-z0-9-]+|view\/\d+))?$/;
   function render() {
     var p = path(), html = '', m;
-    if (p === '/') { if (window.__LNV11_APP) return go(authed() ? '/today' : '/login', true); location.replace('/'); return; }
+    if (p === '/') { if (window.__LNV11_APP) return go(authed() ? '/learn' : '/login', true); location.replace('/'); return; }
     if ((m = p.match(PUB))) {
       document.title = 'Legacy Network';
       var h = m[1], sub = m[2] || '';
@@ -585,17 +602,17 @@
       else if (sub.indexOf('view/') === 0) html = vFunnel(h, sub.slice(5));
       if (html) app.innerHTML = html; return;
     }
-    if (p === '/login') { if (authed()) return go('/today', true); app.innerHTML = vLogin(); gateIntro(); return; }
+    if (p === '/login') { if (authed()) return go('/learn', true); app.innerHTML = vLogin(); gateIntro(); return; }
     if (!authed()) return go('/login', true);
     var R = [[/^\/today$/, vToday], [/^\/learn$/, vLearn], [/^\/learn\/(\d+)$/, function (m) { return vSession(+m[1]); }], [/^\/learn\/events$/, vEvents], [/^\/learn\/library$/, vLibrary],
       [/^\/share$/, vShare], [/^\/grow$/, vGrow], [/^\/grow\/levels$/, vLevels], [/^\/shop$/, vShop], [/^\/cart$/, function () { return vCart(); }], [/^\/checkout$/, function () { return vCheckout(); }],
       [/^\/thanks\/([A-Za-z0-9-]+)$/, function (m) { return vThanks(m[1]); }], [/^\/shop\/orders$/, vOrders], [/^\/shop\/autoship$/, vAutoship], [/^\/me$/, vMe], [/^\/me\/plan$/, vPlan], [/^\/notifications$/, vNotifs],
       [/^\/admin\/campaigns$/, vCampaigns], [/^\/admin\/campaigns\/ehc$/, vEhc], [/^\/admin\/sms$/, vSms]];
     for (var i = 0; i < R.length; i++) { m = p.match(R[i][0]); if (m) { html = R[i][1](m); break; } }
-    if (!html) return go('/today', true);
+    if (!html) return go('/learn', true);
     app.innerHTML = html;
     gateIntro();
-    var titles = { '/today': 'Today', '/learn': 'Learn', '/share': 'Share', '/grow': 'Grow', '/shop': 'Shop', '/me': 'Me' };
+    var titles = { '/today': 'Today', '/learn': 'Learn', '/share': 'Share', '/grow': 'Team', '/shop': 'Shop', '/me': 'Me' };
     document.title = (titles[p] ? titles[p] + ' · ' : '') + 'Legacy Network';
   }
 
@@ -680,7 +697,7 @@
     else if (act === 'bd-pick') { var kv = k.split(':'); S.bd[ph][kv[0]] = kv[1]; save(); render(); }
     else if (act === 'bd-step') { S.bd[ph].step = +k; save(); render(); window.scrollTo(0, 0); }
     else if (act === 'text') { var on = root.classList.toggle('text-lg'); try { localStorage.setItem('lnv11-text', on ? 'lg' : 'md'); } catch (x) {} render(); }
-    else if (act === 'mode') { S.mode = k; save(); go(k === 'admin' ? '/admin/campaigns' : '/today'); }
+    else if (act === 'mode') { S.mode = k; save(); go(k === 'admin' ? '/admin/campaigns' : '/learn'); }
     else if (act === 'plan') { toast('Demo: plan changes are made on the live app.'); }
     else if (act === 'move') { S.moves = S.moves || {}; var dk = dayKey(); S.moves[dk] = S.moves[dk] || {}; S.moves[dk][k] = !S.moves[dk][k]; save(); render(); if (S.moves[dk][k]) toast('Nice. One more down.'); }
     else if (act === 'ehc') { if (S.ehcLast !== dayKey()) { S.ehcDay = ehcCur(); S.ehcLast = dayKey(); save(); render(); toast('Checked in for day ' + S.ehcDay + '.'); } }
@@ -700,7 +717,7 @@
   }
   document.addEventListener('submit', function (e) {
     var f = e.target.closest('[data-form=login]'); if (!f) return; e.preventDefault();
-    setAuthed(true); go(S.mode === 'admin' ? '/admin/campaigns' : '/today');
+    setAuthed(true); go(S.mode === 'admin' ? '/admin/campaigns' : '/learn');
   });
   document.addEventListener('input', function (e) {
     var t = e.target;
