@@ -803,10 +803,11 @@
   });
 
   /* Top bar turns to glass once the page moves; the tab bar tucks in on the way down and returns on the way up. */
-  /* Glass chooser: open any page with ?glass to try three strengths of see-through glass; the choice is remembered on this device only. */
+  /* Glass: Frosted is the standing look. Open any page with ?glass to compare the other styles. */
   (function () {
     var G = [['d', 'Oteo'], ['a', 'Clear'], ['b', 'Frosted'], ['c', 'Tinted']], q = /[?&]glass(?:=([abcd]|off))?/.exec(location.search), cur = null;
-    try { if (q) { if (q[1] === 'off') localStorage.removeItem('lnv11-glass'); else localStorage.setItem('lnv11-glass', q[1] || localStorage.getItem('lnv11-glass') || 'd'); } cur = localStorage.getItem('lnv11-glass'); } catch (e) { cur = q && q[1] !== 'off' ? (q[1] || 'd') : null; }
+    /* Frosted is the chosen look. Adding ?glass to the address brings the chooser back for comparing. */
+    if (!q) cur = 'b'; else if (q[1] === 'off') cur = null; else { try { cur = q[1] || localStorage.getItem('lnv11-glass') || 'b'; localStorage.setItem('lnv11-glass', cur); } catch (e) { cur = q[1] || 'b'; } }
     if (!cur) return;
     root.setAttribute('data-glass', cur);
     if (!q) return;
