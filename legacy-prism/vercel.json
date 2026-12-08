@@ -1,1 +1,5 @@
-{ "framework": null, "buildCommand": "echo done", "installCommand": "echo skip", "outputDirectory": ".", "rewrites": [ { "source": "/((?!engine/|img/|v3/).*)", "destination": "/index.html" } ] }
+{ "framework": null, "buildCommand": "echo done", "installCommand": "echo skip", "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/m/:file", "destination": "https://d119pue9tv2lcq.cloudfront.net/mediapool/:file" },
+    { "source": "/((?!engine/|img/|v3/|m/).*)", "destination": "/index.html" }
+  ] }
