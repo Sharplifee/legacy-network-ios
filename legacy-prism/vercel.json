@@ -1,0 +1,1 @@
+{ "framework": null, "buildCommand": "echo done", "installCommand": "echo skip", "outputDirectory": ".", "rewrites": [ { "source": "/((?!engine/|img/|v3/).*)", "destination": "/index.html" } ] }
