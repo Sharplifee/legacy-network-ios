@@ -7,7 +7,7 @@ import { ASPECTS, PLATFORMS, REGIONS, LANGUAGES, FREE_MAX_SECONDS } from '/engin
 const AI = 'https://lbvaosyfikkpvcwksiph.supabase.co/functions/v1/prism-ai';
 export async function ai(action, body = {}) {
   // picking the best moment should never hold a make up: if the free models are slow, Prism moves on after 35 seconds
-  const wait = { plan: 35000, copy: 60000 }[action];
+  const wait = { plan: 35000 }[action];
   const r = await fetch(AI, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, ...body }), signal: wait && AbortSignal.timeout ? AbortSignal.timeout(wait) : undefined });
   const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || ('AI step failed (' + r.status + ')')); return j;
 }
