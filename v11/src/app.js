@@ -802,6 +802,18 @@
   });
 
   /* Top bar turns to glass once the page moves; the tab bar tucks in on the way down and returns on the way up. */
+  /* Glass chooser: open any page with ?glass to try three strengths of see-through glass; the choice is remembered on this device only. */
+  (function () {
+    var G = [['a', 'Clear'], ['b', 'Frosted'], ['c', 'Tinted']], q = /[?&]glass(?:=([abc]|off))?/.exec(location.search), cur = null;
+    try { if (q) { if (q[1] === 'off') localStorage.removeItem('lnv11-glass'); else localStorage.setItem('lnv11-glass', q[1] || localStorage.getItem('lnv11-glass') || 'a'); } cur = localStorage.getItem('lnv11-glass'); } catch (e) { cur = q && q[1] !== 'off' ? (q[1] || 'a') : null; }
+    if (!cur) return;
+    root.setAttribute('data-glass', cur);
+    if (!q) return;
+    var el = document.createElement('div'); el.className = 'glass-pick'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Glass style');
+    function draw() { el.innerHTML = G.map(function (g) { return '<button data-g="' + g[0] + '" aria-pressed="' + (g[0] === cur) + '">' + g[1] + '</button>'; }).join('') + '<button class="x" data-g="x" aria-label="Hide">Done</button>'; }
+    el.addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (!b) return; var g = b.getAttribute('data-g'); if (g === 'x') { el.remove(); return; } cur = g; root.setAttribute('data-glass', g); try { localStorage.setItem('lnv11-glass', g); } catch (x) {} draw(); });
+    draw(); document.body.appendChild(el);
+  })();
   var spyLock = 0;
   function setSpy(k) { var row = $('#spy'); if (!row) return; $$('.pill', row).forEach(function (pl) { var on = pl.getAttribute('data-k') === k; pl.setAttribute('aria-pressed', on); if (on) row.scrollTo({ left: pl.offsetLeft - 16, behavior: 'smooth' }); }); }
   function spy() { if (!$('#spy') || Date.now() < spyLock) return; var cur = null; $$('.lib-sec').forEach(function (x) { if (x.getBoundingClientRect().top < 190) cur = x.getAttribute('data-sec'); }); cur = cur || CATS[0].k; if (cur !== D.tab) { D.tab = cur; setSpy(cur); } }
