@@ -296,8 +296,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="ch" id="restart"><div class="wrap">
  <div class="chead"><span>/09</span><span>Restart</span><span>First 90 days</span></div>
- <div class="split"><p class="say">Dianne's dormant network becomes <b>the first 90 days of proof.</b></p>
- <p class="note">From the Nov 6 back-office export. The October model expects 2% of former team members back as builders and 6% of all records back as customers in 2027. <b>The bar to beat, not a promise.</b></p></div>
+ <div class="split"><p class="say">The restart proves the app. <b>It cannot rebuild the weak leg on its own.</b></p>
+ <p class="note">Pool from the Nov 6 export (checked). Lapsed shoppers come back at 12 to 20% in online retail, but these records have been dormant 5+ years, so the model uses 2 to 8% (guess). <b>About 70 customers and 30 builders, worth roughly 16,000 CV a month: 9% of the 181,000 GV the weak leg lost this year.</b> Closing the gap takes about 1,500 active customers, or one or two leaders placed in that leg.</p></div>
  <div class="fun" id="fun"></div>
 </div></section>
 
@@ -311,7 +311,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="ch" id="adoption"><div class="wrap">
  <div class="chead"><span>/10</span><span>Adoption</span><span>2027 to 2031</span></div>
- <div class="split"><p class="say">At medium effort, <b>about 18,400 members by 2029,</b> and Synergy licenses early that year.</p>
+ <div class="split"><p class="say">Without Synergy, <b>about 4,000 members and $150K a year by 2029.</b> The million-dollar version needs a licence.</p>
  <p class="note" id="adnote"></p></div>
  <div class="tabs" id="eff"></div>
  <div class="chart"><svg id="adsvg" role="img" aria-label="Members on Legacy by year for the chosen effort level"></svg><div class="tip" id="tip"></div></div>
@@ -347,10 +347,10 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
  </div>
  <div class="box calc">
   <div><span class="cap">Revenue model · illustration, not a forecast</span>
-   <label for="cu">Members on the app <output id="ocu"></output></label><input id="cu" type="range" min="500" max="25000" step="100" value="1100">
-   <label for="cp">Share who pay <output id="ocp"></output></label><input id="cp" type="range" min="5" max="80" step="1" value="40">
+   <label for="cu">Members on the app <output id="ocu"></output></label><input id="cu" type="range" min="200" max="35000" step="100" value="1600">
+   <label for="cp">Share who pay <output id="ocp"></output></label><input id="cp" type="range" min="2" max="40" step="1" value="8">
    <label for="ca">Average price a month <output id="oca"></output></label><input id="ca" type="range" min="30" max="75" step="1" value="40">
-   <div class="pre" id="pre"><button class="pill" data-p="1042,40,40">End 2027</button><button class="pill" data-p="6674,35,41">End 2028</button><button class="pill" data-p="18391,30,42">End 2029</button></div>
+   <div class="pre" id="pre"><button class="pill" data-p="1600,8,42">2027 likely</button><button class="pill" data-p="3900,8,42">2029 leaders</button><button class="pill" data-p="2100,2,40">Freemium floor</button></div>
   </div>
   <div class="res"><span class="cap">Monthly app revenue</span><b id="rev"></b><span class="note" id="yr" style="margin:0 auto"></span></div>
  </div>
@@ -403,15 +403,30 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 .src a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line2)}
 @media(max-width:860px){.dec{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.chk{margin-top:56px;border-top:1px solid var(--line)}
+.ck{display:grid;grid-template-columns:110px minmax(0,1.2fr) minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.ck b{font-weight:400;color:var(--ink);display:block;margin-bottom:2px}
+.ck i{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ck a{color:var(--mute)}
+@media(max-width:760px){.ck{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="ch" id="check"><div class="wrap">
+ <div class="chead"><span>/14</span><span>Reality check</span><span>Checked vs guessed</span></div>
+ <div class="split"><p class="say">The old forecast said 18,400 members by 2029. <b>Real benchmarks say about 4,000 without Synergy.</b></p>
+ <p class="note">Every input below is marked checked, with its source, or guessed. <b>The guesses are exactly what the first 90 days must measure.</b></p></div>
+ <div class="chk" id="chk"></div>
+</div></section>
+
 <section class="ch end" id="decide"><div class="wrap">
- <div class="chead"><span>/14</span><span>Decisions</span><span>Yours to make</span></div>
+ <div class="chead"><span>/15</span><span>Decisions</span><span>Yours to make</span></div>
  <p class="say" style="position:relative"><b>Three calls only you can make.</b> Everything else is already moving.</p>
  <div class="dec">
   <div class="glass"><span class="pill">1. Hosting</span><p>Pay for Vercel to restore the older versions and the Prism prototype, or move the prototype onto your cloud computer too.</p></div>
   <div class="glass"><span class="pill">2. Recruits</span><p>Approve a free first year for every brand-new recruit.</p></div>
   <div class="glass"><span class="pill">3. Voices</span><p>Name a local voice for Spanish-speaking US members and for Taiwan.</p></div>
  </div>
- <p class="note src">Sources: <a href="https://finviz.com/news/415855/natures-sunshine-reports-third-quarter-2026-results">NATR Q3 2026</a> · <a href="https://www.businessforhome.org/?p=221683">WFDSA 2025</a> · <a href="https://settlementinsight.com/amway-lawsuit">Amway order</a> · <a href="https://business.whatsapp.com/policy">WhatsApp policy</a> · <a href="https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content">EU AI code</a> · <a href="https://www.upload-post.com/instagram-api">Instagram API</a> · your corpus, the Nov 6 back-office export, the November adoption model and Dec 3 server checks. Priority scores, tone notes and revenue presets are working assumptions until April.</p>
+ <p class="note src">Sources: <a href="https://finviz.com/news/415855/natures-sunshine-reports-third-quarter-2026-results">NATR Q3 2026</a> · <a href="https://www.businessforhome.org/?p=221683">WFDSA 2025</a> · <a href="https://settlementinsight.com/amway-lawsuit">Amway order</a> · <a href="https://business.whatsapp.com/policy">WhatsApp policy</a> · <a href="https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content">EU AI code</a> · <a href="https://www.upload-post.com/instagram-api">Instagram API</a> · <a href="https://www.sec.gov/Archives/edgar/data/275053/000162828019002700/natr-12312018x10k.htm">NATR 10-K 2018</a> · <a href="https://revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026">RevenueCat 2026</a> · <a href="https://eightx.co/blog/average-win-back-reactivation-rate-benchmarks">Eightx</a> · <a href="https://www.directsellingnews.com/2019/10/01/finders-keepers-onboarding/">DSA turnover</a> · your corpus, the Nov 6 back-office export, and the Dec 8 benchmarked model (10,000 runs). Priority scores, tone notes and revenue presets are working assumptions until April.</p>
 </div><div class="word" aria-hidden="true">2027</div></section>
 
 <script>
@@ -477,26 +492,26 @@ const rL=()=>{$('#phase').innerHTML=PH.map(p=>`<div><span class="lab">${p[1]}</s
 $('#phase').onclick=e=>{const b=e.target.closest('button');if(b){mk=b.dataset.k;rL()}};rL();
 
 /* funnel */
-const FN=[['All dormant records',2079,'g'],['Former team members',1551,'g'],['Reachable by phone',1406,'d'],['Back as customers · 6%',125,'s'],['Back as builders · 2%',31,'s']];
+const FN=[['All dormant records',2079,'g'],['Former team members',1551,'g'],['Reachable by phone',1406,'d'],['Back as customers · about 5%',70,'s'],['Back as builders · about 2%',30,'s']];
 $('#fun').innerHTML=FN.map(f=>{const w=Math.max(1.2,f[1]/2079*100);return `<div class="fr"><div><em>${f[0]}</em><div class="fb ${f[2]}" style="width:${w}%"></div></div><b>${f[1].toLocaleString()}</b></div>`}).join('');
 
 /* adoption */
 const yrs=[2027,2028,2029,2030,2031];
-const E={organic:['Organic',[405,1363,2926,4757,6766],null,'Organic: licensing in only about half of runs, around Feb 2031.'],low:['Low push',[507,2943,10011,19024,21417],2029.79,'Low push: licensing around Oct 2029.'],medium:['Medium push',[1042,6674,18391,21577,22141],2029.12,'Medium push, the recommended baseline: licensing around Feb 2029.'],high:['High push',[2170,13788,22917,24114,24470],2028.62,'High push: licensing around Aug 2028. Worth it in the US and Japan.']};
-let ek='medium';const as=$('#adsvg'),tip=$('#tip');
+const E={dianne:['Dianne only',[410,860,970,1000,1010],[240,540,610,630,630],[660,1310,1470,1510,1520],[11.9,32.7,36.8,37.9,38.2],'Dianne only: her direct legs, no other leader pushes it. Tops out near 1,000 members because 40 to 55% of members leave each year (checked).'],org:['Her leaders adopt',[1560,3400,3860,3990,4030],[890,2130,2420,2510,2530],[2570,5230,5890,6050,6090],[45,130,147,152,153],'Leaders in her organisation push it to their teams. Plateaus near 4,000 because yearly member turnover cancels new installs.'],lic:['Synergy licenses',[1560,3680,4960,6240,17770],[890,2190,2650,2890,3010],[2570,26280,32450,33730,34150],[45,142,198,257,453],'Same as leaders, plus a Synergy deal: about a 15% chance by 2028, 35% by 2029, 50% by 2031 (guess). If it happens, 15,000 to 50,000 members almost overnight.']};
+let ek='org';const as=$('#adsvg'),tip=$('#tip');
 $('#eff').innerHTML=Object.keys(E).map(k=>`<button class="pill" data-k="${k}" aria-pressed="${k===ek}">${E[k][0]}</button>`).join('');
 $('#eff').onclick=e=>{const b=e.target.closest('button');if(b){ek=b.dataset.k;document.querySelectorAll('#eff button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===ek));dA()}};
-const dA=()=>{const W=as.clientWidth,H=as.clientHeight,m={l:W<520?36:52,r:20,t:20,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,X=y=>m.l+(y-2027)/4*iw,Y=v=>m.t+ih-v/25000*ih;let g='<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f86c9" stop-opacity=".45"/><stop offset="1" stop-color="#4f86c9" stop-opacity="0"/></linearGradient></defs>';
- [0,5000,10000,15000,20000,25000].forEach((v,i)=>{if(W<520&&i%2)return;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2124"/><text x="${m.l-10}" y="${Y(v)+4}" text-anchor="end">${v?v/1000+'K':'0'}</text>`});
+const dA=()=>{const W=as.clientWidth,H=as.clientHeight,m={l:W<520?36:52,r:20,t:20,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,X=y=>m.l+(y-2027)/4*iw,Y=v=>m.t+ih-Math.min(v,35000)/35000*ih;let g='<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f86c9" stop-opacity=".45"/><stop offset="1" stop-color="#4f86c9" stop-opacity="0"/></linearGradient></defs>';
+ [0,5000,10000,15000,20000,25000,30000,35000].forEach((v,i)=>{if(W<520&&i%2)return;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2124"/><text x="${m.l-10}" y="${Y(v)+4}" text-anchor="end">${v?v/1000+'K':'0'}</text>`});
  yrs.forEach(y=>g+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`);
  Object.keys(E).filter(k=>k!==ek).forEach(k=>g+=`<polyline fill="none" stroke="#2a2d31" points="${E[k][1].map((v,i)=>X(yrs[i])+','+Y(v)).join(' ')}"/>`);
  const d=E[ek][1],pts=d.map((v,i)=>X(yrs[i])+','+Y(v)).join(' ');
- g+=`<polygon points="${X(2027)},${Y(0)} ${pts} ${X(2031)},${Y(0)}" fill="url(#fa)"/><polyline fill="none" stroke="#f3f4f6" stroke-width="1.6" points="${pts}"/>`;
- const lic=E[ek][2];if(lic)g+=`<line x1="${X(lic)}" x2="${X(lic)}" y1="${m.t}" y2="${m.t+ih}" stroke="#f5c443" stroke-dasharray="3 5"/><text x="${X(lic)+8}" y="${m.t+12}" style="fill:#f5c443">LICENSED</text>`;
+ const lo=E[ek][2],hi=E[ek][3];g+=`<polygon points="${hi.map((v,i)=>X(yrs[i])+','+Y(v)).join(' ')} ${lo.map((v,i)=>X(yrs[i])+','+Y(v)).reverse().join(' ')}" fill="url(#fa)"/><polyline fill="none" stroke="#f3f4f6" stroke-width="1.6" points="${pts}"/>`;
+ if(ek==='lic')g+=`<text x="${X(2028)+8}" y="${m.t+12}" style="fill:#f5c443">SHADED BAND = LOW TO HIGH, INCLUDES A DEAL</text>`;
  d.forEach((v,i)=>g+=`<circle cx="${X(yrs[i])}" cy="${Y(v)}" r="5" fill="#f3f4f6" data-i="${i}" style="cursor:pointer"/>`);
- g+=`<text x="${X(2031)-6}" y="${Y(d[4])+(W<520?26:-14)}" text-anchor="end" style="fill:#f3f4f6;font-size:14px">${d[4].toLocaleString()} in 2031</text>`;
- as.innerHTML=g;$('#adnote').textContent=E[ek][3]+' From the November model (85% confidence, 400 runs). It assumed a $9.99 tier and no Prism, and gets rerun after April 1.';
- as.querySelectorAll('circle[data-i]').forEach(c=>{const i=+c.dataset.i;c.onmouseenter=()=>{tip.textContent=`${yrs[i]} · ${d[i].toLocaleString()} members`;tip.style.opacity=1;let x=+c.getAttribute('cx')+12;if(x>W-170)x-=180;tip.style.left=x+'px';tip.style.top=(+c.getAttribute('cy')-44)+'px'};c.onmouseleave=()=>tip.style.opacity=0})};
+ g+=`<text x="${X(2031)-6}" y="${Y(d[4])+(W<520?26:-14)}" text-anchor="end" style="fill:#f3f4f6;font-size:14px">${d[4].toLocaleString()} likely in 2031</text>`;
+ as.innerHTML=g;$('#adnote').textContent=E[ek][5]+' Likely app revenue in 2029: $'+E[ek][4][2]+'K. 10,000 runs; shaded band is the low-to-high range. Rebuilt Dec 8 on checked benchmarks; replaces the November model.';
+ as.querySelectorAll('circle[data-i]').forEach(c=>{const i=+c.dataset.i;c.onmouseenter=()=>{tip.textContent=`${yrs[i]} · ${d[i].toLocaleString()} likely (${lo[i].toLocaleString()}–${hi[i].toLocaleString()}) · $${E[ek][4][i]}K`;tip.style.opacity=1;let x=+c.getAttribute('cx')+12;if(x>W-170)x-=180;tip.style.left=x+'px';tip.style.top=(+c.getAttribute('cy')-44)+'px'};c.onmouseleave=()=>tip.style.opacity=0})};
 new ResizeObserver(dA).observe(as);
 
 /* calc */
@@ -504,6 +519,18 @@ const cu=$('#cu'),cp=$('#cp'),ca=$('#ca');
 const cc=()=>{const r=Math.round(+cu.value*cp.value/100*ca.value);$('#ocu').textContent=(+cu.value).toLocaleString();$('#ocp').textContent=cp.value+'%';$('#oca').textContent='$'+ca.value;$('#rev').textContent='$'+r.toLocaleString();$('#yr').textContent='About $'+(r*12).toLocaleString()+' a year'};
 [cu,cp,ca].forEach(i=>i.oninput=cc);$('#pre').onclick=e=>{const b=e.target.closest('button');if(b){[cu.value,cp.value,ca.value]=b.dataset.p.split(',');cc()}};cc();
 
+
+/* reality check */
+const CK=[['ok','Checked','Synergy had 55,500 active members','51,700 distributors and customers plus 3,800 managers, Dec 31 2018. Not reported since; today is guessed at 45,000 to 75,000.','https://www.sec.gov/Archives/edgar/data/275053/000162828019002700/natr-12312018x10k.htm','NATR 10-K 2018'],
+['ok','Checked','40 to 55% of members leave each year','US sales-force turnover 43.3% (DSA); about half leave in year one.','https://www.directsellingnews.com/2019/10/01/finders-keepers-onboarding/','Direct Selling News'],
+['ok','Checked','2.1% of free-app users pay; 10.7% with a paywall','Median download-to-paid at day 35, from 115,000 apps. North America 2.6%.','https://revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026','RevenueCat 2026'],
+['ok','Checked','Lapsed shoppers return at 12 to 20%','Program-level reactivation for online brands, customers lapsed months, not years.','https://eightx.co/blog/average-win-back-reactivation-rate-benchmarks','Eightx'],
+['ok','Checked','Weak leg down 181,000 GV; Leadership bonus down $13,500 a month','604.8K GV (Nov 2025) to 424K (Oct 2026); $47.8K to $34.3K.','','Dianne\'s Nov 6 export'],
+['mid','Guess','10,000 active members in Dianne\'s organisation','From ~$943K a year in commissions at 2 to 4% of team sales. Range 5,000 to 20,000. Pull the real count from the back office.','',''],
+['mid','Guess','12% of a team installs a leader-pushed app in year one','No public figure for third-party tools. Range 5 to 25%. First thing the pilot measures.','',''],
+['mid','Guess','5% of dormant records come back','Below the 12 to 20% benchmark because these are 5+ years cold. Range 2 to 8%.','',''],
+['no','Guess','A Synergy licence: 35% chance by 2029','Depends on a 2027 proof and on Synergy\'s outside-app policy, still unconfirmed. Worth $1.50 to $3.50 per member a month if it happens.','','']];
+$('#chk').innerHTML=CK.map(c=>`<div class="ck"><i class="${c[0]}">${c[1]}</i><span><b>${c[2]}</b></span><span>${c[3]}${c[4]?` <a href="${c[4]}">${c[5]}</a>`:(c[5]?' '+c[5]:'')}</span></div>`).join('');
 /* guardrails */
 const RL=[['Health claims','Checked against an approved-claims list per country. Cure wording is rewritten or blocked.'],['Income claims','No income figures or lifestyle promises in any kit.'],['AI-dubbed clips','A visible label plus a hidden mark. EU AI Act Article 50 has applied since Aug 2, 2026.'],['Voice and face','Cloned only for the person who recorded it, with signed consent.'],['No scraping','Members import their own contacts. Trends come from public, aggregate data.'],['Auto-posting','Only Instagram Business or Creator accounts. Personal profiles get a one-tap post.']];
 $('#railsg').innerHTML=RL.map((r,i)=>`<div class="glass"><span class="pill" style="align-self:flex-start">${i+1}. Rule</span><div><h3>${r[0]}</h3><p class="note" style="margin:0">${r[1]}</p></div></div>`).join('');
@@ -514,7 +541,7 @@ const t0=Date.parse('2026-12-01'),t1=Date.parse('2027-07-01'),P=d=>(Date.parse(d
 $('#roadg').innerHTML=`<div class="ax"><i></i><div>${[0,1,2,3,4,5,6].map(i=>{const dt=new Date(Date.UTC(2026,11+i,1)).toISOString().slice(0,10);return `<span style="left:${P(dt)}%">${mo[+dt.slice(5,7)-1]}</span>`}).join('')}</div></div>`+RD.map(r=>{const l=P(r[1]),w=Math.max(1.4,P(r[2])-l),gate=r[1]===r[2];return `<div class="rr ${r[3]||''}"><span>${r[0]}</span><div class="rt"><i class="${gate?'gate':''}" style="left:${l}%;width:${w}%"></i><em style="${l+w>68?`right:calc(${100-l}% + 14px)`:`left:calc(${l+w}% + 14px)`}">${gate?fm(r[1]):fm(r[1])+' – '+fm(r[2])}</em></div></div>`}).join('');
 
 /* gauges */
-const GA=[['30%','of members send 5+ days a week'],['1+','reply per 10 kits sent'],['1','new customer per member in 30 days'],['31','former members back as builders'],['Ahead','day-90 retention, app users vs not']];
+const GA=[['30%','of members send 5+ days a week'],['1+','reply per 10 kits sent'],['1','new customer per member in 30 days'],['30','former members back as builders'],['Ahead','day-90 retention, app users vs not']];
 $('#gauge').innerHTML=GA.map((g,i)=>`<div class="box"><span class="pill" style="align-self:flex-start">${i+1}/5</span><div><b>${g[0]}</b><p class="note" style="margin:4px 0 0">${g[1]}</p></div></div>`).join('');
 }
 </script>
