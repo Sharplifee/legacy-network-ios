@@ -204,6 +204,7 @@
     opt = opt || {};
     var n = cartCount();
     return '<header class="top">' + (opt.back ? '<a class="back" href="' + opt.back + '" data-go>' + I.back + (opt.backLabel || 'Back') + '</a><span class="t"></span>' : '<span class="t"><img class="t-logo" src="/img/logo-blue.png" alt="Legacy Network"><span class="sr">' + esc(title) + '</span></span>') +
+      (opt.cta ? '<a class="top-cta" href="' + opt.cta[0] + '" data-go><span>' + opt.cta[1] + '</span></a>' : '') +
       (opt.cart ? '<a class="ico-btn" href="/cart" data-go aria-label="Cart, ' + n + ' items">' + I.cart + (n ? '<b>' + n + '</b>' : '') + '</a>' : '') +
       '<a class="ico-btn" href="/notifications" data-go aria-label="Notifications">' + I.bell + (S.seen.notifs ? '' : '<b class="dot"></b>') + '</a>' +
       '<a href="/me" data-go aria-label="Your account"><img class="avatar" src="' + ME.photo + '" alt=""></a></header>';
@@ -343,7 +344,7 @@
       '<section class="chapter">' + ch('03', 'More') + '<div class="lm">' +
       '<a class="lm-c" href="/learn/events" data-go><img src="' + EVENTS[0].img + '" alt=""><span><b>Events</b><em>Live calls</em></span></a>' +
       '<a class="lm-c" href="/learn/library" data-go><img src="/img/l/globe.webp" alt=""><span><b>Library</b><em>On demand</em></span></a></div></section>';
-    return shell('learn', 'Learn', '<div class="lw">' + hero + quick + path + '</div>');
+    return shell('learn', 'Learn', '<div class="lw">' + hero + quick + path + '</div>', { cta: ['/learn/' + ni, doneAll ? 'Continue' : 'Begin'] });
   }
   function vSession(i) {
     var s = SESSIONS[i]; if (!s) return vLearn();
@@ -804,8 +805,8 @@
   /* Top bar turns to glass once the page moves; the tab bar tucks in on the way down and returns on the way up. */
   /* Glass chooser: open any page with ?glass to try three strengths of see-through glass; the choice is remembered on this device only. */
   (function () {
-    var G = [['a', 'Clear'], ['b', 'Frosted'], ['c', 'Tinted']], q = /[?&]glass(?:=([abc]|off))?/.exec(location.search), cur = null;
-    try { if (q) { if (q[1] === 'off') localStorage.removeItem('lnv11-glass'); else localStorage.setItem('lnv11-glass', q[1] || localStorage.getItem('lnv11-glass') || 'a'); } cur = localStorage.getItem('lnv11-glass'); } catch (e) { cur = q && q[1] !== 'off' ? (q[1] || 'a') : null; }
+    var G = [['d', 'Oteo'], ['a', 'Clear'], ['b', 'Frosted'], ['c', 'Tinted']], q = /[?&]glass(?:=([abcd]|off))?/.exec(location.search), cur = null;
+    try { if (q) { if (q[1] === 'off') localStorage.removeItem('lnv11-glass'); else localStorage.setItem('lnv11-glass', q[1] || localStorage.getItem('lnv11-glass') || 'd'); } cur = localStorage.getItem('lnv11-glass'); } catch (e) { cur = q && q[1] !== 'off' ? (q[1] || 'd') : null; }
     if (!cur) return;
     root.setAttribute('data-glass', cur);
     if (!q) return;
@@ -822,6 +823,7 @@
     spy();
     var y = Math.max(0, window.scrollY || 0);
     root.classList.toggle('scrolled', y > 6);
+    var hp = $('.lh-play'); root.classList.toggle('cta', !!hp && hp.getBoundingClientRect().bottom < 64);
     if (Math.abs(y - lastY) > 8) { root.classList.toggle('tmin', y > lastY && y > 140); lastY = y; }
   }, { passive: true });
   try { if (localStorage.getItem('lnv11-text') === 'lg') root.classList.add('text-lg'); } catch (e) {}
