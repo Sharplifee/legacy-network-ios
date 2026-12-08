@@ -52,7 +52,8 @@ Object.assign(I, {
   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   eye: sv('<path d="M2.6 12S6 5.6 12 5.6 21.4 12 21.4 12 18 18.4 12 18.4 2.6 12 2.6 12Z"/><circle class="a" cx="12" cy="12" r="2.8"/>'),
   search: sv('<circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.6 15.6 4.6 4.6"/>'),
-  mic: sv('<rect x="9" y="3.4" width="6" height="11" rx="3"/><path class="a" d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0M12 17.8v2.8"/>')
+  mic: sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>'),
+  lang: sv('<path d="M3.5 5.5h9M8 5.5V4M5.6 5.5c.6 3 2.7 5.4 5.4 6.5M10.4 5.5c-.7 2.8-2.9 5.3-6.2 6.7"/><path class="a" d="m12.5 20 3.8-8.6 3.8 8.6M13.7 17.2h5.2"/>')
 });
 
 /* ---------- real Legacy content (same as the V11 app) ---------- */
@@ -102,7 +103,7 @@ const AUD = [['older', 'Older', '50+, calm and clear'], ['younger', 'Younger', '
 /* ---------- state ---------- */
 const KEY = 'legacy-prism-v11';
 const S = Object.assign({ region: 'us', aud: 'older', lang: 'en', who: '', len: 20, n: 2, caps: true, sel: null, sched: [], pick: [], style: 'classic' }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })());
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ region: S.region, aud: S.aud, lang: S.lang, who: S.who, len: S.len, n: S.n, caps: S.caps, sel: S.sel, sched: S.sched, pick: S.pick, style: S.style })); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ region: S.region, aud: S.aud, lang: S.lang, who: S.who, len: S.len, n: S.n, caps: S.caps, sel: S.sel, sched: S.sched, pick: S.pick, style: S.style, planDay: S.planDay || 0 })); } catch (e) {} };
 function regionSel(rid) { const r = REGIONS.find((x) => x.id === rid) || REGIONS[0]; const o = {}; r.apps.forEach((a) => { const p = P(a); if (p) o[a] = [(p.formats.find((f) => f.main) || p.formats[0]).id]; }); return o; }
 if (!S.sel) S.sel = regionSel(S.region);
 let SRC = null; // { kind:'person', i } | { kind:'own', files } | { kind:'lib', ids }
@@ -142,9 +143,18 @@ function tileOf(x, big) {
 /* looks: how the clips will be finished, shown on real Legacy people (same look the engine renders) */
 function lookCard(st, small) {
   const on = (S.style || 'classic') === st.id, t = st.title ? (st.upper ? st.hook.toUpperCase() : st.hook) : '';
-  return `<button class="pz-look lk-${st.id}${small ? ' sm' : ''}" data-style="${st.id}" aria-pressed="${on}" aria-label="${esc(st.name)} look"><img src="${LOC('/img/s/' + st.who + '.webp')}" alt="" loading="lazy">${t ? `<span class="lk-t"><span>${esc(t)}</span></span>` : ''}<span class="lk-c"><span>I have <i>energy</i> all day</span></span><b class="lk-n">${esc(st.name)}</b><span class="ck">${I.check}</span></button>`;
+  // a look with a title shows the title; a words-only look shows its words, the way each clip will look
+  const face = t ? `<span class="lk-t"><span>${esc(t)}</span></span>` : `<span class="lk-c"><span>${esc(st.hook).replace(/(\S+)$/, '<i>$1</i>')}</span></span>`;
+  return `<button class="pz-look lk-${st.id}${small ? ' sm' : ''}" data-style="${st.id}" aria-pressed="${on}" aria-label="${esc(st.name)} look"><img src="${LOC('/img/s/' + st.who + '.webp')}" alt="" loading="lazy">${face}<b class="lk-n">${esc(st.name)}</b><span class="ck">${I.check}</span></button>`;
 }
 const looksRow = (small) => `<div class="pz-looks-wrap"><button class="pz-lk-arrow l" data-scroll="-1" aria-label="Back">${I.back}</button><div class="pz-looks" id="looks">${STYLES.map((st) => lookCard(st, small)).join('')}</div><button class="pz-lk-arrow r" data-scroll="1" aria-label="More">${I.chev}</button></div>`;
+function whyPrism() {
+  const pts = [['spark', 'Pick, don’t write', 'Choose a real Legacy video, funnel or flyer. Prism writes the words for you.'], ['globe', 'The right app, anywhere', 'It knows who uses Text, WhatsApp, LINE or KakaoTalk, and sizes it for each one.'], ['lang', 'In their language', 'Words, captions and even your own voice, in the language they speak.'], ['heart', 'A nudge, not a pitch', 'Short, friendly messages that open a conversation, so reaching out feels easy.']];
+  const regs = REGIONS.filter((r) => r.id !== 'eu');
+  return `<section class="pz-why"><span class="eyebrow">What Prism does</span><h2>Sharing, minus <em>the awkward.</em></h2><p>Prism does the hard part, so you can just reach out, to anyone, anywhere.</p>
+<div class="pz-whyl">${pts.map(([ic, h, t]) => `<div><span class="pz-whyic">${I[ic]}</span><span><b>${h}</b><small>${t}</small></span></div>`).join('')}</div>
+<div class="pz-where"><small>Where they live, and what they use</small><div class="pz-wrow">${regs.map((r) => `<span class="pz-wchip"><b>${esc(r.name.replace(' and Canada', '').replace(' and Latin America', '').replace(' and nearby', ''))}</b><span>${r.apps.slice(0, 4).map((a) => P(a) ? tile(a, 22) : '').join('')}</span></span>`).join('')}</div></div></section>`;
+}
 const pickBar = () => { const n = S.pick.length; return `<div class="foot-bar pz-pickbar"${n ? '' : ' hidden'}><button class="pz-clear" data-act="clearpick">Clear</button><button class="btn" data-act="pickmake">${n ? `Make from ${n} piece${n > 1 ? 's' : ''}` : 'Pick something'}</button></div>`; };
 function syncPick() { $$('[data-pick]').forEach((b) => b.closest('.pz-t').setAttribute('aria-pressed', S.pick.includes(b.dataset.pick))); const bar = $('.pz-pickbar'); if (bar) bar.outerHTML = pickBar(); }
 
@@ -154,7 +164,8 @@ V.share = () => {
 <section class="pz-lhero"><span class="eyebrow">Prism</span><h1>Share <em>anything.</em></h1><p>Every Legacy video, funnel, flyer and graphic, ready for any app, in their language.</p>
 <label class="pz-search">${I.search}<input id="f-q" type="search" placeholder="Search ${ALL.size} pieces" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></label>
 <button class="pz-own" data-act="own"><span class="pz-ownic">${I.upload}</span><span><b>Your own video or photos</b><small>A Zoom call, a talk, a product shot</small></span>${I.chev}</button></section>
-<section class="chapter pz-looksec"${q ? ' hidden' : ''}>${sec('Pick a look', '', 'Every clip you make comes out in this style.')}${looksRow()}</section>
+${S.planDay && S.planDay > Date.now() - 86400e3 ? `<div class="pz-planbar">${I.cal}<span>Planning for <b>${new Date(S.planDay).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</b></span><button data-act="unplan" aria-label="Stop planning">${I.x}</button></div>` : ''}
+${q ? '' : whyPrism()}
 <div class="pill-row pz-jump" id="spy"${q ? ' hidden' : ''}>${SHELVES.map((c, i) => `<button class="pill" data-jump="${c.k}" data-k="${c.k}" aria-pressed="${i === 0}">${c.n}</button>`).join('')}</div>
 <div id="lib-body">${libBody(q)}</div>${pickBar()}`);
 };
@@ -162,7 +173,8 @@ function libBody(q) {
   if (q) { const ws = q.toLowerCase().split(/\s+/).filter(Boolean), hits = [...ALL.values()].filter((x) => ws.every((w) => (x.t + ' ' + (x.d || '') + ' ' + shelfName(x.s) + ' ' + KIND[x.k]).toLowerCase().includes(w))).slice(0, 120);
     return `<section class="chapter">${sec(hits.length ? `${hits.length}${hits.length === 120 ? '+' : ''} found` : 'Nothing found', '', hits.length ? '' : 'Try one word, like heart, Boyd or flyer.')}<div class="pz-grid">${hits.map((x) => tileOf(x)).join('')}</div></section>`; }
   return SHELVES.map((c) => { const list = inShelf(c.k); if (!list.length) return ''; const fun = c.k === 'fun';
-    return `<section class="lib-sec" id="s-${c.k}" data-sec="${c.k}">${sec(c.n, `<a class="link" href="/s/${c.k}" data-go>All ${list.length}</a>`, c.d)}<div class="pz-shelf${fun ? ' fun' : ''}">${list.slice(0, fun ? 10 : 14).map((x) => tileOf(x, fun)).join('')}${!fun && list.length > 14 ? `<a class="pz-more" href="/s/${c.k}" data-go><b>${list.length - 14} more</b>${I.chev}</a>` : ''}</div></section>`; }).join('');
+    const looks = c.k === 'test' ? `<section class="chapter pz-looksec">${sec('Pick a look', `<span class="pz-count" id="lookname">${esc(styleOf(S.style).name)}</span>`, 'Every clip you make comes out in this style.')}${looksRow()}</section>` : '';
+    return looks + `<section class="lib-sec" id="s-${c.k}" data-sec="${c.k}">${sec(c.n, `<a class="link" href="/s/${c.k}" data-go>All ${list.length}</a>`, c.d)}<div class="pz-shelf${fun ? ' fun' : ''}">${list.slice(0, fun ? 10 : 14).map((x) => tileOf(x, fun)).join('')}${!fun && list.length > 14 ? `<a class="pz-more" href="/s/${c.k}" data-go><b>${list.length - 14} more</b>${I.chev}</a>` : ''}</div></section>`; }).join('');
 }
 V.shelf = (k) => { const c = SHELVES.find((x) => x.k === k); if (!c) { go('/', true); return ''; } const list = inShelf(k);
   return shell('share', pageH(shelfName(k), esc(c.n), c.d) + `<div class="pz-grid${k === 'fun' ? ' fun' : ''}">${list.map((x) => tileOf(x, k === 'fun')).join('')}</div>${pickBar()}`, { back: '/', backLabel: 'Share' }); };
@@ -206,8 +218,18 @@ ${s.kind === 'video' ? `<section class="chapter">${sec('Look', `<span class="pz-
 };
 V.making = () => { const C = 2 * Math.PI * 52; return `<div class="pz-making"><div class="pz-mk-in"><img src="/img/logo-white.png" alt="Legacy Network" class="pz-mk-logo"><div class="pz-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="b"/><circle cx="60" cy="60" r="52" class="v" id="mr" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C * (1 - work.pct / 100)).toFixed(1)}"/></svg><b id="mp">${Math.round(work.pct)}<i>%</i></b></div><span class="eyebrow light">${esc(work.who)}</span><h1 id="mk">${esc(work.msg)}</h1><p>Keep this screen open. Everything is made on your phone.</p></div></div>`; };
 function madeRow(b) { const m = firstMedia(b); return `<a class="li" href="/made/${b.id}" data-go><span class="pz-mthumb">${m.type === 'video' ? `<video src="${m.src}#t=0.5" muted playsinline preload="metadata"></video>` : `<img src="${m.src}" alt="">`}</span><span class="tx"><b>${esc(b.title)}</b><span>${b.sel.length} piece${b.sel.length > 1 ? 's' : ''} · ${[...new Set(b.sel.map((x) => x.p.name))].slice(0, 3).join(', ')}${new Set(b.sel.map((x) => x.p.id)).size > 3 ? '…' : ''}</span></span>${I.chev}</a>`; }
-V.madeAll = () => shell('made', pageH('', 'What you’ve <em>made.</em>') + (B.length ? `<div class="list">${B.map(madeRow).join('')}</div><p class="pz-note">Finished pieces stay here while this page is open. Save or share them, or schedule them on the calendar.</p>` :
-  `<div class="pz-empty"><span>${I.film}</span><h2>Nothing yet</h2><p>Pick a Legacy video, your own video or a library page and Prism makes it for every app.</p><a class="btn" href="/" data-go>Make something</a></div>`));
+const hid = (pre) => ([...ALL.values()].find((x) => x.h && x.h.startsWith(pre)) || {}).id;
+const IDEAS = [
+  { id: 'story', t: 'A real story as a Reel', d: 'Kimberly’s testimonial, cut short with the Spotlight look.', img: '/img/s/kim.webp', tag: 'Spotlight', ids: () => [hid('964ed8e6')], style: 'spotlight' },
+  { id: 'funnel', t: 'The Heart funnel, by text', d: 'A friendly message with the funnel picture, ready to send.', img: () => it$('f512')?.th, tag: 'Text', ids: () => ['f512'] },
+  { id: 'flyers', t: 'Three flyers, one carousel', d: 'Heart, immune and the Nobel story, swipe by swipe.', img: () => it$(hid('e63f130f'))?.th, tag: 'Carousel', ids: () => [hid('e63f130f'), hid('2cb27117'), hid('d0efd497')] },
+  { id: 'spanish', t: 'Boyd’s story, in Spanish', d: 'Same video, Spanish words for Spanish-speaking friends.', img: '/img/s/boyd.webp', tag: 'Español', ids: () => ['h0'], lang: 'es' },
+  { id: 'own', t: 'Your own Zoom call, cut into clips', d: 'Long is fine. Prism finds the best moments.', icon: 'upload', tag: 'Your video' }
+];
+function startIdea(id) { const x = IDEAS.find((q) => q.id === id); if (!x) return; if (x.id === 'own') { $('#pick').click(); return; } const ids = x.ids().filter(Boolean); if (!ids.length) return; if (x.style) S.style = x.style; if (x.lang) S.lang = x.lang; save(); SRC = { kind: 'pick', ids }; log('Legacy Prism idea: ' + x.t); go('/make'); }
+const ideasBlock = (h) => `<section class="chapter">${sec(h, '', 'One tap and Prism gets it ready.')}<div class="pz-ideas">${IDEAS.map((x) => { const im = typeof x.img === 'function' ? x.img() : x.img; return `<button class="pz-idea" data-act="idea" data-id="${x.id}"><span class="pz-ideaimg">${im ? `<img src="${LOC(im)}" alt="" loading="lazy">` : `<span class="pz-ownic">${I[x.icon]}</span>`}<em>${esc(x.tag)}</em></span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span>${I.chev}</button>`; }).join('')}</div></section>`;
+V.madeAll = () => shell('made', pageH('', 'What you’ve <em>made.</em>', B.length ? '' : 'Nothing yet. Start with one of these.') + (B.length ? `<div class="list">${B.map(madeRow).join('')}</div><p class="pz-note">Finished pieces stay here while this page is open. Save or share them, or schedule them on the calendar.</p>` + ideasBlock('Make another') : ideasBlock('Ideas to get started') +
+  `<p class="pz-note center">Or browse everything on <a class="link" href="/" data-go>Share</a>.</p>`));
 
 /* a finished batch: one piece per app and format, shown on a real phone */
 function mediaFor(b, pr, ci) {
@@ -266,19 +288,38 @@ function phone(pr, m, words, b) {
 }
 
 /* ---------- calendar ---------- */
+const dayKey = (d) => d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+const onDay = (d) => S.sched.filter((x) => dayKey(new Date(x.at)) === dayKey(d)).sort((a, b) => a.at - b.at);
+const dLong = (d) => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+function schedRow(x) { const pl = P(x.p), when = new Date(x.at), past = x.at < Date.now();
+  return `<button class="li pz-srow${past ? ' past' : ''}" data-sitem="${x.id}"><span class="pz-mthumb">${x.thumb ? `<img src="${x.thumb}" alt="">` : ''}<span class="pz-mtag">${tile(x.p, 18)}</span></span><span class="tx"><b>${esc(x.title)}</b><span>${t12(when)} · ${esc(pl?.name || '')} ${esc(F(x.p, x.f)?.label || '')}${past ? ' · posted time passed' : ''}</span></span>${I.chev}</button>`; }
 V.calendar = () => {
   const now = new Date(); if (!calM) calM = new Date(now.getFullYear(), now.getMonth(), 1); if (!calSel) { calSel = new Date(now); calSel.setHours(0, 0, 0, 0); }
   const y = calM.getFullYear(), mo = calM.getMonth(), first = new Date(y, mo, 1).getDay(), days = new Date(y, mo + 1, 0).getDate();
-  const dayItems = (d) => S.sched.filter((s) => { const t = new Date(s.at); return t.getFullYear() === d.getFullYear() && t.getMonth() === d.getMonth() && t.getDate() === d.getDate(); }).sort((a, b) => a.at - b.at);
-  let cells = ''; for (let i = 0; i < first; i++) cells += '<span></span>';
-  for (let d = 1; d <= days; d++) { const dt = new Date(y, mo, d), n = dayItems(dt).length, today = dt.toDateString() === now.toDateString(), sel = dt.toDateString() === calSel.toDateString(); cells += `<button class="pz-day${today ? ' today' : ''}${sel ? ' sel' : ''}${n ? ' has' : ''}" data-day="${y}-${mo}-${d}"><b>${d}</b>${n ? `<i>${n > 1 ? n : ''}</i>` : ''}</button>`; }
-  const list = dayItems(calSel), up = S.sched.filter((s) => s.at >= Date.now()).length;
-  return shell('calendar', pageH('', 'Your posting <em>calendar.</em>', up ? `${up} scheduled. Tap a day to see what goes out.` : 'Schedule anything you make and it lands here.') +
+  let cells = ''; for (let i = 0; i < first; i++) cells += '<span class="pz-blank"></span>';
+  for (let d = 1; d <= days; d++) { const dt = new Date(y, mo, d), its = onDay(dt), today = dayKey(dt) === dayKey(now), sel = dayKey(dt) === dayKey(calSel), past = dt < new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    cells += `<button class="pz-day${today ? ' today' : ''}${sel ? ' sel' : ''}${its.length ? ' has' : ''}${past ? ' past' : ''}" data-day="${y}-${mo}-${d}" aria-label="${dLong(dt)}${its.length ? ', ' + its.length + ' scheduled' : ''}">${its.length && its[0].thumb ? `<img src="${its[0].thumb}" alt="">` : ''}<b>${d}</b>${its.length > 1 ? `<i>${its.length}</i>` : ''}</button>`; }
+  const list = onDay(calSel), soon = S.sched.filter((x) => x.at >= Date.now()).sort((a, b) => a.at - b.at), selPast = calSel < new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const nextWeek = soon.filter((x) => dayKey(new Date(x.at)) !== dayKey(calSel)).slice(0, 6);
+  return shell('calendar', pageH('', 'Your posting <em>calendar.</em>', soon.length ? `${soon.length} coming up. Tap a day to see or plan it.` : 'Plan a day, make something, and it lands here.') +
     `<div class="pz-cal"><div class="pz-calh"><button class="ico-btn" data-mo="-1" aria-label="Previous month">${I.back}</button><b>${calM.toLocaleString('en-US', { month: 'long', year: 'numeric' })}</b><button class="ico-btn pz-next" data-mo="1" aria-label="Next month">${I.back}</button></div>
-<div class="pz-wk">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d) => `<span>${d}</span>`).join('')}</div><div class="pz-grid">${cells}</div></div>
-<section class="chapter">${sec(calSel.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))}
-${list.length ? `<div class="list">${list.map((s) => `<button class="li" data-sitem="${s.id}"><span class="pz-mthumb">${s.thumb ? `<img src="${s.thumb}" alt="">` : ''}<span class="pz-mtag">${tile(s.p, 18)}</span></span><span class="tx"><b>${esc(s.title)}</b><span>${t12(new Date(s.at))} · ${esc(P(s.p)?.name || '')} ${esc(F(s.p, s.f)?.label || '')}</span></span>${I.chev}</button>`).join('')}</div>` : `<div class="pz-empty sm"><p>Nothing on this day.</p><a class="btn sm" href="${B.length ? '/made' : '/'}" data-go>${B.length ? 'Schedule something you made' : 'Make something'}</a></div>`}</section>`);
+<div class="pz-wk">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d) => `<span>${d}</span>`).join('')}</div><div class="pz-calgrid">${cells}</div>
+${dayKey(calM) !== dayKey(new Date(now.getFullYear(), now.getMonth(), 1)) || dayKey(calSel) !== dayKey(now) ? `<button class="pz-today" data-act="caltoday">Today</button>` : ''}</div>
+<section class="chapter">${sec(dLong(calSel), list.length ? `<span class="pz-count">${list.length}</span>` : '')}
+${list.length ? `<div class="list">${list.map(schedRow).join('')}</div>` : `<div class="pz-empty sm"><p>${selPast ? 'Nothing went out this day.' : 'Nothing planned yet.'}</p></div>`}
+${selPast ? '' : `<button class="btn block pz-plan" data-act="planday">${I.plus}Plan a post for ${calSel.toLocaleDateString('en-US', { weekday: 'long' })}</button>`}</section>
+${nextWeek.length ? `<section class="chapter">${sec('Coming up', S.sched.some((x) => x.at >= Date.now()) ? '<button class="link" data-act="icsall">Add all to my calendar</button>' : '')}<div class="list">${nextWeek.map((x, i) => { const h = new Date(x.at).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }), prev = i ? new Date(nextWeek[i - 1].at).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : ''; return (h !== prev ? `<div class="pz-update">${h}</div>` : '') + schedRow(x); }).join('')}</div></section>` : ''}`);
 };
+// a calendar file the phone's own calendar opens, with an alert at posting time
+function ics(items) {
+  const z = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), clean = (t) => String(t).replace(/[,;\\]/g, ' ').replace(/\n/g, '\\n');
+  const ev = items.map((x) => ['BEGIN:VEVENT', 'UID:prism-' + x.id + '@legacynetwork', 'DTSTAMP:' + z(new Date()), 'DTSTART:' + z(new Date(x.at)), 'DTEND:' + z(new Date(x.at + 15 * 60e3)), 'SUMMARY:' + clean('Post to ' + (P(x.p)?.name || '') + ': ' + x.title), 'DESCRIPTION:' + clean((x.words || '').slice(0, 900) + '\n\nOpen Legacy Prism: ' + location.origin + '/calendar'), 'URL:' + location.origin + '/calendar', 'BEGIN:VALARM', 'TRIGGER:-PT0M', 'ACTION:DISPLAY', 'DESCRIPTION:' + clean('Time to post: ' + x.title), 'END:VALARM', 'END:VEVENT'].join('\r\n'));
+  const f = new File([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Legacy Network//Prism//EN', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n')], items.length === 1 ? 'legacy-post.ics' : 'legacy-posts.ics', { type: 'text/calendar' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); log('Legacy Prism calendar file for ' + items.length + ' post(s)'); toast('Open the file to add it to your calendar, with a reminder at posting time');
+}
+// while Prism is open, it taps you on the shoulder when something is due
+let dueTimer = null;
+function watchDue() { clearInterval(dueTimer); dueTimer = setInterval(() => { const now = Date.now(); S.sched.forEach((x) => { if (!x.told && x.at <= now && x.at > now - 6 * 3600e3) { x.told = 1; save(); toast('Time to post: ' + x.title); try { if ('Notification' in window && Notification.permission === 'granted') new Notification('Time to post', { body: x.title + ' · ' + (P(x.p)?.name || ''), icon: '/img/icon.png' }); } catch (e) {} log('Legacy Prism reminder: ' + x.title); } }); }, 30000); }
 V.me = () => shell('', pageH('', 'Prism <em>settings.</em>') + `
 <div class="list"><div class="li"><img class="avatar" src="${ME.photo}" alt="" style="width:44px;height:44px"><span class="tx"><b>${esc(ME.name)}</b><span>Free plan · clips up to ${FREE_MAX_SECONDS} seconds</span></span></div>
 <div class="li"><span class="ic">${I.spark}</span><span class="tx"><b>AI service</b><span>${connected ? 'Connected. Words, voices and lips are on.' : 'Not reachable right now. Cutting and sizing still work.'}</span></span></div></div>
@@ -298,10 +339,16 @@ const SH = {
     return `<h2>Trim or find a moment</h2><div class="field"><span>Starts at ${fmt(st)}</span>${nud('s')}</div><div class="field"><span>Ends at ${fmt(en)}</span>${nud('e')}</div><button class="btn block" data-act="recut"${busy ? ' disabled' : ''}>${esc(busy || 'Save the new cut')}</button>
 <label class="field" style="margin-top:1.4rem"><span>Find another moment</span><input id="f-find" value="${esc(S2.q)}" placeholder="A word or a topic, like family" enterkeyhint="search"></label><div class="pz-two"><button class="btn ghost" data-act="find">Search the words</button><button class="btn ghost" data-act="findai">Let Prism pick</button></div>
 ${S2.hits ? (S2.hits.length ? `<div class="list" style="margin-top:1rem">${S2.hits.map((h) => `<button class="li" data-hit="${h.vi}|${h.i}"><span class="ic"><b style="font-size:.75rem">${fmt(h.start)}</b></span><span class="tx"><span>${esc(h.text.slice(0, 110))}</span></span></button>`).join('')}</div>` : '<p class="pz-note">Nothing said matches that.</p>') : ''}`; },
-  sched: () => { const d = new Date(Date.now() + 3600e3); d.setMinutes(0, 0, 0); const ds = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), dm = d.getHours() * 60; let o = ''; for (let mi = 0; mi < 1440; mi += 15) { const hh = Math.floor(mi / 60); o += `<option value="${mi}"${mi === dm ? ' selected' : ''}>${(hh % 12) || 12}:${String(mi % 60).padStart(2, '0')} ${hh < 12 ? 'AM' : 'PM'}</option>`; }
+  sched: () => { const d = new Date(Date.now() + 3600e3); d.setMinutes(0, 0, 0); if (S.planDay && S.planDay > Date.now() - 86400e3) { const pd = new Date(S.planDay); if (pd.toDateString() !== new Date().toDateString()) { d.setFullYear(pd.getFullYear(), pd.getMonth(), pd.getDate()); d.setHours(9, 0, 0, 0); } } const ds = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), dm = d.getHours() * 60; let o = ''; for (let mi = 0; mi < 1440; mi += 15) { const hh = Math.floor(mi / 60); o += `<option value="${mi}"${mi === dm ? ' selected' : ''}>${(hh % 12) || 12}:${String(mi % 60).padStart(2, '0')} ${hh < 12 ? 'AM' : 'PM'}</option>`; }
     return `<h2>Schedule it</h2><p class="pz-note">It shows on your calendar, and you get the piece ready to post at that time.</p><div class="form2"><label class="field"><span>Day</span><input type="date" id="f-day" value="${ds}"></label><label class="field"><span>Time</span><select id="f-time">${o}</select></label></div><button class="btn block" data-act="dosched">Add to calendar</button>`; },
-  sitem: (id) => { const s = S.sched.find((x) => x.id === id); if (!s) return ''; const b = B.find((x) => x.id === s.b); const pr = { p: P(s.p), f: F(s.p, s.f) }; const m = b ? mediaFor(b, b.sel[s.k] || b.sel[0], s.ci || 0) : { type: 'img', src: s.thumb };
-    return `<h2>${esc(s.title)}</h2><p class="pz-note">${new Date(s.at).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })} at ${t12(new Date(s.at))} · ${esc(pr.p.name)} ${esc(pr.f.label)}</p><div class="pz-phonewrap sm">${phone(pr, m, s.words, b)}</div>${b ? `<a class="btn block" href="/made/${b.id}" data-go>Open it</a>` : ''}<button class="btn ghost block" style="margin-top:.6rem" data-unsched="${s.id}">Take it off the calendar</button>`; }
+  sitem: (id) => { const x = S.sched.find((q) => q.id === id); if (!x) return ''; const b = B.find((q) => q.id === x.b); const pr = { p: P(x.p), f: F(x.p, x.f) }; const m = b ? mediaFor(b, b.sel[x.k] || b.sel[0], x.ci || 0) : { type: 'img', src: x.thumb };
+    const d = new Date(x.at), ds = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), dm = d.getHours() * 60 + Math.round(d.getMinutes() / 15) * 15; let o = ''; for (let mi = 0; mi < 1440; mi += 15) { const hh = Math.floor(mi / 60); o += `<option value="${mi}"${mi === dm ? ' selected' : ''}>${(hh % 12) || 12}:${String(mi % 60).padStart(2, '0')} ${hh < 12 ? 'AM' : 'PM'}</option>`; }
+    return `<span class="eyebrow">${esc(pr.p.name)} · ${esc(pr.f.label)}</span><h2>${esc(x.title)}</h2><div class="pz-phonewrap sm">${phone(pr, m, x.words, b)}</div>
+<div class="form2"><label class="field"><span>Day</span><input type="date" id="f-day" value="${ds}"></label><label class="field"><span>Time</span><select id="f-time">${o}</select></label></div>
+<button class="btn block" data-act="resched" data-id="${x.id}">Save the new time</button>
+<div class="pz-two" style="margin-top:.6rem">${b ? `<a class="btn ghost" href="/made/${b.id}" data-go>${I.up}Share now</a>` : `<button class="btn ghost" data-act="copysched" data-id="${x.id}">${I.copy}Copy words</button>`}<button class="btn ghost" data-act="icsone" data-id="${x.id}">${I.cal}Add to my calendar</button></div>
+${b ? '' : '<p class="pz-note">The finished video stays on the phone it was made on. The words and time are saved here.</p>'}
+<button class="pz-remove" data-unsched="${x.id}">Take it off the calendar</button>`; }
 };
 function sheet(k, arg) { closeSheet(); sheetK = k; const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.dataset.close = '1'; bg.innerHTML = `<div class="sheet" role="dialog"><button class="pz-x" data-close="1" aria-label="Close">${I.x}</button>${SH[k](arg)}</div>`; document.body.append(bg); bg.addEventListener('click', onTap); const f = $('#f-find'); if (f) f.onkeydown = (e) => { if (e.key === 'Enter') find(); }; sheet.arg = arg; }
 function closeSheet() { sheetK = ''; $$('.sheet-bg').forEach((e) => e.remove()); }
@@ -331,7 +378,7 @@ function render() {
   else if ((m = p.match(/^\/made\/([\w-]+)$/))) html = V.made(m[1]); else if (p === '/calendar') html = V.calendar(); else if (p === '/me') html = V.me(); else return go('/', true);
   if (!html) return; mount(html, p);
   document.title = ({ '/': 'Share', '/made': 'Made', '/calendar': 'Calendar' }[p] || 'Prism') + ' · Legacy Prism';
-  if (p === '/') { spy(); const q = $('#f-q'); if (q) q.oninput = () => { S.q = q.value; const body = $('#lib-body'); body.innerHTML = libBody(q.value.trim()); $('#spy').hidden = !!q.value.trim(); const ls = $('.pz-looksec'); if (ls) ls.hidden = !!q.value.trim(); }; }
+  if (p === '/') { spy(); const q = $('#f-q'); if (q) q.oninput = () => { S.q = q.value; const body = $('#lib-body'); body.innerHTML = libBody(q.value.trim()); $('#spy').hidden = !!q.value.trim(); const wy = $('.pz-why'); if (wy) wy.hidden = !!q.value.trim(); }; }
 }
 function go(to, replace) { closeSheet(); if (to !== path()) history[replace ? 'replaceState' : 'pushState']({}, '', to); render(); if (!replace) window.scrollTo(0, 0); }
 addEventListener('popstate', render);
@@ -464,7 +511,7 @@ async function doSched() {
   if (!Y || at < Date.now() - 60e3) { toast('Pick a time that has not passed'); return; }
   const thumb = await frameThumb(mediaFor(b, pr, b.cur.ci));
   S.sched.push({ id: Math.random().toString(36).slice(2, 9), b: b.id, k: b.cur.k, ci: b.cur.ci, at, p: pr.p.id, f: pr.f.id, title: b.title, words: $('#f-words')?.value || wordsOf(b, pr.p.id), thumb }); save();
-  closeSheet(); const d = new Date(at); calSel = new Date(d); calSel.setHours(0, 0, 0, 0); calM = new Date(d.getFullYear(), d.getMonth(), 1); log(`Legacy Prism scheduled ${pr.p.name} for ${d.toLocaleString('en-US')}`); toast(`Scheduled for ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${t12(d)}`);
+  S.planDay = 0; save(); try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} closeSheet(); const d = new Date(at); calSel = new Date(d); calSel.setHours(0, 0, 0, 0); calM = new Date(d.getFullYear(), d.getMonth(), 1); log(`Legacy Prism scheduled ${pr.p.name} for ${d.toLocaleString('en-US')}`); toast(`Scheduled for ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${t12(d)}`);
 }
 
 /* ---------- taps ---------- */
@@ -473,7 +520,7 @@ function onTap(e) {
   if (t.matches('a[data-go]')) { e.preventDefault(); if (busy === 'making') return; go(t.getAttribute('href')); return; }
   if (d.close) { if (!busy || busy === 'making') closeSheet(); return; }
   const keep = () => { const y = scrollY; render(); scrollTo(0, y); };
-  if (d.style) { S.style = d.style; save(); $$('[data-style]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.style === S.style)); const c = $('.pz-count', t.closest('main') || document); if (c && path() === '/make') c.textContent = styleOf(S.style).name; toast(styleOf(S.style).name + ' look: ' + styleOf(S.style).d); return; }
+  if (d.style) { S.style = d.style; save(); $$('[data-style]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.style === S.style)); const c = path() === '/make' ? $('.pz-count', t.closest('main') || document) : $('#lookname'); if (c) c.textContent = styleOf(S.style).name; toast(styleOf(S.style).name + ' look: ' + styleOf(S.style).d); return; }
   if (d.scroll) { const r = t.parentElement.querySelector('.pz-looks'); r.scrollBy({ left: +d.scroll * r.clientWidth * 0.8, behavior: 'smooth' }); return; }
   if (d.pick) { const id = d.pick, i = S.pick.indexOf(id); if (i > -1) S.pick.splice(i, 1); else S.pick.push(id); save(); syncPick(); return; }
   if (d.view) { const x = it$(d.view); if (x && x.k === 'fun') go('/f/' + x.id.slice(1)); else sheet('view', d.view); return; }
@@ -507,6 +554,14 @@ function onTap(e) {
   else if (a === 'copyw') { navigator.clipboard.writeText($('#f-words').value).then(() => toast('Words copied'), () => toast('Could not copy')); }
   else if (a === 'sched') { keepWords(curB()); sheet('sched'); }
   else if (a === 'dosched') doSched();
+  else if (a === 'unplan') { S.planDay = 0; save(); keep(); }
+  else if (a === 'idea') startIdea(d.id);
+  else if (a === 'caltoday') { const n = new Date(); calM = new Date(n.getFullYear(), n.getMonth(), 1); calSel = new Date(n.getFullYear(), n.getMonth(), n.getDate()); keep(); }
+  else if (a === 'planday') { S.planDay = calSel.getTime(); save(); toast('Planning for ' + calSel.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) + '. Pick something to share.'); go('/'); }
+  else if (a === 'resched') { const x = S.sched.find((q) => q.id === d.id), [Y, M, D] = ($('#f-day').value || '').split('-').map(Number), mi = +$('#f-time').value, at = new Date(Y, M - 1, D, Math.floor(mi / 60), mi % 60).getTime(); if (!Y || at < Date.now() - 60e3) { toast('Pick a time that has not passed'); return; } x.at = at; x.told = 0; save(); calSel = new Date(Y, M - 1, D); calM = new Date(Y, M - 1, 1); closeSheet(); render(); log('Legacy Prism moved ' + x.title + ' to ' + new Date(at).toLocaleString('en-US')); toast('Moved to ' + new Date(at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' at ' + t12(new Date(at))); }
+  else if (a === 'icsone') ics([S.sched.find((q) => q.id === d.id)]);
+  else if (a === 'icsall') ics(S.sched.filter((q) => q.at >= Date.now()));
+  else if (a === 'copysched') { const x = S.sched.find((q) => q.id === d.id); navigator.clipboard.writeText(x.words || x.title).then(() => toast('Words copied'), () => toast('Could not copy')); }
   else if (a === 'sound') { const v = $('.pv-phone video'); if (v) { v.muted = !v.muted; v.play().catch(() => {}); toast(v.muted ? 'Sound off' : 'Sound on'); } }
   else if (a === 'lips') { S2.lips = !S2.lips; resheet(); }
   else if (a === 'dub') dub();
@@ -525,4 +580,4 @@ let spyLock = 0, lastY = 0;
 function setSpy(k) { const row = $('#spy'); if (!row) return; $$('.pill', row).forEach((pl) => { const on = pl.dataset.k === k; pl.setAttribute('aria-pressed', on); if (on) row.scrollTo({ left: pl.offsetLeft - 16, behavior: 'smooth' }); }); }
 function spy() { if (!$('#spy') || Date.now() < spyLock) return; let cur = SHELVES[0].k; $$('.lib-sec').forEach((x) => { if (x.getBoundingClientRect().top < 190) cur = x.dataset.sec; }); setSpy(cur); }
 addEventListener('scroll', () => { spy(); const y = Math.max(0, scrollY); root.classList.toggle('scrolled', y > 6); if (Math.abs(y - lastY) > 8) { root.classList.toggle('tmin', y > lastY && y > 140); lastY = y; } }, { passive: true });
-log('Legacy Prism opened'); render();
+log('Legacy Prism opened'); render(); watchDue();
