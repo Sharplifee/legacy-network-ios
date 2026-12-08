@@ -22,7 +22,7 @@
 .ct-hero{padding-block:calc(var(--sec) + 2.5rem) calc(var(--sec) * .9)}
 .ct-hero h1 em{color:#d6e6fb}
 .ct-hero .lead{color:rgba(255,255,255,.9)}
-.ct-hero h1{font-size:clamp(2.6rem,1.6rem + 4.5vw,5rem);line-height:1.02;letter-spacing:-.045em;max-width:14ch;margin:.8rem 0 1.2rem}
+.ct-hero h1{font-size:clamp(2.1rem,1.6rem + 2.4vw,3.6rem);line-height:1.08;letter-spacing:-.028em;max-width:14ch;margin:.8rem 0 1.2rem}
 .ct-hero h1 em{font-style:normal;font-weight:300}
 .ct-hero .lead{max-width:44ch}
 .ct-body{margin-top:calc(var(--sec) * -.55);position:relative;z-index:2;padding-bottom:var(--sec)}
@@ -33,11 +33,11 @@
 .ct-card p{color:var(--muted)}
 .ct-steps{list-style:none;padding:0;margin-top:1rem;display:grid;gap:.9rem}
 .ct-steps li{display:grid;grid-template-columns:2.4rem 1fr;gap:.8rem;align-items:start}
-.ct-steps i{font-style:normal;width:2.4rem;height:2.4rem;border-radius:12px;background:var(--tint);color:var(--blue);font-weight:800;display:grid;place-items:center}
+.ct-steps i{font-style:normal;width:2.4rem;height:2.4rem;border-radius:12px;background:var(--tint);color:var(--blue);font-weight:600;display:grid;place-items:center}
 .ct-steps b{display:block}
 .ct-steps span{color:var(--muted);font-size:.95rem}
 .ct-links{display:grid;gap:.6rem;margin-top:1rem}
-.ct-link{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.1rem;border-radius:14px;background:var(--tint);font-weight:700;color:var(--navy);text-decoration:none;min-height:3rem}
+.ct-link{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.1rem;border-radius:14px;background:var(--tint);font-weight:600;color:var(--navy);text-decoration:none;min-height:3rem}
 .ct-link:hover{background:#dce9fa}
 .ct-form{padding:1.4rem 1.2rem .6rem}
 .ct-form h2{padding:0 .4rem}
@@ -62,9 +62,8 @@
       <a href="/#plans">Membership</a>
     </nav>
     <div class="top-act">
-      <button class="aa" type="button" data-text-toggle aria-pressed="false" aria-label="Larger text"><span aria-hidden="true">A<b>A</b></span></button>
       <a class="btn btn-ghost hide-m" href="/contact">Contact us</a>
-      <a class="btn btn-sky hide-s" href="/login">Member login</a>
+      <a class="btn btn-sky btn-login" href="/login">Member login</a>
       <button class="menu-btn" type="button" popovertarget="menu" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </div>
@@ -136,6 +135,7 @@
       <a href="https://legacynetwork.com/terms">Terms and Conditions</a>
       <a href="https://legacynetwork.com/privacypolicy">Privacy Policy</a>
       <a href="/login">Member login</a>
+      <button class="foot-aa" type="button" data-text-toggle aria-pressed="false">Larger text</button>
     </nav>
     <p>© 2026 Legacy Network</p>
   </div>
