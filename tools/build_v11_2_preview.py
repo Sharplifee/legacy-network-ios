@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Pack the V11.2 app (v11-2/src) into one self-contained preview file anyone can open.
+Styles, scripts and images are inlined so the app works without the website; fonts load from Google when online."""
+import base64, pathlib, re
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SRC = ROOT / 'v11-2' / 'src'
+OUT = ROOT / 'v11-2' / 'Legacy-Network-V11-2-preview.html'
+MIME = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4'}
+def data_uri(rel):
+    f = SRC / rel.lstrip('/')
+    shot = ';shot=1' if rel.startswith('/img/p/') else ''   # product photos keep a marker so the app still shows them whole
+    return 'data:%s%s;base64,%s' % (MIME[f.suffix.lower()], shot, base64.b64encode(f.read_bytes()).decode())
+def inline_imgs(text):
+    return re.sub(r'/img/[A-Za-z0-9_./-]+?\.(?:png|jpe?g|webp|svg|mp4)', lambda m: data_uri(m.group(0)) if (SRC / m.group(0).lstrip('/')).exists() else m.group(0), text)
+html = (SRC / 'app.html').read_text()
+css = inline_imgs((SRC / 'app.css').read_text())
+js = (SRC / 'loaders.js').read_text() + '\n' + inline_imgs((SRC / 'app.js').read_text())
+html = html.replace('<link rel="stylesheet" href="/app.css">', '<style>' + css + '</style>')
+html = html.replace('<script src="/loaders.js"></script>\n<script src="/app.js"></script>', '<script>window.__LNV112_FILE=true;</script><script>' + js.replace('</script', '<\\/script') + '</script>')
+html = re.sub(r'<link rel="(?:manifest|apple-touch-icon|icon)"[^>]*>\n?', '', html)
+assert '/app.js' not in html and '/app.css' not in html
+OUT.write_text(html)
+print('wrote', OUT.relative_to(ROOT), len(html), 'bytes')
