@@ -203,13 +203,13 @@
   function top(title, opt) {
     opt = opt || {};
     var n = cartCount();
-    return '<header class="top">' + (opt.back ? '<a class="back" href="' + opt.back + '" data-go>' + I.back + (opt.backLabel || 'Back') + '</a><span class="t"></span>' : '<span class="t"><img class="t-logo" src="/img/logo-blue.png" alt="Legacy Network"><span class="sr">' + esc(title) + '</span></span>') +
+    return '<header class="top">' + (opt.back ? '<a class="back" href="' + opt.back + '" data-go>' + I.back + (opt.backLabel || 'Back') + '</a><span class="t"></span>' : '<span class="t"><a class="t-home" href="/learn" data-go aria-label="Legacy Network home"><img class="t-logo" src="/img/logo-blue.png" alt="Legacy Network"></a><span class="sr">' + esc(title) + '</span></span>') +
       (opt.cta ? '<a class="top-cta" href="' + opt.cta[0] + '" data-go><span>' + opt.cta[1] + '</span></a>' : '') +
       (opt.cart ? '<a class="ico-btn" href="/cart" data-go aria-label="Cart, ' + n + ' items">' + I.cart + (n ? '<b>' + n + '</b>' : '') + '</a>' : '') +
       '<a class="ico-btn" href="/notifications" data-go aria-label="Notifications">' + I.bell + (S.seen.notifs ? '' : '<b class="dot"></b>') + '</a>' +
       '<a href="/me" data-go aria-label="Your account"><img class="avatar" src="' + ME.photo + '" alt=""></a></header>';
   }
-  function shell(active, title, body, opt) { return '<div class="shell"><img class="rail-logo" src="/img/logo-blue.png" alt="Legacy Network">' + top(title, opt) + '<main id="main">' + body + '</main>' + tabs(active) + '</div>'; }
+  function shell(active, title, body, opt) { return '<div class="shell"><a class="rail-logo" href="/learn" data-go aria-label="Legacy Network home"><img src="/img/logo-blue.png" alt="Legacy Network"></a>' + top(title, opt) + '<main id="main">' + body + '<a class="foot-logo" href="/learn" data-go aria-label="Legacy Network home"><img src="/img/logo-blue.png" alt="Legacy Network" loading="lazy"></a></main>' + tabs(active) + '</div>'; }
   function pageH(eyebrow, h, p) { return '<div class="page-h">' + (eyebrow ? '<span class="eyebrow">' + eyebrow + '</span>' : '') + '<h1>' + h + '</h1>' + (p ? '<p>' + p + '</p>' : '') + '</div>'; }
   /* Section heading. A number in the first slot is ignored; the old numbered labels are gone. */
   function ch(n, label, more) { return '<div class="sec"><h2>' + (/^\d+$/.test(n) ? label : n) + '</h2>' + (more || '') + '</div>'; }
@@ -578,7 +578,7 @@
   /* ---------- public pages (no login) ---------- */
   function pubShell(body, o) {
     o = o || {}; var n = cartCount();
-    return '<div class="pub"><header class="pub-top">' + (o.back ? '<a class="ico-btn" href="' + o.back + '" data-go aria-label="Back">' + I.back + '</a>' : '') + '<img src="/img/logo.png" alt="Legacy Network"><span class="sp"></span>' +
+    return '<div class="pub"><header class="pub-top">' + (o.back ? '<a class="ico-btn" href="' + o.back + '" data-go aria-label="Back">' + I.back + '</a>' : '') + '<a class="pub-home" href="/" aria-label="Legacy Network home"><img src="/img/logo.png" alt="Legacy Network"></a><span class="sp"></span>' +
       (o.cart ? '<a class="ico-btn" href="/i/' + o.cart + '/cart" data-go aria-label="Cart, ' + n + ' items">' + I.cart + (n ? '<b>' + n + '</b>' : '') + '</a>' : '') + '</header>' + (o.raw ? body : '<main>' + body + '</main>') + '</div>';
   }
   function demoShare(h) { return { hash: h, demo: true, name: '', items: [501, 512, 515], message: '', video: '' }; }
