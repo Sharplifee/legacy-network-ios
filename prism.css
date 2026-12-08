@@ -250,3 +250,44 @@
 .pz-tm .ck{box-shadow:0 0 0 1px rgba(10,24,48,.25),0 2px 8px rgba(0,0,0,.25)}
 .pz-tf>b{padding:0;margin:.6rem .7rem .75rem;min-height:calc(2*1.3em);max-height:calc(2*1.3em)}
 .pz-t.big .pz-tf>b{margin-bottom:.2rem;min-height:0;max-height:calc(2*1.3em)}
+
+/* ===== Looks: the finished style of every clip, on real Legacy people ===== */
+.pz-looksec[hidden]{display:none}
+.pz-looks-wrap{position:relative}
+.pz-looks{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(160px,44vw,210px);gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--g,1.1rem));padding:.3rem var(--g,1.1rem) 1rem;scrollbar-width:none}
+.pz-looks::-webkit-scrollbar{display:none}
+.pz-look{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0f2c5c;scroll-snap-align:center;box-shadow:0 18px 40px -22px rgba(10,30,70,.55);transition:transform .25s var(--ease),box-shadow .25s var(--ease);text-align:center;isolation:isolate}
+.pz-look:active{transform:scale(.98)}
+.pz-look[aria-pressed=true]{box-shadow:0 0 0 3px var(--blue),0 18px 40px -22px rgba(10,30,70,.6)}
+.pz-look>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.pz-look::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55));z-index:0}
+.lk-t{position:absolute;left:6%;right:6%;top:9%;z-index:1;line-height:1.02}
+.lk-c{position:absolute;left:8%;right:8%;bottom:27%;z-index:1;font:800 .86rem/1.2 Inter,'Open Sans',sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 2px 4px rgba(0,0,0,.6)}
+.lk-c i{font-style:normal;color:#5AA0FF}
+.lk-n{position:absolute;left:0;right:0;bottom:7%;z-index:1;color:#fff;font-size:.95rem;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.pz-look .ck{position:absolute;top:.6rem;right:.6rem;z-index:2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;opacity:0;transform:scale(.6);transition:.2s var(--ease)}
+.pz-look .ck svg{width:15px;height:15px}
+.pz-look[aria-pressed=true] .ck{opacity:1;transform:none}
+.pz-look.sm{border-radius:18px}
+.pz-looks:has(.sm){grid-auto-columns:clamp(128px,34vw,160px)}
+.pz-look.sm .lk-c{font-size:.72rem}.pz-look.sm .lk-n{font-size:.82rem}
+.pz-lk-arrow{position:absolute;top:calc(50% - 32px);z-index:3;width:44px;height:44px;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(10,30,70,.18);display:grid;place-items:center;color:var(--ink)}
+.pz-lk-arrow svg{width:18px;height:18px}.pz-lk-arrow.l{left:-.2rem}.pz-lk-arrow.r{right:-.2rem}
+@media(hover:none){.pz-lk-arrow{display:none}}
+/* each look, drawn the way the engine renders it */
+.lk-classic .lk-c{font-size:.95rem}
+.lk-spotlight>img{filter:sepia(.22) saturate(1.12) contrast(1.05)}
+.lk-spotlight .lk-t{font:italic 800 1.45rem/1.05 'Playfair Display',serif;color:#F7A35C;text-shadow:0 2px 0 #3A1E08,0 4px 14px rgba(0,0,0,.45)}
+.lk-spotlight .lk-c i{color:#F7A35C}
+.lk-headline>img{filter:grayscale(1) contrast(1.12)}
+.lk-headline .lk-t{font:400 3.3rem/1 Anton,Impact,sans-serif;color:#2E7CF6;letter-spacing:.01em;text-shadow:0 0 1px #0A1A33}
+.lk-bulletin .lk-t>span{display:inline;background:#fff;color:#111;font:400 .95rem/1.5 'Archivo Black',sans-serif;padding:.15rem .45rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lk-bulletin .lk-t{transform:rotate(-3deg)}
+.lk-bulletin .lk-c>span,.lk-highlight .lk-c>span{background:#fff;color:#111;text-shadow:none;font:400 .82rem/1.5 'Archivo Black',sans-serif;padding:.15rem .4rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lk-bulletin .lk-c i{color:#3171CC}
+.lk-glass>img{filter:saturate(1.05) hue-rotate(-6deg) brightness(.98)}
+.lk-glass .lk-t{font:italic 900 1.9rem/1 Inter,sans-serif;color:#CFE6FF;-webkit-text-stroke:2px #1F4F99;paint-order:stroke fill;text-shadow:0 4px 10px rgba(10,30,70,.5)}
+.lk-glass .lk-c{text-shadow:0 0 3px #0B2A5C,0 0 3px #0B2A5C}.lk-glass .lk-c i{color:#9CCBFF}
+.lk-highlight .lk-c>span{background:#FFD60A}
+.lk-highlight .lk-c i{color:#2E66C9}
+.pz-look.sm .lk-spotlight .lk-t,.pz-look.sm.lk-spotlight .lk-t{font-size:1.15rem}.pz-look.sm.lk-headline .lk-t{font-size:2.6rem}.pz-look.sm.lk-glass .lk-t{font-size:1.5rem}.pz-look.sm.lk-bulletin .lk-t>span{font-size:.78rem}

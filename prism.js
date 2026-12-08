@@ -1,6 +1,7 @@
 // Legacy Prism (V11 design). Screens only: every cut, crop, word, voice and lip job runs in /engine (the working Prism engine).
 import { ai, log, getLog, makePosts, cutClip, dubClip, lipClip, fmt, getFF } from '/engine/core.js';
 import { BASE, SHELVES, FUNNELS, ITEMS } from '/v3/content.js';
+import { STYLES, styleOf } from '/engine/styles.js';
 import { PLATFORMS, REGIONS, LANGUAGES, FREE_MAX_SECONDS, ASPECTS, viewFor, matchCopy } from '/engine/platforms.js';
 import { mark } from '/engine/brands.js';
 import { PEOPLE } from '/v3/featured.js';
@@ -100,8 +101,8 @@ const AUD = [['older', 'Older', '50+, calm and clear'], ['younger', 'Younger', '
 
 /* ---------- state ---------- */
 const KEY = 'legacy-prism-v11';
-const S = Object.assign({ region: 'us', aud: 'older', lang: 'en', who: '', len: 20, n: 2, caps: true, sel: null, sched: [], pick: [] }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })());
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ region: S.region, aud: S.aud, lang: S.lang, who: S.who, len: S.len, n: S.n, caps: S.caps, sel: S.sel, sched: S.sched, pick: S.pick })); } catch (e) {} };
+const S = Object.assign({ region: 'us', aud: 'older', lang: 'en', who: '', len: 20, n: 2, caps: true, sel: null, sched: [], pick: [], style: 'classic' }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })());
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ region: S.region, aud: S.aud, lang: S.lang, who: S.who, len: S.len, n: S.n, caps: S.caps, sel: S.sel, sched: S.sched, pick: S.pick, style: S.style })); } catch (e) {} };
 function regionSel(rid) { const r = REGIONS.find((x) => x.id === rid) || REGIONS[0]; const o = {}; r.apps.forEach((a) => { const p = P(a); if (p) o[a] = [(p.formats.find((f) => f.main) || p.formats[0]).id]; }); return o; }
 if (!S.sel) S.sel = regionSel(S.region);
 let SRC = null; // { kind:'person', i } | { kind:'own', files } | { kind:'lib', ids }
@@ -138,6 +139,12 @@ function tileOf(x, big) {
   const badge = x.k === 'video' || x.k === 'person' ? `<span class="pz-kb">${I.play}</span>` : x.k === 'doc' ? `<span class="pz-kb t">PDF</span>` : x.k === 'audio' ? `<span class="pz-kb t">Audio</span>` : x.k === 'fun' ? `<span class="pz-kb t">${x.c === 'bfun' ? 'Business' : 'Product'}</span>` : '';
   return `<div class="pz-t k-${x.k}${big ? ' big' : ''}" aria-pressed="${on}"><button class="pz-tf" data-pick="${x.id}" aria-label="Pick ${esc(x.t)}"><span class="pz-tm">${face}${badge}<span class="ck">${I.check}</span></span><b>${esc(x.t)}</b>${x.d && big ? `<small>${esc(x.d)}</small>` : ''}</button><button class="pz-eye" data-view="${x.id}" aria-label="Look at ${esc(x.t)}">${x.k === 'fun' ? I.chev : I.eye}</button></div>`;
 }
+/* looks: how the clips will be finished, shown on real Legacy people (same look the engine renders) */
+function lookCard(st, small) {
+  const on = (S.style || 'classic') === st.id, t = st.title ? (st.upper ? st.hook.toUpperCase() : st.hook) : '';
+  return `<button class="pz-look lk-${st.id}${small ? ' sm' : ''}" data-style="${st.id}" aria-pressed="${on}" aria-label="${esc(st.name)} look"><img src="${LOC('/img/s/' + st.who + '.webp')}" alt="" loading="lazy">${t ? `<span class="lk-t"><span>${esc(t)}</span></span>` : ''}<span class="lk-c"><span>I have <i>energy</i> all day</span></span><b class="lk-n">${esc(st.name)}</b><span class="ck">${I.check}</span></button>`;
+}
+const looksRow = (small) => `<div class="pz-looks-wrap"><button class="pz-lk-arrow l" data-scroll="-1" aria-label="Back">${I.back}</button><div class="pz-looks" id="looks">${STYLES.map((st) => lookCard(st, small)).join('')}</div><button class="pz-lk-arrow r" data-scroll="1" aria-label="More">${I.chev}</button></div>`;
 const pickBar = () => { const n = S.pick.length; return `<div class="foot-bar pz-pickbar"${n ? '' : ' hidden'}><button class="pz-clear" data-act="clearpick">Clear</button><button class="btn" data-act="pickmake">${n ? `Make from ${n} piece${n > 1 ? 's' : ''}` : 'Pick something'}</button></div>`; };
 function syncPick() { $$('[data-pick]').forEach((b) => b.closest('.pz-t').setAttribute('aria-pressed', S.pick.includes(b.dataset.pick))); const bar = $('.pz-pickbar'); if (bar) bar.outerHTML = pickBar(); }
 
@@ -147,6 +154,7 @@ V.share = () => {
 <section class="pz-lhero"><span class="eyebrow">Prism</span><h1>Share <em>anything.</em></h1><p>Every Legacy video, funnel, flyer and graphic, ready for any app, in their language.</p>
 <label class="pz-search">${I.search}<input id="f-q" type="search" placeholder="Search ${ALL.size} pieces" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></label>
 <button class="pz-own" data-act="own"><span class="pz-ownic">${I.upload}</span><span><b>Your own video or photos</b><small>A Zoom call, a talk, a product shot</small></span>${I.chev}</button></section>
+<section class="chapter pz-looksec"${q ? ' hidden' : ''}>${sec('Pick a look', '', 'Every clip you make comes out in this style.')}${looksRow()}</section>
 <div class="pill-row pz-jump" id="spy"${q ? ' hidden' : ''}>${SHELVES.map((c, i) => `<button class="pill" data-jump="${c.k}" data-k="${c.k}" aria-pressed="${i === 0}">${c.n}</button>`).join('')}</div>
 <div id="lib-body">${libBody(q)}</div>${pickBar()}`);
 };
@@ -189,7 +197,7 @@ ${GROUPS.map(([g, ids]) => { const rows = ids.map(prow).join(''); return rows ? 
 <div class="field"><span>Age group</span><div class="plats">${AUD.map(([k, n, d]) => `<button class="plat" data-aud="${k}" aria-pressed="${S.aud === k}" title="${d}">${n}</button>`).join('')}</div></div>
 <label class="field"><span>Their language</span><select id="f-lang">${langs.map(([c, n]) => `<option value="${c}"${c === S.lang ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
 <label class="field"><span>Tell Prism about them <span class="muted" style="font-weight:400">optional</span></span><textarea id="f-who" placeholder="My neighbor Mark. Always tired after work, loves golf.">${esc(S.who)}</textarea></label></section>
-${s.kind === 'video' ? `<section class="chapter">${sec('Clips')}
+${s.kind === 'video' ? `<section class="chapter">${sec('Look', `<span class="pz-count">${esc(styleOf(S.style).name)}</span>`)}${looksRow(true)}</section><section class="chapter">${sec('Clips')}
 <div class="field"><span>Length</span><div class="plats">${[10, 15, 20].map((n) => `<button class="plat" data-len="${n}" aria-pressed="${S.len === n}">${n} sec</button>`).join('')}</div></div>
 <div class="field"><span>How many</span><div class="plats">${[1, 2, 3].map((n) => `<button class="plat" data-n="${n}" aria-pressed="${S.n === n}">${n}</button>`).join('')}</div></div>
 <button class="pz-toggle" data-act="caps" aria-pressed="${S.caps}"><span><b>Words on the video</b><small>The words appear as they are said.</small></span><span class="pz-sw" aria-hidden="true"></span></button>
@@ -323,7 +331,7 @@ function render() {
   else if ((m = p.match(/^\/made\/([\w-]+)$/))) html = V.made(m[1]); else if (p === '/calendar') html = V.calendar(); else if (p === '/me') html = V.me(); else return go('/', true);
   if (!html) return; mount(html, p);
   document.title = ({ '/': 'Share', '/made': 'Made', '/calendar': 'Calendar' }[p] || 'Prism') + ' · Legacy Prism';
-  if (p === '/') { spy(); const q = $('#f-q'); if (q) q.oninput = () => { S.q = q.value; const body = $('#lib-body'); body.innerHTML = libBody(q.value.trim()); $('#spy').hidden = !!q.value.trim(); }; }
+  if (p === '/') { spy(); const q = $('#f-q'); if (q) q.oninput = () => { S.q = q.value; const body = $('#lib-body'); body.innerHTML = libBody(q.value.trim()); $('#spy').hidden = !!q.value.trim(); const ls = $('.pz-looksec'); if (ls) ls.hidden = !!q.value.trim(); }; }
 }
 function go(to, replace) { closeSheet(); if (to !== path()) history[replace ? 'replaceState' : 'pushState']({}, '', to); render(); if (!replace) window.scrollTo(0, 0); }
 addEventListener('popstate', render);
@@ -346,7 +354,8 @@ async function make() {
       let files = [];
       if (SRC.kind === 'own') files = SRC.files.map((f) => ({ file: f, kind: f.type.startsWith('video') ? 'video' : 'image', name: f.name, url: url(f) }));
       else for (let i = 0; i < mo.length; i++) { const f = await fetchPiece(mo[i], (p) => progress(mo.length > 1 ? `Getting ${i + 1} of ${mo.length}` : 'Getting the ' + (mo[i].k === 'audio' ? 'recording' : 'video'), 2 + 8 * ((i + p) / mo.length))); files.push({ file: f, kind: 'video', name: f.name, url: URL.createObjectURL(f) }); }
-      res = await makePosts({ files, sel, n: String(S.n), len: String(Math.min(FREE_MAX_SECONDS, S.len)), caps: S.caps ? 'on' : 'off', audience: S.aud, fit: 'fill', quality: '720', lang: S.lang, region: S.region, topic, connected }, (st, msg, pct) => progress(STAGE[st] || msg, pct));
+      const hookHint = mo.length ? (mo[0].t.split(' · ')[1] || mo[0].t) : '';
+      res = await makePosts({ files, sel, style: S.style, hookHint, n: String(S.n), len: String(Math.min(FREE_MAX_SECONDS, S.len)), caps: S.caps ? 'on' : 'off', audience: S.aud, fit: 'fill', quality: '720', lang: S.lang, region: S.region, topic, connected }, (st, msg, pct) => progress(STAGE[st] || msg, pct));
       const ss = sel.filter((x) => x.f.kind !== 'video');
       if (still.length && ss.length) { const r2 = await makeFromPages(still, ss, topic, true); Object.keys(r2.stills).forEach((a) => { res.stills[a] = r2.stills[a].concat(res.stills[a] || []); }); }
     }
@@ -460,10 +469,12 @@ async function doSched() {
 
 /* ---------- taps ---------- */
 function onTap(e) {
-  const t = e.target.closest('a[data-go],[data-act],[data-view],[data-pick],[data-jump],[data-plat],[data-fmt],[data-aud],[data-len],[data-n],[data-app],[data-k],[data-ci],[data-sheet],[data-vl],[data-nudge],[data-hit],[data-day],[data-mo],[data-sitem],[data-unsched],[data-close]'); if (!t) return; const d = t.dataset;
+  const t = e.target.closest('a[data-go],[data-act],[data-style],[data-scroll],[data-view],[data-pick],[data-jump],[data-plat],[data-fmt],[data-aud],[data-len],[data-n],[data-app],[data-k],[data-ci],[data-sheet],[data-vl],[data-nudge],[data-hit],[data-day],[data-mo],[data-sitem],[data-unsched],[data-close]'); if (!t) return; const d = t.dataset;
   if (t.matches('a[data-go]')) { e.preventDefault(); if (busy === 'making') return; go(t.getAttribute('href')); return; }
   if (d.close) { if (!busy || busy === 'making') closeSheet(); return; }
   const keep = () => { const y = scrollY; render(); scrollTo(0, y); };
+  if (d.style) { S.style = d.style; save(); $$('[data-style]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.style === S.style)); const c = $('.pz-count', t.closest('main') || document); if (c && path() === '/make') c.textContent = styleOf(S.style).name; toast(styleOf(S.style).name + ' look: ' + styleOf(S.style).d); return; }
+  if (d.scroll) { const r = t.parentElement.querySelector('.pz-looks'); r.scrollBy({ left: +d.scroll * r.clientWidth * 0.8, behavior: 'smooth' }); return; }
   if (d.pick) { const id = d.pick, i = S.pick.indexOf(id); if (i > -1) S.pick.splice(i, 1); else S.pick.push(id); save(); syncPick(); return; }
   if (d.view) { const x = it$(d.view); if (x && x.k === 'fun') go('/f/' + x.id.slice(1)); else sheet('view', d.view); return; }
   if (d.jump) { const s = $('#s-' + d.jump); if (s) { spyLock = Date.now() + 900; setSpy(d.jump); scrollTo({ top: s.getBoundingClientRect().top + scrollY - 128, behavior: 'smooth' }); } return; }
