@@ -1414,14 +1414,14 @@ html[data-glass=d] .pill:not([aria-pressed=true]){background:var(--g-bg)}
   }
   function vCampaigns() {
     return shell('campaigns', 'Campaigns', pageH('Admin', 'Email <em>campaigns.</em>') + '<div class="pill-row"><a class="pill" href="/admin/campaigns" data-go aria-pressed="true">Email</a><a class="pill" href="/admin/sms" data-go aria-pressed="false">SMS</a></div>' +
-      '<a class="list" href="/admin/campaigns/ehc" data-go style="display:block"><div class="li"><span class="ic">' + I.mail + '</span><span class="tx"><b>Elite Health Challenge</b><span>1 product · 11 emails · 2 drafts</span></span>' + I.chev + '</div></a>');
+      '<a class="list" href="/admin/campaigns/ehc" data-go style="display:block"><div class="li"><span class="ic">' + I.mail + '</span><span class="tx"><b>Elite Health Challenge</b><span>A guided email for every step of the 21–30 day kit.</span><span>11 scheduled · 2 drafts</span></span>' + I.chev + '</div></a>');
   }
   function vEhc() {
     var acts = [['Send preview', 'Demo: preview not sent.'], ['Send manual email', 'Demo: no email was sent.'], ['Email blast', 'Demo: no blast was sent.'], ['Edit', 'Demo: editing is off in this version.']];
     return shell('campaigns', '', pageH('Campaign', 'Elite Health <em>Challenge.</em>', 'A 21–30 day kit of nutrition for the microbiome, with a guided email each step of the way.') +
       '<div class="plats" style="margin-bottom:1.2rem">' + acts.map(function (a, i) { return '<button class="btn sm' + (i ? ' ghost' : '') + '" data-act="demo" data-k="' + esc(a[1]) + '">' + a[0] + '</button>'; }).join('') + '</div>' +
-      '<div class="list">' + EHC.map(function (t, i) { return '<div class="li"><span class="num">' + EHC_DAY[i] + '</span><span class="tx"><b>' + esc(t) + '</b><span>Day ' + EHC_DAY[i] + ' after signup</span></span><span class="tag">Scheduled</span></div>'; }).join('') + '</div>' +
-      '<section class="chapter">' + ch('Drafts', 'Not scheduled yet') + '<div class="list">' + ['Draft 1', 'Draft 2'].map(function (t) { return '<div class="li"><span class="num">—</span><span class="tx"><b>' + t + '</b></span><span class="tag grey">Draft</span></div>'; }).join('') + '</div></section>', { back: '/admin/campaigns', backLabel: 'Campaigns' });
+      '<div class="list">' + EHC.map(function (t, i) { return '<button class="li" data-act="mail" data-k="' + i + '"><span class="num">' + EHC_DAY[i] + '</span><span class="tx"><b>' + esc(t) + '</b><span>Day ' + EHC_DAY[i] + ' after signup</span></span><span class="tag">Scheduled</span>' + I.chev + '</button>'; }).join('') + '</div>' +
+      '<section class="chapter">' + ch('Drafts', 'Not scheduled yet') + '<div class="list">' + ['Draft 1', 'Draft 2'].map(function (t) { return '<button class="li" data-act="mail" data-k="d' + t.slice(-1) + '"><span class="num">—</span><span class="tx"><b>' + t + '</b><span>Not scheduled yet</span></span><span class="tag grey">Draft</span>' + I.chev + '</button>'; }).join('') + '</div></section>', { back: '/admin/campaigns', backLabel: 'Campaigns' });
   }
   function vSms() {
     return shell('campaigns', 'Campaigns', pageH('Admin', 'SMS <em>campaigns.</em>') + '<div class="pill-row"><a class="pill" href="/admin/campaigns" data-go aria-pressed="false">Email</a><a class="pill" href="/admin/sms" data-go aria-pressed="true">SMS</a></div><div class="card empty">' + I.sms + '<p><b style="color:var(--ink)">No SMS campaigns yet</b><br>SMS campaigns you create will show up here.</p></div>');
@@ -1629,6 +1629,11 @@ html[data-glass=d] .pill:not([aria-pressed=true]){background:var(--g-bg)}
     else if (act === 'ehc') { if (S.ehcLast !== dayKey()) { S.ehcDay = ehcCur(); S.ehcLast = dayKey(); save(); render(); toast('Checked in for day ' + S.ehcDay + '.'); } }
     else if (act === 'ask') { askI = askI === +k ? -1 : +k; render(); }
     else if (act === 'demo') { toast(k); }
+    else if (act === 'mail') {
+      var dr = k.charAt(0) === 'd', mi = +k, mt = dr ? 'Draft ' + k.slice(1) : EHC[mi];
+      sheet('<span class="eyebrow">' + (dr ? 'Draft' : 'Email ' + (mi + 1) + ' of ' + EHC.length) + '</span><h2 style="margin:.3rem 0 .5rem">' + esc(mt) + '</h2><p class="muted">' + (dr ? 'Not scheduled yet. It will not go out until it is given a day.' : 'Goes out ' + EHC_DAY[mi] + (EHC_DAY[mi] === 1 ? ' day' : ' days') + ' after someone signs up for the Elite Health Challenge.') + '</p>' +
+        '<div class="plats" style="margin-top:1.1rem"><button class="btn sm" data-act="demo" data-k="Demo: preview not sent.">Send preview</button><button class="btn sm ghost" data-act="demo" data-k="Demo: editing is off in this version.">Edit</button><button class="btn sm ghost" data-close>Close</button></div><p class="note">Demo app — nothing is sent.</p>');
+    }
     else if (act === 'logout') { setAuthed(false); S.mode = 'dist'; save(); go('/login'); }
   });
   function readDraft() {
