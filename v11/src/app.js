@@ -22,33 +22,35 @@
   function clock(d) { d = d || new Date(); var h = d.getHours(); return ((h % 12) || 12) + ':' + ('0' + d.getMinutes()).slice(-2) + ' ' + (h < 12 ? 'AM' : 'PM'); }
   function toast(m) { $$('.toast').forEach(function (t) { t.remove(); }); var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = m; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
   function busy(v, t, s, ms, fn) { var d = document.createElement('div'); d.className = 'busy'; d.setAttribute('role', 'status'); d.innerHTML = window.LXL ? LXL.row(v, t, s, 48) : t; document.body.appendChild(d); setTimeout(function () { d.remove(); fn && fn(); }, ms || 900); }
+  var SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">';
+  /* Legacy icon set: one line weight, one soft fill layer (.a), one gold spark (.s) in every tab icon. */
   var I = {
-    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="a" cx="12" cy="12" r="5.4"/><path d="M12 3a9 9 0 1 1-8.6 6.3"/><path d="M12 8.4v3.8l2.5 1.6"/><circle cx="4.4" cy="5.4" r="1.1" fill="currentColor" stroke="none"/></svg>',
-    learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect class="a" x="7" y="2.8" width="14.2" height="11.6" rx="3.2"/><rect x="2.8" y="6.6" width="14.6" height="12" rx="3.2"/><path d="M8.6 10.4v4.4l3.9-2.2z" fill="currentColor"/><path d="M6 21.4h8.2"/></svg>',
-    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M21 3 10.4 13.6l3.3 7.1z"/><path d="M21 3 3 10.2l7.4 3.4 3.3 7.1z"/><path d="M21 3 10.4 13.6"/></svg>',
-    grow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="a" cx="12" cy="12.4" r="8.2"/><circle cx="12" cy="5.8" r="2.6"/><circle cx="5.8" cy="16.8" r="2.6"/><circle cx="18.2" cy="16.8" r="2.6"/><path d="m10.7 8.1-3.5 6.4M13.3 8.1l3.5 6.4M8.4 16.8h7.2"/></svg>',
-    shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M4.8 9h14.4l-1 10.3a2 2 0 0 1-2 1.7H7.8a2 2 0 0 1-2-1.7z"/><path d="M4.8 9h14.4l-1 10.3a2 2 0 0 1-2 1.7H7.8a2 2 0 0 1-2-1.7z"/><path d="M8.8 9V7.1a3.2 3.2 0 0 1 6.4 0V9"/><path d="M9.4 13a2.6 2.6 0 0 0 5.2 0"/></svg>',
-    cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3.5h2.6l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6"/></svg>',
-    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M6 16.4V11a6 6 0 0 1 12 0v5.4l1.6 2.1H4.4z"/><path d="M6 16.4V11a6 6 0 0 1 12 0v5.4l1.6 2.1H4.4z"/><path d="M10 21a2.1 2.1 0 0 0 4 0M12 3.2V2"/></svg>',
+    learn: SV + '<circle class="a" cx="12" cy="12" r="8.8"/><path d="M12 3.2a8.8 8.8 0 1 1-7.9 4.9"/><path d="M10.3 8.9v6.2l5.1-3.1z" fill="currentColor"/><circle class="s" cx="6.3" cy="5.3" r="1.5"/></svg>',
+    home: SV + '<circle class="a" cx="12" cy="12" r="8.5"/><path d="M13.48 3.63a8.5 8.5 0 0 1 6.51 11.28M18.51 17.46a8.5 8.5 0 0 1-13.02 0"/><path class="s2" d="M4.01 14.91a8.5 8.5 0 0 1 6.51-11.28"/><path d="m8.9 12.3 2.2 2.2 4.1-4.6"/></svg>',
+    share: SV + '<path class="a" d="M20.6 3.4 3.6 9.9l6.3 3 3 6.3z"/><path d="M20.6 3.4 3.6 9.9l6.3 3 3 6.3z"/><path d="m9.9 12.9 4.4-4.4"/><circle class="s" cx="5.4" cy="18.6" r="1.5"/></svg>',
+    grow: SV + '<path class="a" d="M12 5.4 5.6 17.6h12.8z"/><path d="M10.8 7.6l-4 7.7M13.2 7.6l4 7.7M8.2 17.6h7.5"/><circle cx="12" cy="5.4" r="2.5"/><circle cx="5.6" cy="17.6" r="2.5"/><circle class="s" cx="18.4" cy="17.6" r="2.6"/></svg>',
+    shop: SV + '<path class="a" d="M5 8.6h14l-.9 10.2a2.4 2.4 0 0 1-2.4 2.2H8.3a2.4 2.4 0 0 1-2.4-2.2z"/><path d="M5 8.6h14l-.9 10.2a2.4 2.4 0 0 1-2.4 2.2H8.3a2.4 2.4 0 0 1-2.4-2.2z"/><path d="M8.8 8.6V7a3.2 3.2 0 0 1 6.4 0v1.6"/><circle class="s" cx="12" cy="14.6" r="1.5"/></svg>',
+    cart: SV + '<path class="a" d="M5 8.6h14l-.9 10.2a2.4 2.4 0 0 1-2.4 2.2H8.3a2.4 2.4 0 0 1-2.4-2.2z"/><path d="M5 8.6h14l-.9 10.2a2.4 2.4 0 0 1-2.4 2.2H8.3a2.4 2.4 0 0 1-2.4-2.2z"/><path d="M8.8 8.6V7a3.2 3.2 0 0 1 6.4 0v1.6"/></svg>',
+    bell: SV + '<path class="a" d="M6 16.4V11a6 6 0 0 1 12 0v5.4l1.6 2.1H4.4z"/><path d="M6 16.4V11a6 6 0 0 1 12 0v5.4l1.6 2.1H4.4z"/><path d="M10 21a2.1 2.1 0 0 0 4 0"/></svg>',
     chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
-    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
-    funnel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>',
-    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.4-6.4a.8.8 0 0 0 0-1.4L9.7 4.9a.8.8 0 0 0-1.2.7z"/></svg>',
+    funnel: SV + '<path class="a" d="M3.6 4.6h16.8l-6.6 7.6v5.6l-3.6 1.8v-7.4z"/><path d="M3.6 4.6h16.8l-6.6 7.6v5.6l-3.6 1.8v-7.4z"/></svg>',
+    info: SV + '<circle class="a" cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="8.8"/><path d="M12 11.2v5.4"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg>',
     quote: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v4H8.5c0 2 1 3 2.5 3.5V17c-3-.5-5-2.8-5-6.5zm8 0h4v4h-2.5c0 2 1 3 2.5 3.5V17c-3-.5-5-2.8-5-6.5z"/></svg>',
-    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect class="a" x="3.4" y="9.6" width="17.2" height="11" rx="2.6"/><rect x="3.4" y="4.8" width="17.2" height="15.8" rx="3"/><path d="M3.4 9.6h17.2M8 2.8v3.6M16 2.8v3.6"/><circle cx="8.4" cy="14.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
-    trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M7 3.6h10v5.6a5 5 0 0 1-10 0z"/><path d="M7 3.6h10v5.6a5 5 0 0 1-10 0z"/><path d="M7 5.6H4v1.2A3.2 3.2 0 0 0 7.2 10M17 5.6h3v1.2A3.2 3.2 0 0 1 16.8 10M12 14.2v3.6M8.2 20.6h7.6"/></svg>',
-    money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2.1-1 2-2.5 2c-1.2 0-2.1-.5-2.6-1.3M12 6.5v11"/></svg>',
-    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
-    sms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 3z"/><path d="M8 10h8M8 13h5"/></svg>',
-    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle class="a" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4.4 20.4c1.2-3.7 4.1-5.6 7.6-5.6s6.4 1.9 7.6 5.6"/></svg>',
-    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
-    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>',
-    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M12 20s-7.4-4.4-9-9.4A4.9 4.9 0 0 1 12 7a4.9 4.9 0 0 1 9 3.6c-1.6 5-9 9.4-9 9.4z"/><path d="M12 20s-7.4-4.4-9-9.4A4.9 4.9 0 0 1 12 7a4.9 4.9 0 0 1 9 3.6c-1.6 5-9 9.4-9 9.4z"/><path d="M7 12h2.4l1.4-2.6 2.2 4.6 1.2-2H17"/></svg>',
-    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M8.5 2.8h7l4 4v11.4a2 2 0 0 1-2 2h-9z"/><path d="M6.5 5.2h7.4l3.6 3.6v10.4a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V7.2a2 2 0 0 1 2-2z"/><path d="M8.2 13h6M8.2 16.6h4"/></svg>'
+    cal: SV + '<rect class="a" x="3.4" y="9.6" width="17.2" height="11" rx="2.6"/><rect x="3.4" y="4.8" width="17.2" height="15.8" rx="3.4"/><path d="M3.4 9.6h17.2M8 2.8v3.6M16 2.8v3.6"/><circle class="s" cx="8.4" cy="14.6" r="1.4"/></svg>',
+    trophy: SV + '<path class="a" d="M7 3.6h10v5.6a5 5 0 0 1-10 0z"/><path d="M7 3.6h10v5.6a5 5 0 0 1-10 0z"/><path d="M7 5.6H4v1.2A3.2 3.2 0 0 0 7.2 10M17 5.6h3v1.2A3.2 3.2 0 0 1 16.8 10M12 14.2v3.6M8.2 20.6h7.6"/></svg>',
+    money: SV + '<circle class="a" cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="8.8"/><path d="M14.6 9.3c-.5-.8-1.4-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2s1.1 1.6 2.6 2 2.6.9 2.6 2.1-1.1 2-2.6 2c-1.2 0-2.2-.5-2.7-1.3M12 6.4v11.2"/></svg>',
+    mail: SV + '<path class="a" d="m3.2 7.4 8.8 6.2 8.8-6.2v9a2.6 2.6 0 0 1-2.6 2.6H5.8a2.6 2.6 0 0 1-2.6-2.6z"/><rect x="3.2" y="5" width="17.6" height="14" rx="3"/><path d="m4.2 7.2 7.8 5.6 7.8-5.6"/></svg>',
+    sms: SV + '<path class="a" d="M4 6.6A2.6 2.6 0 0 1 6.6 4h10.8A2.6 2.6 0 0 1 20 6.6v7.2a2.6 2.6 0 0 1-2.6 2.6H9.2L4 20z"/><path d="M4 6.6A2.6 2.6 0 0 1 6.6 4h10.8A2.6 2.6 0 0 1 20 6.6v7.2a2.6 2.6 0 0 1-2.6 2.6H9.2L4 20z"/><path d="M8.4 9h7.2M8.4 12.2h4.4"/></svg>',
+    user: SV + '<circle class="a" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4.4 20.4c1.2-3.7 4.1-5.6 7.6-5.6s6.4 1.9 7.6 5.6"/></svg>',
+    gear: SV + '<path d="M4 7.4h8.6M17.4 7.4H20M4 16.6h2.6M11.4 16.6H20"/><circle class="a" cx="15" cy="7.4" r="2.4"/><circle cx="15" cy="7.4" r="2.4"/><circle class="a" cx="9" cy="16.6" r="2.4"/><circle cx="9" cy="16.6" r="2.4"/></svg>',
+    lock: SV + '<rect class="a" x="5" y="10.4" width="14" height="10.2" rx="3"/><rect x="5" y="10.4" width="14" height="10.2" rx="3"/><path d="M8.2 10.4V8a3.8 3.8 0 0 1 7.6 0v2.4"/></svg>',
+    heart: SV + '<path class="a" d="M12 20s-7.4-4.4-9-9.4A4.9 4.9 0 0 1 12 7a4.9 4.9 0 0 1 9 3.6c-1.6 5-9 9.4-9 9.4z"/><path d="M12 20s-7.4-4.4-9-9.4A4.9 4.9 0 0 1 12 7a4.9 4.9 0 0 1 9 3.6c-1.6 5-9 9.4-9 9.4z"/><path d="M7 12h2.4l1.4-2.6 2.2 4.6 1.2-2H17"/></svg>',
+    doc: SV + '<path class="a" d="M6.5 3.4h7.4l3.6 3.6v11.6a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V5.4a2 2 0 0 1 2-2z"/><path d="M6.5 3.4h7.4l3.6 3.6v11.6a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V5.4a2 2 0 0 1 2-2z"/><path d="M8.2 12h6M8.2 15.8h4"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></svg>'
   };
-
   /* ---------- real content (from the live Legacy Network app) ---------- */
   var ME = { name: 'William Sharp', first: 'William', email: 'william@legacynetwork.com', photo: '/img/william.jpg' };
   var SESSIONS = [
@@ -170,12 +172,17 @@
   var path = function () { return location.pathname.replace(/\/+$/, '') || '/'; };
   function go(p, replace) { if (replace) history.replaceState({}, '', p); else history.pushState({}, '', p); render(); window.scrollTo(0, 0); }
   window.addEventListener('popstate', render);
+  var TABS = {
+    dist: [['/learn', 'learn', 'Learn', 'learn'], ['/today', 'today', 'Today', 'home'], ['/share', 'share', 'Share', 'share'], ['/grow', 'grow', 'Team', 'grow'], ['/shop', 'shop', 'Shop', 'shop']],
+    admin: [['/learn', 'learn', 'Learn', 'learn'], ['/today', 'today', 'Today', 'home'], ['/admin/campaigns', 'campaigns', 'Campaigns', 'mail'], ['/grow', 'grow', 'Team', 'grow'], ['/me', 'me', 'Me', 'user']]
+  };
+  var lastI = 0;
+  /* Glass tab bar: five equal tabs and one lens that slides to the tab you are on. */
   function tabs(active) {
-    function t(href, key, label, ic) { return '<a href="' + href + '" data-go' + (active === key ? ' aria-current="page"' : '') + '>' + I[ic] + '<span>' + label + '</span></a>'; }
-    if (S.mode === 'admin') return '<nav class="tabs" aria-label="Main">' + t('/learn', 'learn', 'Learn', 'learn') + t('/today', 'today', 'Today', 'home') + t('/admin/campaigns', 'campaigns', 'Campaigns', 'mail') + t('/grow', 'grow', 'Team', 'grow') + t('/me', 'me', 'Me', 'user') + '</nav>';
-    return '<nav class="tabs" aria-label="Main">' + t('/learn', 'learn', 'Learn', 'learn') + t('/today', 'today', 'Today', 'home') +
-      '<a href="/share" data-go class="share-tab"' + (active === 'share' ? ' aria-current="page"' : '') + ' aria-label="Share"><span>' + I.share + '</span><em>Share</em></a>' +
-      t('/grow', 'grow', 'Team', 'grow') + t('/shop', 'shop', 'Shop', 'shop') + '</nav>';
+    var set = S.mode === 'admin' ? 'admin' : 'dist', ix = -1;
+    var h = TABS[set].map(function (t, i) { if (t[1] === active) ix = i; return '<a href="' + t[0] + '" data-go' + (t[1] === active ? ' aria-current="page"' : '') + '>' + I[t[3]] + '<span>' + t[2] + '</span></a>'; }).join('');
+    if (ix > -1) lastI = ix;
+    return '<nav class="tabs" aria-label="Main" data-set="' + set + '" data-i="' + ix + '"' + (ix < 0 ? ' data-none' : '') + ' style="--i:' + lastI + '"><i class="lens" aria-hidden="true"></i>' + h + '</nav>';
   }
   function top(title, opt) {
     opt = opt || {};
@@ -187,7 +194,9 @@
   }
   function shell(active, title, body, opt) { return '<div class="shell"><img class="rail-logo" src="/img/logo-blue.png" alt="Legacy Network">' + top(title, opt) + '<main id="main">' + body + '</main>' + tabs(active) + '</div>'; }
   function pageH(eyebrow, h, p) { return '<div class="page-h">' + (eyebrow ? '<span class="eyebrow">' + eyebrow + '</span>' : '') + '<h1>' + h + '</h1>' + (p ? '<p>' + p + '</p>' : '') + '</div>'; }
-  function ch(n, label) { return '<span class="eyebrow"><i>' + n + '</i>' + label + '</span>'; }
+  /* Section heading. A number in the first slot is ignored; the old numbered labels are gone. */
+  function ch(n, label, more) { return '<div class="sec"><h2>' + (/^\d+$/.test(n) ? label : n) + '</h2>' + (more || '') + '</div>'; }
+  var LVL = 1, CV = 1140, CV_GOAL = 1500;
 
   /* ---------- views: gate ---------- */
   function vLogin() {
@@ -235,19 +244,19 @@
   }
   function vToday() {
     var h = new Date().getHours(), greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-    var ni = nextSession(), s = SESSIONS[ni], dc = doneCount(ni), pct = Math.round(dc / s.lessons.length * 100);
+    var ni = nextSession(), s = SESSIONS[ni], dc = doneCount(ni);
     var inv = S.shares.length, opened = S.shares.filter(function (x) { return (x.stage || 0) >= 1; }).length;
     var people = S.shares.filter(function (x) { return (x.stage || 0) >= 1; }).map(function (x) { return { name: x.name, stage: x.stage, date: x.date, real: 1 }; })
       .concat(SAMPLE_INVITES).sort(function (a, b) { return b.stage - a.stage; }).slice(0, 4);
     var hot = people[0];
     var mv = (S.moves && S.moves[dayKey()]) || {};
     var MOVES = [
-      { k: 'learn', tag: 'Training · ' + s.min + ' min', tone: 'blue', t: (dc ? 'Finish ' : 'Start ') + s.label, why: 'Your next session. ' + dc + ' of ' + s.lessons.length + ' lessons done.', href: '/learn/' + ni, cta: dc ? 'Continue' : 'Begin' },
-      { k: 'follow', tag: 'Ready now', tone: 'hot', t: 'Follow up with ' + hot.name, why: STAGES[hot.stage] + ' on ' + hot.date + '. Reach out while it’s fresh.', href: '/grow', cta: 'Open' },
-      { k: 'share', tag: 'Two minutes', tone: 'gold', t: 'Invite one new person', why: 'Pick what they care about and we write the message in your voice.', href: '/share', cta: 'Share' }
+      { k: 'learn', tag: s.min + ' min', t: (dc ? 'Finish ' : 'Start ') + s.t, href: '/learn/' + ni },
+      { k: 'follow', tag: 'Ready now', t: 'Follow up with ' + hot.name, href: '/grow' },
+      { k: 'share', tag: '2 min', t: 'Invite one new person', href: '/share' }
     ];
     var done = MOVES.filter(function (m) { return mv[m.k]; }).length, C = 2 * Math.PI * 52, off = C * (1 - done / 3);
-    var streak = (S.streak || 6), cv = 1140, goal = 1500, cvp = Math.round(cv / goal * 100);
+    var cvp = Math.round(CV / CV_GOAL * 100);
     var ehc = ehcCur(), ehcToday = S.ehcLast === dayKey();
     var spark = [12, 18, 9, 26, 22, 31, 38], mx = Math.max.apply(null, spark);
     var pts = spark.map(function (v, i) { return (i * (120 / (spark.length - 1))).toFixed(1) + ',' + (34 - v / mx * 30).toFixed(1); }).join(' ');
@@ -255,135 +264,134 @@
 
     var hero = '<section class="td-hero">' + (window.LXL ? '<span class="td-globe" aria-hidden="true">' + LXL.svg(1, 260) + '</span>' : '') +
       '<div class="td-hero-tx"><span class="eyebrow light">' + greet + ', ' + esc(ME.first) + '</span>' +
-      '<h1>' + (done === 3 ? 'All three done. <em>That’s a win.</em>' : (3 - done) + (3 - done === 1 ? ' move' : ' moves') + ' and you’re <em>done today.</em>') + '</h1>' +
-      '<div class="td-chips"><span class="td-chip fire">' + I.trophy + streak + '-day streak</span><span class="td-chip">' + I.cal + 'Day ' + ehc + ' of 21</span></div>' +
-      '<div class="td-rank"><div class="td-rank-h"><span>Star → Bronze</span><b>' + (goal - cv).toLocaleString() + ' CV to go</b></div><div class="td-rank-bar"><i style="width:' + cvp + '%"></i></div><small>' + cv.toLocaleString() + ' of ' + goal.toLocaleString() + ' CV this month</small></div></div>' +
-      '<div class="td-ring" role="img" aria-label="' + done + ' of 3 moves done today"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="tr-base"/><circle cx="60" cy="60" r="52" class="tr-val" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + off.toFixed(1) + '"/></svg><span><b>' + done + '<i>/3</i></b>today</span></div></section>';
+      '<h1>' + (done === 3 ? 'All done. <em>Nice work.</em>' : (3 - done) + (3 - done === 1 ? ' move' : ' moves') + ' <em>left today.</em>') + '</h1></div>' +
+      '<div class="td-ring" role="img" aria-label="' + done + ' of 3 moves done today"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="tr-base"/><circle cx="60" cy="60" r="52" class="tr-val" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + off.toFixed(1) + '"/></svg><span><b>' + done + '<i>/3</i></b></span></div></section>';
 
-    var moves = '<section class="chapter">' + ch('01', 'Your moves today') + '<div class="td-moves">' + MOVES.map(function (m, i) {
+    var moves = '<section class="chapter">' + ch('01', 'Your moves') + '<div class="td-moves">' + MOVES.map(function (m) {
       var d = !!mv[m.k];
-      return '<div class="td-move ' + m.tone + (d ? ' done' : '') + '"><button class="td-check" data-act="move" data-k="' + m.k + '" aria-pressed="' + d + '" aria-label="Mark done: ' + esc(m.t) + '">' + I.check + '</button>' +
-        '<div class="td-move-tx"><span class="td-tag">' + esc(m.tag) + '</span><b>' + esc(m.t) + '</b><span>' + esc(m.why) + '</span></div>' +
-        '<a class="btn sm td-go" href="' + m.href + '" data-go>' + m.cta + '</a></div>';
+      return '<div class="td-move' + (d ? ' done' : '') + '"><button class="td-check" data-act="move" data-k="' + m.k + '" aria-pressed="' + d + '" aria-label="Mark done: ' + esc(m.t) + '">' + I.check + '</button>' +
+        '<a class="td-move-a" href="' + m.href + '" data-go><span class="td-move-tx"><b>' + esc(m.t) + '</b><span>' + esc(m.tag) + '</span></span>' + I.chev + '</a></div>';
     }).join('') + '</div></section>';
 
     var ready = '<section class="chapter">' + ch('02', 'Ready for you') + '<div class="td-people">' + people.map(function (p) {
       var heat = [0, 34, 67, 100][p.stage] || 10, ini = p.name.replace('Sample Contact ', '').charAt(0);
       return '<a class="td-person" href="/grow" data-go><span class="td-av">' + esc(ini) + '</span><b>' + esc(p.name) + '</b><span>' + esc(STAGES[p.stage]) + '</span>' +
-        '<span class="td-heat" aria-label="Interest ' + heat + '%"><i style="width:' + heat + '%"></i></span><small>' + esc(p.date) + (p.real ? '' : ' · sample') + '</small></a>';
+        '<span class="td-heat" aria-label="Interest ' + heat + '%"><i style="width:' + heat + '%"></i></span></a>';
     }).join('') + '</div></section>';
 
-    var nums = '<section class="chapter">' + ch('03', 'This month') + '<div class="td-kpis">' +
-      '<div class="td-kpi big"><small>Earned</small><b>$57.25</b><svg class="td-spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '"/></svg><span class="up">Last 7 weeks</span></div>' +
-      '<div class="td-kpi"><small>Invites sent</small><b>' + inv + '</b></div><div class="td-kpi"><small>Opened</small><b>' + opened + '</b></div>' +
-      '<div class="td-kpi"><small>Your level</small><b class="sm">Training</b></div></div></section>';
+    var seg = ''; for (var i = 1; i <= 21; i++) seg += '<i class="' + (i < ehc || (i === ehc && ehcToday) ? 'on' : i === ehc ? 'now' : '') + '"></i>';
+    var health = '<section class="chapter">' + ch('03', 'Health challenge') + '<div class="td-ehc"><div class="td-ehc-h"><b>Day ' + ehc + '<small> of 21</small></b>' +
+      '<button class="btn sm ' + (ehcToday ? 'ok' : 'blue') + '" data-act="ehc"' + (ehcToday ? ' disabled' : '') + '>' + (ehcToday ? 'Checked in' : 'Check in') + '</button></div><div class="td-seg" aria-hidden="true">' + seg + '</div></div></section>';
 
-    var dots = ''; for (var i = 1; i <= 21; i++) dots += '<i class="' + (i < ehc || (i === ehc && ehcToday) ? 'on' : i === ehc ? 'now' : '') + '">' + i + '</i>';
-    var health = '<section class="chapter">' + ch('04', 'Elite Health Challenge') + '<div class="td-ehc"><div class="td-ehc-h"><div><b>Day ' + ehc + ' of 21</b><span>' + esc(ehcNext(ehc)) + '</span></div>' +
-      '<button class="btn sm ' + (ehcToday ? 'ok' : 'blue') + '" data-act="ehc"' + (ehcToday ? ' disabled' : '') + '>' + (ehcToday ? 'Checked in' : 'Check in') + '</button></div><div class="td-days">' + dots + '</div></div></section>';
+    var nums = '<section class="chapter">' + ch('04', 'This month') + '<div class="td-kpis">' +
+      '<div class="td-kpi big"><small>Earned</small><b>$57.25</b><svg class="td-spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '"/></svg></div>' +
+      '<a class="td-kpi rank" href="/grow/levels" data-go><small>' + LEVELS[LVL] + ' to ' + LEVELS[LVL + 1] + '</small><b>' + (CV_GOAL - CV).toLocaleString() + '<i> CV to go</i></b><span class="td-rank-bar"><i style="width:' + cvp + '%"></i></span></a>' +
+      '<div class="td-kpi"><small>Invites</small><b>' + inv + '</b></div><div class="td-kpi"><small>Opened</small><b>' + opened + '</b></div></div></section>';
 
     var ask = '<section class="chapter">' + ch('05', 'Ask Legacy') + '<div class="td-ask"><div class="td-ask-chips">' + ASKS.map(function (a, i) {
       return '<button class="pill" data-act="ask" data-k="' + i + '" aria-pressed="' + (askI === i) + '">' + esc(a[0]) + '</button>'; }).join('') + '</div>' +
-      (ans ? '<div class="td-ans">' + I.info + '<p>' + esc(ans) + '</p></div>' : '<p class="td-ask-hint">Tap a question. Answers come from your numbers and Legacy’s training.</p>') + '</div></section>';
+      (ans ? '<div class="td-ans"><p>' + esc(ans) + '</p></div>' : '') + '</div></section>';
 
-    var up = '<section class="chapter">' + ch('06', 'Coming up') + '<div class="list"><a class="li" href="/learn/events" data-go><span class="pthumb"><img src="' + EVENTS[0].img + '" alt=""></span><span class="tx"><b>' + esc(EVENTS[0].t) + '</b><span>' + EVENTS[0].d + ' · ' + EVENTS[0].at + '</span></span>' + I.chev + '</a></div></section>';
-
-    var body = '<div class="td">' + hero + '<div class="td-grid"><div class="td-col">' + moves + ready + ask + '</div><div class="td-col">' + nums + health + up + '</div></div></div>';
+    var body = '<div class="td">' + hero + '<div class="td-grid"><div class="td-col">' + moves + ready + '</div><div class="td-col">' + health + nums + ask + '</div></div></div>';
     return shell('today', 'Today', body);
   }
 
   /* ---------- views: learn ---------- */
   function vLearn() {
-    var ni = nextSession(), s = SESSIONS[ni], total = 0, doneAll = 0, minLeft = 0;
-    SESSIONS.forEach(function (x, i) { total += x.lessons.length; var d = doneCount(i); doneAll += d; x.lessons.forEach(function (l, j) { if (!S.done[i + '.' + j]) minLeft += l[1]; }); });
+    var ni = nextSession(), s = SESSIONS[ni], total = 0, doneAll = 0;
+    SESSIONS.forEach(function (x, i) { total += x.lessons.length; doneAll += doneCount(i); });
     var li = 0; while (li < s.lessons.length - 1 && S.done[ni + '.' + li]) li++;
     var les = s.lessons[li], pct = Math.round(doneAll / total * 100), C = 2 * Math.PI * 30;
     var ehc = ehcCur(), ehcToday = S.ehcLast === dayKey(), hot = S.shares.filter(function (x) { return (x.stage || 0) >= 1; }).length || 2;
     var hero = '<section class="lh">' + (window.LXL ? '<span class="lh-globe" aria-hidden="true">' + LXL.svg(1, 300) + '</span>' : '') +
-      '<div class="lh-top"><span class="lh-k"><i></i>' + (doneAll ? 'Up next' : 'Start here') + ' · ' + (ni === 0 ? 'Welcome' : 'Session ' + ni) + '</span>' +
+      '<div class="lh-top"><span class="lh-k"><i></i>' + (doneAll ? 'Up next' : 'Start here') + '</span>' +
       '<span class="lh-ring" role="img" aria-label="' + pct + '% of training complete"><svg viewBox="0 0 68 68"><circle cx="34" cy="34" r="30" class="r0"/><circle cx="34" cy="34" r="30" class="r1" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + (C * (1 - pct / 100)).toFixed(1) + '"/></svg><b>' + pct + '<small>%</small></b></span></div>' +
       '<h1>' + esc(s.t) + '</h1>' +
-      '<a class="lh-play" href="/learn/' + ni + '" data-go><span class="lh-art"><img src="' + s.img + '" alt=""><i>' + I.play + '</i></span><span class="lh-ptx"><small>Lesson ' + (li + 1) + ' of ' + s.lessons.length + ' · ' + les[1] + ' min</small><b>' + esc(les[0]) + '</b></span><span class="lh-go">' + (doneAll ? 'Continue' : 'Begin') + I.chev + '</span></a>' +
-      '<div class="lh-stats"><div><b>' + doneAll + '<small>/' + total + '</small></b><span>Lessons</span></div><div><b>' + minLeft + '<small> min</small></b><span>Remaining</span></div><div><b>' + (S.streak || 6) + '<small> days</small></b><span>Streak</span></div></div></section>';
+      '<a class="lh-play" href="/learn/' + ni + '" data-go><span class="lh-art"><img src="' + s.img + '" alt=""><i>' + I.play + '</i></span><span class="lh-ptx"><b>' + esc(les[0]) + '</b><small>Lesson ' + (li + 1) + ' of ' + s.lessons.length + ' · ' + les[1] + ' min</small></span><span class="lh-go">' + (doneAll ? 'Continue' : 'Begin') + '</span></a></section>';
     var quick = '<section class="chapter">' + ch('01', 'Next for you') + '<div class="lq">' +
-      '<a class="lq-c c1" href="/share" data-go><span class="lq-i">' + I.share + '</span><b>Share with someone</b><span>We write the message. Two minutes.</span></a>' +
-      '<a class="lq-c c2" href="/grow" data-go><span class="lq-i">' + I.grow + '</span><b>' + hot + ' people to follow up</b><span>They opened what you sent.</span></a>' +
-      '<a class="lq-c c3" href="/today" data-go><span class="lq-i">' + I.heart + '</span><b>Day ' + ehc + ' of 21</b><span>' + (ehcToday ? 'Checked in today.' : 'Check in on your health challenge.') + '</span></a></div></section>';
-    var path = '<section class="chapter">' + ch('02', 'Your training path') + '<div class="list jl">' +
+      '<a class="lq-c c1" href="/share" data-go><span class="lq-i">' + I.share + '</span><b>Share with someone</b><span>2 min</span></a>' +
+      '<a class="lq-c c2" href="/grow" data-go><span class="lq-i">' + I.grow + '</span><b>' + hot + ' to follow up</b><span>Opened your invite</span></a>' +
+      '<a class="lq-c c3" href="/today" data-go><span class="lq-i">' + I.heart + '</span><b>Day ' + ehc + ' of 21</b><span>' + (ehcToday ? 'Checked in' : 'Check in today') + '</span></a></div></section>';
+    var path = '<section class="chapter">' + ch('02', 'Your training', '<span>' + doneAll + ' of ' + total + '</span>') + '<div class="list jl">' +
       SESSIONS.map(function (x, i) {
         var dc = doneCount(i), n = x.lessons.length, all = dc === n, cur = i === ni && !all, p = Math.round(dc / n * 100);
         return '<a class="li jr' + (all ? ' done' : cur ? ' cur' : '') + '" href="/learn/' + i + '" data-go><span class="jr-ring" style="--p:' + p + '"><span class="sthumb"><img src="' + x.img + '" alt="">' + (all ? '<i>' + I.check + '</i>' : '') + '</span></span>' +
-          '<span class="tx"><small class="jr-k">' + (i === 0 ? 'Start here' : 'Session ' + i) + (cur ? ' <em>Now</em>' : '') + '</small><b>' + esc(x.t) + (x.tier ? ' <span class="tag gold">' + x.tier + '</span>' : '') + '</b><span>' + n + ' lessons · ' + x.min + ' min' + (dc && !all ? ' · ' + dc + ' done' : all ? ' · Complete' : '') + '</span></span>' + I.chev + '</a>';
+          '<span class="tx"><b>' + esc(x.t) + '</b><span>' + (i === 0 ? 'Start here' : 'Session ' + i) + ' · ' + x.min + ' min' + (x.tier ? ' · ' + x.tier : '') + '</span></span>' + (cur ? '<em class="jr-now">Now</em>' : I.chev) + '</a>';
       }).join('') + '</div></section>' +
-      '<section class="chapter">' + ch('03', 'Keep learning') + '<div class="lm">' +
-      '<a class="lm-c" href="/learn/events" data-go><img src="' + EVENTS[0].img + '" alt=""><span><small>' + I.cal + 'Live</small><b>Events</b><em>Calls and presentations</em></span></a>' +
-      '<a class="lm-c" href="/learn/library" data-go><img src="/img/l/globe.webp" alt=""><span><small>' + I.doc + 'On demand</small><b>Library</b><em>Product and business education</em></span></a></div></section>';
+      '<section class="chapter">' + ch('03', 'More') + '<div class="lm">' +
+      '<a class="lm-c" href="/learn/events" data-go><img src="' + EVENTS[0].img + '" alt=""><span><b>Events</b><em>Live calls</em></span></a>' +
+      '<a class="lm-c" href="/learn/library" data-go><img src="/img/l/globe.webp" alt=""><span><b>Library</b><em>On demand</em></span></a></div></section>';
     return shell('learn', 'Learn', '<div class="lw">' + hero + quick + path + '</div>');
   }
   function vSession(i) {
     var s = SESSIONS[i]; if (!s) return vLearn();
-    var locked = s.tier && false;
-    var body = '<img class="banner" src="' + s.img + '" alt="">' + pageH(i === 0 ? 'Start here' : 'Session ' + i, esc(s.t), s.intro || (s.lessons.length + ' lessons · about ' + s.min + ' minutes.')) +
-      (s.tier ? '<p class="note" style="margin:-.6rem 0 1rem">Included with the ' + s.tier + ' plan.</p>' : '') +
-      '<div class="list">' + s.lessons.map(function (l, j) {
+    var body = '<header class="sh"><img src="' + s.img + '" alt=""><div class="sh-tx"><span class="eyebrow light">' + (i === 0 ? 'Start here' : 'Session ' + i) + (s.tier ? ' · ' + s.tier + ' plan' : '') + '</span><h1>' + esc(s.t) + '</h1><span>' + s.lessons.length + ' lessons · ' + s.min + ' min</span></div></header>' +
+      (s.intro ? '<p class="lede">' + esc(s.intro) + '</p>' : '') +
+      '<div class="list ls">' + s.lessons.map(function (l, j) {
         var d = S.done[i + '.' + j];
-        return '<button class="li" data-act="lesson" data-k="' + i + '.' + j + '" aria-pressed="' + !!d + '"><span class="num' + (d ? ' done' : '') + '">' + (d ? I.check.replace('<svg', '<svg width="18" height="18"') : j + 1) + '</span><span class="tx"><b>' + esc(l[0]) + '</b><span>About ' + l[1] + ' minute' + (l[1] > 1 ? 's' : '') + (d ? ' · Done' : '') + '</span></span><span class="tag' + (d ? ' ok' : '') + '">' + (d ? 'Done' : 'Start') + '</span></button>';
-      }).join('') + '</div>' + (locked ? '' : '') +
+        return '<button class="li" data-act="lesson" data-k="' + i + '.' + j + '" aria-pressed="' + !!d + '"><span class="num' + (d ? ' done' : '') + '">' + (d ? I.check.replace('<svg', '<svg width="18" height="18"') : j + 1) + '</span><span class="tx"><b>' + esc(l[0]) + '</b><span>' + l[1] + ' min</span></span><span class="pl' + (d ? ' done' : '') + '">' + (d ? 'Done' : I.play) + '</span></button>';
+      }).join('') + '</div>' +
       (i + 1 < SESSIONS.length ? '<div class="foot-bar"><a class="btn ghost" href="/learn/' + (i + 1) + '" data-go>Next session</a></div>' : '');
     return shell('learn', '', body, { back: '/learn', backLabel: 'Learn' });
   }
   function vEvents() {
-    return shell('learn', '', pageH('Events', 'Live calls & <em>presentations.</em>') + '<div>' + EVENTS.map(function (e) {
-      return '<div class="card" style="margin-bottom:1rem"><img class="ev-img" src="' + e.img + '" alt=""><div class="pad"><b style="display:block;font-size:1.05rem">' + esc(e.t) + '</b><span class="muted" style="font-size:.85rem">' + e.d + ' · ' + e.at + '</span><p style="margin-top:.5rem;font-size:.92rem">' + esc(e.x) + '</p></div></div>'; return '<div><b>' + esc(e.t) + '</b><span>' + e.d + ' · ' + e.at + '</span><span style="margin-top:.4rem;color:var(--ink)">' + esc(e.x) + '</span></span></div>';
-    }).join('') + '</div><p class="note">Zoom details are shared inside each event on the live app.</p>', { back: '/learn', backLabel: 'Learn' });
+    return shell('learn', '', pageH('', 'Live <em>events.</em>') + '<div class="evs">' + EVENTS.map(function (e) {
+      return '<article class="ev"><img src="' + e.img + '" alt=""><div class="ev-tx"><span class="ev-d">' + e.d + ' · ' + e.at + '</span><b>' + esc(e.t) + '</b><p>' + esc(e.x) + '</p></div></article>';
+    }).join('') + '</div>', { back: '/learn', backLabel: 'Learn' });
   }
   function vLibrary() {
     var rows = [['The Importance of Supplementation', 'Product Power Education', '/img/p/vitapak.webp'], ['Why Synergy', 'Product Power Education', '/img/l/globe.webp'], ['Ingredient Q&A', 'Product Power Education', '/img/p/biome-actives.webp'], ['Vitalift and Energy', 'Product Power Education', '/img/p/e9.webp'], ['Women’s Health', 'Product Power Education', '/img/l/table.webp'], ['History of ProArgi-9+', 'Product Training', '/img/p/proargi-9.webp'], ['Purify — The Elite Health Challenge', 'Product Training', '/img/p/purify-150.webp'], ['Cardiovascular Health', 'Product Usage', '/img/p/proargi-9.webp'], ['Core Nutrition', 'Product Usage', '/img/p/vitapak.webp'], ['Gut Health / Microbiome', 'Product Usage', '/img/p/biome-shake.webp'], ['Immune', 'Product Usage', '/img/p/proargi-9-proguard.webp'], ['Transition Questions and Storyline Training', 'Support document', '/img/l/table.webp']];
-    return shell('learn', '', pageH('Library', 'Product & business <em>education.</em>') + '<div class="list">' + rows.map(function (r) { return '<div class="li"><span class="pthumb' + (isShot(r[2]) ? ' shot' : '') + '"><img src="' + r[2] + '" alt=""></span><span class="tx"><b>' + esc(r[0]) + '</b><span>' + r[1] + '</span></span></div>'; }).join('') + '</div>', { back: '/learn', backLabel: 'Learn' });
+    var g = {}, order = [];
+    rows.forEach(function (r) { if (!g[r[1]]) { g[r[1]] = []; order.push(r[1]); } g[r[1]].push(r); });
+    return shell('learn', '', pageH('', 'The <em>library.</em>') + order.map(function (k, n) {
+      return '<section class="chapter"' + (n ? '' : ' style="margin-top:0"') + '>' + ch(esc(k), '') + '<div class="list">' + g[k].map(function (r) { return '<div class="li"><span class="pthumb' + (isShot(r[2]) ? ' shot' : '') + '"><img src="' + r[2] + '" alt=""></span><span class="tx"><b>' + esc(r[0]) + '</b></span></div>'; }).join('') + '</div></section>';
+    }).join(''), { back: '/learn', backLabel: 'Learn' });
   }
 
   /* ---------- views: share ---------- */
   function isShot(src) { return /^\/img\/p\/|;shot=1;/.test(src || ''); }
-  function thumbHtml(it, cls) {
+  function thumbHtml(it, cls, bare) {
     var c = cat(it.c), prodShot = isShot(it.img);
-    return '<div class="thumb t-' + it.c + (prodShot ? ' shot' : ' photo') + (cls ? ' ' + cls : '') + '">' + (it.img ? '<img src="' + it.img + '" alt="" loading="lazy">' : I[c.ic]) + '<span class="k">' + esc(c.n) + '</span></div>';
+    return '<div class="thumb t-' + it.c + (prodShot ? ' shot' : ' photo') + (cls ? ' ' + cls : '') + '">' + (it.img ? '<img src="' + it.img + '" alt="" loading="lazy">' : I[c.ic]) + (bare ? '' : '<span class="k">' + esc(c.n) + '</span>') + '</div>';
   }
   function libCard(it, pick) {
-    var c = cat(it.c), on = D.sel.indexOf(it.id) > -1;
-    return '<button class="lib-card" ' + (pick ? 'data-act="pick" aria-pressed="' + on + '"' : 'data-open="' + it.id + '"') + ' data-id="' + it.id + '">' + thumbHtml(it) + (pick ? '<span class="ck">' + I.check + '</span>' : '') + '<h3>' + esc(it.t) + '</h3></button>';
+    var on = D.sel.indexOf(it.id) > -1;
+    return '<button class="lib-card" ' + (pick ? 'data-act="pick" aria-pressed="' + on + '"' : 'data-open="' + it.id + '"') + ' data-id="' + it.id + '">' + thumbHtml(it, '', pick) + (pick ? '<span class="ck">' + I.check + '</span>' : '') + '<h3>' + esc(it.t) + '</h3></button>';
   }
   function vShare() {
     var st = D.step, bar = '<div class="steps" aria-hidden="true">' + [0, 1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '"></i>'; }).join('') + '</div>', body;
+    var opt = ' <span class="muted" style="font-weight:400">optional</span>';
     if (st === 0) {
       var cnt = D.sel.length;
-      body = pageH('Share', 'What do you want <em>to share?</em>', 'Everything is ready to go. Pick one or more.') + bar +
+      body = pageH('', 'What do you want <em>to share?</em>') + bar +
         '<div class="pill-row" role="group" aria-label="Library sections">' + CATS.map(function (c) { var n = D.sel.filter(function (id) { return item(id).c === c.k; }).length; return '<button class="pill" data-act="tab" data-k="' + c.k + '" aria-pressed="' + (D.tab === c.k) + '">' + c.n + (n ? '<i>' + n + '</i>' : '') + '</button>'; }).join('') + '</div>' +
         '<div class="lib">' + LIB.filter(function (it) { return it.c === D.tab; }).map(function (it) { return libCard(it, true); }).join('') + '</div>' +
-        '<div class="foot-bar"><button class="btn" data-act="step" data-k="1"' + (cnt ? '' : ' disabled') + '>' + (cnt ? 'Next: who it’s for (' + cnt + ' picked)' : 'Pick something to share') + '</button></div>';
+        '<div class="foot-bar"><button class="btn" data-act="step" data-k="1"' + (cnt ? '' : ' disabled') + '>' + (cnt ? 'Next · ' + cnt + ' picked' : 'Pick something') + '</button></div>';
     } else if (st === 1) {
-      var lab = { sms: 'Phone', whatsapp: 'WhatsApp number', line: 'LINE ID or phone', email: 'Email address' }[D.method];
-      body = pageH('Share', 'Who is it <em>for?</em>') + bar +
-        '<div class="field"><span>Their age group</span><div class="plats">' + AUD.map(function (a) { return '<button class="plat" data-act="aud" data-k="' + a.k + '" aria-pressed="' + (D.aud === a.k) + '" title="' + a.d + '">' + a.n + '</button>'; }).join('') + '</div></div>' +
-        '<label class="field"><span>Their culture and language</span><select id="f-cult">' + CULT.map(function (c) { return '<option value="' + c.k + '"' + (D.cult === c.k ? ' selected' : '') + '>' + c.n + ' · ' + c.l + '</option>'; }).join('') + '</select></label>' +
-        '<label class="field"><span>Their name</span><input id="f-name" value="' + esc(D.name) + '" placeholder="Name" autocomplete="off"></label>' +
-        '<div class="field"><span>Send it by</span><div class="plats">' + DM.map(function (p) { return '<button class="plat" data-act="method" data-k="' + p.k + '" aria-pressed="' + (D.method === p.k) + '"><span class="dot" style="background:' + p.c + '"></span>' + p.n + '</button>'; }).join('') + '</div></div>' +
+      var lab = { sms: 'Phone', whatsapp: 'WhatsApp number', line: 'LINE ID or phone', email: 'Email' }[D.method];
+      body = pageH('', 'Who is it <em>for?</em>') + bar +
+        '<label class="field"><span>Name</span><input id="f-name" value="' + esc(D.name) + '" placeholder="Their name" autocomplete="off"></label>' +
+        '<div class="field"><span>Send by</span><div class="plats">' + DM.map(function (p) { return '<button class="plat" data-act="method" data-k="' + p.k + '" aria-pressed="' + (D.method === p.k) + '"><span class="dot" style="background:' + p.c + '"></span>' + p.n + '</button>'; }).join('') + '</div></div>' +
         '<label class="field"><span>' + lab + '</span><input id="f-contact" value="' + esc(D.contact) + '" placeholder="' + (D.method === 'email' ? 'name@example.com' : D.method === 'line' ? 'LINE ID or phone' : '000 000 0000') + '" inputmode="' + (D.method === 'email' ? 'email' : D.method === 'line' ? 'text' : 'tel') + '" autocomplete="off"></label>' +
-        '<div class="field"><span>Also post to <span class="muted" style="font-weight:400">(optional)</span></span><div class="plats">' + SOC.map(function (p) { return '<button class="plat" data-act="soc" data-k="' + p.k + '" aria-pressed="' + (D.social.indexOf(p.k) > -1) + '"><span class="dot" style="background:' + p.c + '"></span>' + p.n + '</button>'; }).join('') + '</div></div>' +
-        '<label class="field"><span>A note from you <span class="muted" style="font-weight:400">(optional)</span></span><textarea id="f-msg" placeholder="Write a short, personal note">' + esc(D.msg) + '</textarea></label>' +
-        '<label class="field"><span>Your video <span class="muted" style="font-weight:400">(optional YouTube link)</span></span><input id="f-video" value="' + esc(D.video) + '" placeholder="https://youtu.be/…" inputmode="url" autocomplete="off"></label>' +
+        '<div class="form2"><div class="field"><span>Age group</span><div class="plats">' + AUD.map(function (a) { return '<button class="plat" data-act="aud" data-k="' + a.k + '" aria-pressed="' + (D.aud === a.k) + '" title="' + a.d + '">' + a.n + '</button>'; }).join('') + '</div></div>' +
+        '<label class="field"><span>Language</span><select id="f-cult">' + CULT.map(function (c) { return '<option value="' + c.k + '"' + (D.cult === c.k ? ' selected' : '') + '>' + c.n + ' · ' + c.l + '</option>'; }).join('') + '</select></label></div>' +
+        '<button class="more" data-act="more" aria-expanded="' + !!D.more + '">' + (D.more ? 'Fewer options' : 'More options') + I.chev + '</button>' +
+        (D.more ? '<div class="more-b"><div class="field"><span>Also post to' + opt + '</span><div class="plats">' + SOC.map(function (p) { return '<button class="plat" data-act="soc" data-k="' + p.k + '" aria-pressed="' + (D.social.indexOf(p.k) > -1) + '"><span class="dot" style="background:' + p.c + '"></span>' + p.n + '</button>'; }).join('') + '</div></div>' +
+        '<label class="field"><span>Your note' + opt + '</span><textarea id="f-msg" placeholder="A short, personal note">' + esc(D.msg) + '</textarea></label>' +
+        '<label class="field"><span>Your video' + opt + '</span><input id="f-video" value="' + esc(D.video) + '" placeholder="YouTube link" inputmode="url" autocomplete="off"></label></div>' : '') +
         '<div class="foot-bar"><button class="btn ghost" data-act="step" data-k="0">Back</button><button class="btn" data-act="toPreview">Preview</button></div>';
     } else if (st === 2) {
       var plats = [D.method].concat(D.social); if (plats.indexOf(D.pvTab) < 0) D.pvTab = plats[0];
-      body = pageH('Share', 'See it before <em>they do.</em>', 'Every platform gets its own version. Edit any of them.') + bar +
+      body = pageH('', 'See it before <em>they do.</em>') + bar +
         '<div class="pill-row" role="group" aria-label="Platforms">' + plats.map(function (p) { return '<button class="pill" data-act="pv" data-k="' + p + '" aria-pressed="' + (p === D.pvTab) + '">' + PN[p] + '</button>'; }).join('') + '</div>' +
-        '<div class="pv"><div id="phone">' + phone(D.pvTab) + '</div><div><label class="field"><span>Message for ' + PN[D.pvTab] + '</span><textarea id="f-cap" rows="7">' + esc(D.cap[D.pvTab]) + '</textarea></label><p class="note">Changes show on the phone as you type.</p></div></div>' +
-        '<div class="foot-bar"><button class="btn ghost" data-act="step" data-k="1">Back</button><button class="btn" data-act="step" data-k="3">Next: when</button></div>';
+        '<div class="pv"><div id="phone">' + phone(D.pvTab) + '</div><div><label class="field"><span>Message for ' + PN[D.pvTab] + '</span><textarea id="f-cap" rows="7">' + esc(D.cap[D.pvTab]) + '</textarea></label></div></div>' +
+        '<div class="foot-bar"><button class="btn ghost" data-act="step" data-k="1">Back</button><button class="btn" data-act="step" data-k="3">Next</button></div>';
     } else {
       var opts = ''; for (var mi = 0; mi < 1440; mi += 15) { var hh = Math.floor(mi / 60); opts += '<option value="' + mi + '"' + (mi === +D.time ? ' selected' : '') + '>' + ((hh % 12) || 12) + ':' + ('0' + mi % 60).slice(-2) + ' ' + (hh < 12 ? 'AM' : 'PM') + '</option>'; }
-      body = pageH('Share', 'When should <em>it go?</em>') + bar +
-        '<div class="list">' + [['now', 'Send now', 'Goes out right away'], ['later', 'Schedule it', 'Pick a day and time']].map(function (o) { return '<button class="li" data-act="when" data-k="' + o[0] + '" aria-pressed="' + (D.when === o[0]) + '"><span class="num' + (D.when === o[0] ? ' done' : '') + '">' + (D.when === o[0] ? I.check.replace('<svg', '<svg width="18" height="18"') : '') + '</span><span class="tx"><b>' + o[1] + '</b><span>' + o[2] + '</span></span></button>'; }).join('') + '</div>' +
+      body = pageH('', 'When should <em>it go?</em>') + bar +
+        '<div class="list">' + [['now', 'Send now'], ['later', 'Schedule it']].map(function (o) { return '<button class="li" data-act="when" data-k="' + o[0] + '" aria-pressed="' + (D.when === o[0]) + '"><span class="num' + (D.when === o[0] ? ' done' : '') + '">' + (D.when === o[0] ? I.check.replace('<svg', '<svg width="18" height="18"') : '') + '</span><span class="tx"><b>' + o[1] + '</b></span></button>'; }).join('') + '</div>' +
         (D.when === 'later' ? '<div class="form2" style="margin-top:1rem"><label class="field"><span>Day</span><input type="date" id="f-date" value="' + esc(D.date) + '"></label><label class="field"><span>Time</span><select id="f-time">' + opts + '</select></label></div>' : '') +
-        '<section class="chapter">' + ch('Summary', 'What happens') + '<div class="card pad" style="font-size:.92rem"><b>' + esc(D.name) + '</b> gets ' + D.sel.length + ' item' + (D.sel.length > 1 ? 's' : '') + ' by ' + PN[D.method] + (D.social.length ? ', and it’s also posted to ' + D.social.map(function (p) { return PN[p]; }).join(', ') : '') + '.</div></section>' +
+        '<p class="sumline"><b>' + esc(D.name) + '</b> gets ' + D.sel.length + ' item' + (D.sel.length > 1 ? 's' : '') + ' by ' + PN[D.method] + (D.social.length ? ', also posted to ' + D.social.map(function (p) { return PN[p]; }).join(', ') : '') + '.</p>' +
         '<div class="foot-bar"><button class="btn ghost" data-act="step" data-k="2">Back</button><button class="btn" data-act="send">' + (D.when === 'later' ? 'Schedule' : 'Send') + '</button></div>';
     }
     return shell('share', 'Share', body);
@@ -413,43 +421,44 @@
   /* ---------- views: grow ---------- */
   function calendar() {
     var days = [], now = new Date(); now.setHours(0, 0, 0, 0);
-    for (var i = 0; i < 14; i++) days.push(new Date(now.getTime() + i * 864e5));
-    var up = S.shares.filter(function (s) { return s.at && s.at >= now.getTime(); });
-    var cells = days.map(function (d) {
-      var e = d.getTime() + 864e5, items = up.filter(function (s) { return s.at >= d.getTime() && s.at < e; });
-      return '<div class="cal-d' + (items.length ? ' has' : '') + '"><small>' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + '</small><b>' + d.getDate() + '</b>' +
-        items.map(function (s) { var t = new Date(s.at), h = t.getHours(); return '<a href="/i/' + s.hash + '" data-go class="cal-i">' + ((h % 12) || 12) + ':' + ('0' + t.getMinutes()).slice(-2) + (h < 12 ? 'a' : 'p') + ' ' + esc(s.name.split(' ')[0]) + '</a>'; }).join('') + '</div>';
+    for (var i = 0; i < 7; i++) days.push(new Date(now.getTime() + i * 864e5));
+    var up = S.shares.filter(function (s) { return s.at && s.at >= now.getTime(); }).sort(function (a, b) { return a.at - b.at; });
+    var cells = days.map(function (d, i) {
+      var e = d.getTime() + 864e5, n = up.filter(function (s) { return s.at >= d.getTime() && s.at < e; }).length;
+      return '<div class="wk-d' + (n ? ' has' : '') + (i ? '' : ' now') + '"><small>' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + '</small><b>' + d.getDate() + '</b><i></i></div>';
     }).join('');
-    return '<section class="chapter">' + ch('Posting calendar', up.length ? up.length + ' scheduled' : 'Nothing scheduled yet') + '<div class="cal">' + cells + '</div>' +
-      (up.length ? '' : '<p class="note" style="text-align:center">Pick “Schedule it” when you share and it shows up here.</p>') + '</section>';
+    return '<section class="chapter">' + ch('Scheduled', '', up.length ? '<span>' + up.length + '</span>' : '') + '<div class="wk">' + cells + '</div>' +
+      (up.length ? '<div class="list" style="margin-top:.8rem">' + up.slice(0, 5).map(function (s) { return '<a class="li" href="/i/' + s.hash + '" data-go><span class="ic">' + I.cal + '</span><span class="tx"><b>' + esc(s.name) + '</b><span>' + esc(s.scheduled) + '</span></span>' + I.chev + '</a>'; }).join('') + '</div>' : '') + '</section>';
   }
   function vGrow() {
-    var rows = S.shares.map(function (s) { return { name: s.name, contact: s.contact, date: s.date, stage: s.stage || 0, hash: s.hash, sched: s.scheduled, plats: s.platforms }; }).concat(SAMPLE_INVITES);
-    var body = pageH('Grow', 'Who you’ve <em>invited.</em>', 'See how far each person has gotten.') +
-      '<div class="list">' + rows.map(function (r) {
-        return '<div class="li" style="align-items:flex-start"><span class="ic">' + I.user + '</span><span class="tx">' + (r.hash ? '<a href="/i/' + r.hash + '" data-go><b style="color:var(--blue)">' + esc(r.name) + '</b></a>' : '<b>' + esc(r.name) + '</b>') +
-          '<span>' + esc(r.contact) + ' · ' + esc(r.date) + (r.plats ? ' · ' + r.plats.map(function (p) { return PN[p]; }).join(', ') : '') + '</span><div class="trk"><i style="width:' + [4, 33, 66, 100][r.stage] + '%"></i></div><div class="stage">' + (r.sched && r.stage === 0 ? 'Scheduled for ' + esc(r.sched) : STAGES[r.stage]) + '</div></span>' +
+    var rows = S.shares.map(function (s) { return { name: s.name, date: s.date, stage: s.stage || 0, hash: s.hash, sched: s.scheduled }; }).concat(SAMPLE_INVITES);
+    var open = rows.filter(function (r) { return r.stage >= 1; }).length, joined = rows.filter(function (r) { return r.stage === 3; }).length;
+    var body = pageH('', 'Your <em>people.</em>') +
+      '<div class="tm-stats"><div><b>' + rows.length + '</b><span>Invited</span></div><div><b>' + open + '</b><span>Opened</span></div><div><b>' + joined + '</b><span>Joined</span></div></div>' +
+      '<div class="list tm">' + rows.map(function (r) {
+        var ini = r.name.replace('Sample Contact ', '').charAt(0);
+        return '<div class="li"><span class="td-av">' + esc(ini) + '</span><span class="tx">' + (r.hash ? '<a href="/i/' + r.hash + '" data-go><b>' + esc(r.name) + '</b></a>' : '<b>' + esc(r.name) + '</b>') +
+          '<span>' + (r.sched && r.stage === 0 ? 'Scheduled ' + esc(r.sched) : STAGES[r.stage]) + '</span><div class="trk"><i style="width:' + [4, 33, 66, 100][r.stage] + '%"></i></div></span>' +
           '<button class="btn ghost sm" data-act="resend" data-k="' + esc(r.name) + '">Resend</button></div>';
       }).join('') + '</div>' + calendar() +
-      '<section class="chapter">' + ch('Levels', 'Your path') + '<div class="list">' + LEVELS.slice(0, 6).map(function (l, i) { return '<div class="li"><span class="num' + (i === 0 ? '' : '') + '">' + (i === 0 ? 'T' : i) + '</span><span class="tx"><b>' + l + (i === 0 ? ' <span class="tag">You are here</span>' : '') + '</b><span>' + LEVEL_REQ[i] + '</span></span></div>'; }).join('') +
-      '<a class="li" href="/grow/levels" data-go><span class="ic">' + I.trophy + '</span><span class="tx"><b>See all 13 levels</b></span>' + I.chev + '</a></div></section>';
-    return shell('grow', 'Grow', body);
+      '<section class="chapter">' + ch('Next rank', '') + '<a class="rk" href="/grow/levels" data-go><span class="rk-h"><b>' + LEVELS[LVL + 1] + '</b><span>' + (CV_GOAL - CV).toLocaleString() + ' CV to go</span></span><span class="td-rank-bar"><i style="width:' + Math.round(CV / CV_GOAL * 100) + '%"></i></span><span class="rk-f">All 13 levels' + I.chev + '</span></a></section>';
+    return shell('grow', 'Team', body);
   }
   function vLevels() {
-    return shell('grow', '', pageH('Levels', 'Your path to <em>Presidential.</em>') + '<div class="list">' + LEVELS.map(function (l, i) { return '<div class="li"><span class="num">' + (i === 0 ? 'T' : i) + '</span><span class="tx"><b>' + l + '</b><span>' + LEVEL_REQ[i] + '</span></span></div>'; }).join('') + '</div>', { back: '/grow', backLabel: 'Grow' });
+    return shell('grow', '', pageH('', 'Your path to <em>Presidential.</em>') + '<div class="list lv">' + LEVELS.map(function (l, i) { return '<div class="li' + (i < LVL ? ' past' : i === LVL ? ' here' : '') + '"><span class="num' + (i <= LVL ? ' done' : '') + '">' + (i < LVL ? I.check.replace('<svg', '<svg width="18" height="18"') : i === 0 ? 'T' : i) + '</span><span class="tx"><b>' + l + '</b><span>' + LEVEL_REQ[i] + '</span></span>' + (i === LVL ? '<span class="tag">You</span>' : '') + '</div>'; }).join('') + '</div>', { back: '/grow', backLabel: 'Team' });
   }
 
   /* ---------- views: shop ---------- */
   var shopTab = 'all';
-  function prodRow(p, guest) {
-    return '<div class="prod"><span class="pthumb lg' + (p.life ? '' : ' shot') + '"><img src="' + p.img + '" alt="" loading="lazy"></span><span class="tx" style="flex:1;min-width:0"><b style="display:block">' + esc(p.n) + (p.pri ? ' <span class="tag">Popular</span>' : '') + '</b><span class="muted" style="font-size:.82rem">' + esc(p.d) + '</span><b style="display:block;margin-top:.2rem">' + money(p.p) + '</b></span><button class="btn ghost sm" data-act="add" data-k="' + p.id + '">Add</button></div>';
+  function prodRow(p) {
+    return '<div class="pc"><span class="pc-img' + (p.life ? ' life' : '') + '"><img src="' + p.img + '" alt="" loading="lazy">' + (p.pri ? '<span class="tag">Popular</span>' : '') + '</span><b>' + esc(p.n) + '</b><span class="pc-p">' + money(p.p) + '</span><button class="pc-add" data-act="add" data-k="' + p.id + '" aria-label="Add ' + esc(p.n) + ' to cart">' + I.plus + '</button></div>';
   }
   function vShop() {
     var list = PRODUCTS.filter(function (p) { return shopTab === 'all' || p.c === shopTab; });
-    var body = pageH('Shop', 'Feel your <em>best.</em>') +
+    var body = pageH('', 'Feel your <em>best.</em>') +
       '<div class="pill-row">' + [['all', 'All'], ['pack', 'Packages'], ['prod', 'Products']].map(function (t) { return '<button class="pill" data-act="stab" data-k="' + t[0] + '" aria-pressed="' + (shopTab === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="card">' + list.map(function (p) { return prodRow(p); }).join('') + '</div>' +
-      '<section class="chapter">' + ch('More', 'Your orders') + '<div class="list"><a class="li" href="/shop/orders" data-go><span class="ic">' + I.doc + '</span><span class="tx"><b>Order history</b></span>' + I.chev + '</a><a class="li" href="/shop/autoship" data-go><span class="ic">' + I.cal + '</span><span class="tx"><b>Autoship</b><span>Your monthly order</span></span>' + I.chev + '</a></div></section>';
+      '<div class="pg">' + list.map(function (p) { return prodRow(p); }).join('') + '</div>' +
+      '<section class="chapter">' + ch('Your orders', '') + '<div class="list"><a class="li" href="/shop/orders" data-go><span class="ic">' + I.doc + '</span><span class="tx"><b>Order history</b></span>' + I.chev + '</a><a class="li" href="/shop/autoship" data-go><span class="ic">' + I.cal + '</span><span class="tx"><b>Autoship</b></span>' + I.chev + '</a></div></section>';
     return shell('shop', 'Shop', body, { cart: true });
   }
   function vCart(pub) {
@@ -486,18 +495,18 @@
   function vOrders() {
     var real = S.orders.filter(function (o) { return !o.enroll; }).map(function (o) { return [o.no, new Date(o.ts).toLocaleDateString('en-US'), o.total]; });
     var hist = [['••••', '07/12/2025', 264.20], ['••••', '05/07/2025', 257.71], ['••••', '03/07/2025', 189.00], ['••••', '02/15/2025', 142.50], ['••••', '01/07/2025', 210.00]];
-    return shell('shop', '', pageH('Orders', 'Order <em>history.</em>') + '<div class="list">' + real.concat(hist).map(function (o) { return '<div class="li"><span class="ic">' + I.doc + '</span><span class="tx"><b>' + money(o[2]) + '</b><span>' + o[1] + ' · Order ' + o[0] + '</span></span><span class="tag ok">Success</span></div>'; }).join('') + '</div>', { back: '/shop', backLabel: 'Shop' });
+    return shell('shop', '', pageH('', 'Order <em>history.</em>') + '<div class="list">' + real.concat(hist).map(function (o) { return '<div class="li"><span class="ic">' + I.doc + '</span><span class="tx"><b>' + money(o[2]) + '</b><span>' + o[1] + ' · Order ' + o[0] + '</span></span><span class="tag ok">Success</span></div>'; }).join('') + '</div>', { back: '/shop', backLabel: 'Shop' });
   }
   function vAutoship() {
-    return shell('shop', '', pageH('Autoship', 'Your monthly <em>order.</em>') + '<div class="card"><div class="prod"><span class="pi">' + I.shop + '</span><span class="tx" style="flex:1"><b style="display:block">e9 — 6 Pack</b><span class="muted" style="font-size:.82rem">150 CV · 1 qty</span></span><b>$200.00</b></div><div class="prod"><span class="pi">' + I.shop + '</span><span class="tx" style="flex:1"><b style="display:block">Metabolic LDL</b><span class="muted" style="font-size:.82rem">25 CV · 2 qty</span></span><b>$39.00</b></div></div>', { back: '/shop', backLabel: 'Shop' });
+    return shell('shop', '', pageH('', 'Your monthly <em>order.</em>') + '<div class="card"><div class="prod"><span class="pi">' + I.shop + '</span><span class="tx" style="flex:1"><b style="display:block">e9 — 6 Pack</b><span class="muted" style="font-size:.82rem">150 CV · 1 qty</span></span><b>$200.00</b></div><div class="prod"><span class="pi">' + I.shop + '</span><span class="tx" style="flex:1"><b style="display:block">Metabolic LDL</b><span class="muted" style="font-size:.82rem">25 CV · 2 qty</span></span><b>$39.00</b></div></div>', { back: '/shop', backLabel: 'Shop' });
   }
 
   /* ---------- views: me + admin ---------- */
   function vMe() {
     var body = '<div class="card pad" style="display:flex;align-items:center;gap:1rem;margin-top:.6rem"><img class="avatar" style="width:64px;height:64px" src="' + ME.photo + '" alt=""><div><h2 style="font-size:1.3rem">' + ME.name + '</h2><p class="muted" style="font-size:.88rem">' + ME.email + '</p></div></div>' +
-      '<section class="chapter">' + ch('01', 'Your plan') + '<a class="list" href="/me/plan" data-go style="display:block"><div class="li"><span class="ic">' + I.money + '</span><span class="tx"><b>Full Access</b><span>$39.99 a month</span></span>' + I.chev + '</div></a></section>' +
+      '<section class="chapter">' + ch('01', 'Plan') + '<a class="list" href="/me/plan" data-go style="display:block"><div class="li"><span class="ic">' + I.money + '</span><span class="tx"><b>Full Access</b><span>$39.99 a month</span></span>' + I.chev + '</div></a></section>' +
       '<section class="chapter">' + ch('02', 'Settings') + '<div class="list">' +
-      '<button class="li" data-act="text"><span class="ic">A</span><span class="tx"><b>Larger text</b><span>Easier to read everywhere</span></span><span class="tag' + (root.classList.contains('text-lg') ? ' ok' : ' grey') + '">' + (root.classList.contains('text-lg') ? 'On' : 'Off') + '</span></button>' +
+      '<button class="li" data-act="text"><span class="ic">A</span><span class="tx"><b>Larger text</b></span><span class="tag' + (root.classList.contains('text-lg') ? ' ok' : ' grey') + '">' + (root.classList.contains('text-lg') ? 'On' : 'Off') + '</span></button>' +
       '<a class="li" href="/notifications" data-go><span class="ic">' + I.bell + '</span><span class="tx"><b>Notifications</b></span>' + I.chev + '</a>' +
       '<div class="li"><span class="ic">' + I.gear + '</span><span class="tx"><b>Language</b><span>English</span></span></div>' +
       '<div class="li"><span class="ic">' + I.lock + '</span><span class="tx"><b>Password</b><span>Change on the live app</span></span></div></div></section>' +
@@ -506,13 +515,13 @@
     return shell(S.mode === 'admin' ? 'me' : '', 'Me', body);
   }
   function vPlan() {
-    return shell('', '', pageH('Plan', 'Choose your <em>plan.</em>') + PLANS.map(function (p, i) { return '<button class="pack" aria-pressed="' + (i === 1) + '" data-act="plan"><span class="rd"></span><h3>' + p.n + '</h3><div class="pp">' + (p.p ? money(p.p) + '<small style="font-size:.8rem;color:var(--muted);font-weight:600"> / month</small>' : 'Free') + '</div><p>' + p.d + '</p></button>'; }).join('') + '<p class="note">Plan changes are made on the live app.</p>', { back: '/me', backLabel: 'Me' });
+    return shell('', '', pageH('', 'Choose your <em>plan.</em>') + PLANS.map(function (p, i) { return '<button class="pack" aria-pressed="' + (i === 1) + '" data-act="plan"><span class="rd"></span><h3>' + p.n + '</h3><div class="pp">' + (p.p ? money(p.p) + '<small style="font-size:.8rem;color:var(--muted);font-weight:600"> / month</small>' : 'Free') + '</div><p>' + p.d + '</p></button>'; }).join('') + '<p class="note">Plan changes are made on the live app.</p>', { back: '/me', backLabel: 'Me' });
   }
   function vNotifs() {
     S.seen.notifs = 1; save();
     var items = [['Welcome to Legacy Network V11', 'Start with Welcome & Overview. It takes about 8 minutes.'], ['Product Power Call coming up', EVENTS[0].d + ' at ' + EVENTS[0].at + '.']];
     S.shares.slice(0, 5).forEach(function (s) { if ((s.stage || 0) > 0) items.unshift([s.name + ': ' + STAGES[s.stage], 'From your share on ' + s.date + '.']); });
-    return shell('', '', pageH('', 'Notifications') + '<div class="list">' + items.map(function (n) { return '<div class="li"><span class="ic">' + I.bell + '</span><span class="tx"><b>' + esc(n[0]) + '</b><span>' + esc(n[1]) + '</span></span></div>'; }).join('') + '</div>', { back: '/today', backLabel: 'Today' });
+    return shell('', '', pageH('', 'Notifications') + '<div class="list">' + items.map(function (n) { return '<div class="li"><span class="ic">' + I.bell + '</span><span class="tx"><b>' + esc(n[0]) + '</b><span>' + esc(n[1]) + '</span></span></div>'; }).join('') + '</div>', { back: '/learn', backLabel: 'Home' });
   }
   function vCampaigns() {
     return shell('campaigns', 'Campaigns', pageH('Admin', 'Email <em>campaigns.</em>') + '<div class="pill-row"><a class="pill" href="/admin/campaigns" data-go aria-pressed="true">Email</a><a class="pill" href="/admin/sms" data-go aria-pressed="false">SMS</a></div>' +
@@ -559,7 +568,7 @@
   }
   function vGStore(h) {
     advance(h, 3);
-    return pubShell(pageH('Shopping with ' + esc(ME.first), 'Feel your <em>best.</em>') + '<div class="card">' + PRODUCTS.map(function (p) { return prodRow(p, true); }).join('') + '</div>', { back: '/i/' + h, cart: h });
+    return pubShell(pageH('Shopping with ' + esc(ME.first), 'Feel your <em>best.</em>') + '<div class="pg">' + PRODUCTS.map(function (p) { return prodRow(p); }).join('') + '</div>', { back: '/i/' + h, cart: h });
   }
   var ACT = [{ id: 'starter', n: 'Starter Pack', p: 49.95, d: 'Distributor kit, back office and training to get started.' }, { id: 'essentials', n: 'Essentials Pack', p: 299.95, d: 'Starter kit plus core products to use and share.', tag: 'Popular' }, { id: 'ehc', n: 'Elite Health Challenge Pack', p: 399.95, d: 'Starter kit plus the complete Elite Health Challenge kit.', tag: 'Best value' }];
   var AUTO = [{ id: 'ehc-auto', n: 'Elite Health Monthly', p: 129.95, d: 'Microbiome and nutrition products, every month.' }, { id: 'core-auto', n: 'Core Nutrition Monthly', p: 89.95, d: 'Core nutrition essentials, every month.' }, { id: 'none', n: 'No autoship for now', p: 0, d: 'Add one later from Settings.' }];
@@ -586,6 +595,28 @@
   }
 
   /* ---------- router ---------- */
+  /* Pages change inside one standing frame: the bars stay, the lens slides, only the page glides in. */
+  var lastP = null;
+  function mount(html, p) {
+    var cur = app.firstElementChild, kind = '';
+    if (lastP !== null && lastP !== p) { var da = lastP.split('/').length, db = p.split('/').length; kind = db > da ? 'in-fwd' : db < da ? 'in-back' : 'in-tab'; }
+    if (cur && cur.classList.contains('shell') && html.lastIndexOf('<div class="shell"', 0) === 0) {
+      var t = document.createElement('div'); t.innerHTML = html; var n = t.firstElementChild;
+      cur.replaceChild($('.top', n), $('.top', cur));
+      cur.replaceChild($('main', n), $('main', cur));
+      var nt = $('.tabs', n), ot = $('.tabs', cur);
+      if (nt.getAttribute('data-set') !== ot.getAttribute('data-set')) cur.replaceChild(nt, ot);
+      else {
+        var na = $$('a', nt), oa = $$('a', ot), ni = nt.getAttribute('data-i'), moved = +ni > -1 && ni !== ot.getAttribute('data-i');
+        oa.forEach(function (x, i) { if (na[i].hasAttribute('aria-current')) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+        ot.setAttribute('data-i', ni);
+        if (+ni < 0) ot.setAttribute('data-none', ''); else { ot.removeAttribute('data-none'); ot.style.setProperty('--i', ni); }
+        if (moved) { var l = $('.lens', ot); l.classList.remove('mv'); void l.offsetWidth; l.classList.add('mv'); }
+      }
+    } else app.innerHTML = html;
+    var mn = $('main', app); if (mn && kind) mn.classList.add(kind);
+    lastP = p;
+  }
   var PUB = /^\/i\/([A-Za-z0-9]{4,40})(?:\/(store|cart|checkout|join|thanks\/[A-Za-z0-9-]+|view\/\d+))?$/;
   function render() {
     var p = path(), html = '', m;
@@ -600,9 +631,9 @@
       else if (sub === 'join') html = vJoin(h);
       else if (sub.indexOf('thanks/') === 0) html = vThanks(sub.slice(7), h);
       else if (sub.indexOf('view/') === 0) html = vFunnel(h, sub.slice(5));
-      if (html) app.innerHTML = html; return;
+      if (html) mount(html, p); return;
     }
-    if (p === '/login') { if (authed()) return go('/learn', true); app.innerHTML = vLogin(); gateIntro(); return; }
+    if (p === '/login') { if (authed()) return go('/learn', true); app.innerHTML = vLogin(); lastP = p; gateIntro(); return; }
     if (!authed()) return go('/login', true);
     var R = [[/^\/today$/, vToday], [/^\/learn$/, vLearn], [/^\/learn\/(\d+)$/, function (m) { return vSession(+m[1]); }], [/^\/learn\/events$/, vEvents], [/^\/learn\/library$/, vLibrary],
       [/^\/share$/, vShare], [/^\/grow$/, vGrow], [/^\/grow\/levels$/, vLevels], [/^\/shop$/, vShop], [/^\/cart$/, function () { return vCart(); }], [/^\/checkout$/, function () { return vCheckout(); }],
@@ -610,8 +641,7 @@
       [/^\/admin\/campaigns$/, vCampaigns], [/^\/admin\/campaigns\/ehc$/, vEhc], [/^\/admin\/sms$/, vSms]];
     for (var i = 0; i < R.length; i++) { m = p.match(R[i][0]); if (m) { html = R[i][1](m); break; } }
     if (!html) return go('/learn', true);
-    app.innerHTML = html;
-    gateIntro();
+    mount(html, p);
     var titles = { '/today': 'Today', '/learn': 'Learn', '/share': 'Share', '/grow': 'Team', '/shop': 'Shop', '/me': 'Me' };
     document.title = (titles[p] ? titles[p] + ' · ' : '') + 'Legacy Network';
   }
@@ -660,6 +690,7 @@
       D.hash = D.hash || rid(16); D.cap = {}; [D.method].concat(D.social).forEach(function (p) { D.cap[p] = defaultCap(p); }); D.pvTab = D.method;
       busy(1, 'Preparing your posts…', 'Making a version for each platform', 900, function () { D.step = 2; render(); window.scrollTo(0, 0); });
     }
+    else if (act === 'more') { readDraft(); D.more = !D.more; render(); }
     else if (act === 'pv') { D.pvTab = k; render(); }
     else if (act === 'when') { readDraft(); D.when = k; if (k === 'later' && !D.date) { var tm = new Date(Date.now() + 864e5); D.date = tm.getFullYear() + '-' + ('0' + (tm.getMonth() + 1)).slice(-2) + '-' + ('0' + tm.getDate()).slice(-2); } render(); }
     else if (act === 'send') {
@@ -728,6 +759,13 @@
     var fe = t.closest && t.closest('.field.err'); if (fe) fe.classList.remove('err');
   });
 
+  /* Top bar turns to glass once the page moves; the tab bar tucks in on the way down and returns on the way up. */
+  var lastY = 0;
+  window.addEventListener('scroll', function () {
+    var y = Math.max(0, window.scrollY || 0);
+    root.classList.toggle('scrolled', y > 6);
+    if (Math.abs(y - lastY) > 8) { root.classList.toggle('tmin', y > lastY && y > 140); lastY = y; }
+  }, { passive: true });
   try { if (localStorage.getItem('lnv11-text') === 'lg') root.classList.add('text-lg'); } catch (e) {}
   render();
 })();
