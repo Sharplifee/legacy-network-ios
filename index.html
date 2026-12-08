@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Network 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, premium product case study (reference: Gaitor on Behance), shown to Legacy's owners
+   IDEA a studio case study of the 2027 plan: numbered chapters, quiet type, the product shown in dark devices
+   PICTURE a huge faint LEGACY wordmark under a blue spotlight with the member app floating in a phone
+   COLOUR near-black #0a0a0b in both themes, white and grey ink, Legacy blue #3171cc as light, steel-blue glass cards
+   TYPE Inter 300/400 for statements, small spaced capitals for labels
+   LAYOUT three-column chapter header, two-tone statement left, caps note right, full-width exhibits; phone stacks */
+:root{color-scheme:dark;--bg:#0a0a0b;--card:#111214;--line:#1f2124;--line2:#2a2d31;--ink:#f3f4f6;--mute:#8a8f98;--dim:#5b6068;--blue:#3171cc;--glow:#4f86c9;--sun:#f5c443}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.ch{padding:clamp(64px,9vw,130px) 0}
+.cap{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.chead{display:grid;grid-template-columns:1fr auto 1fr;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:clamp(48px,7vw,96px)}
+.chead span:nth-child(2){text-align:center}.chead span:last-child{text-align:right}
+.say{font-size:clamp(24px,3.1vw,38px);font-weight:400;line-height:1.25;letter-spacing:-.015em;color:var(--mute);max-width:820px;margin:0}
+.say b{font-weight:400;color:var(--ink)}
+.note{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);line-height:1.75;max-width:420px}
+.note b{color:var(--ink);font-weight:400}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);background:transparent}
+.glass{border-radius:28px;border:1px solid var(--line);background:radial-gradient(120% 90% at 20% 0%,rgba(79,134,201,.42),rgba(31,51,79,.25) 45%,rgba(17,18,20,.9) 80%),var(--card)}
+.box{border-radius:28px;border:1px solid var(--line);background:var(--card)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.chead{grid-template-columns:auto 1fr}.chead span:nth-child(2){text-align:right}.chead span:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:min(100svh,940px);display:flex;flex-direction:column}
+.hero::before{content:"";position:absolute;left:12%;top:-10%;width:46vw;height:80%;background:radial-gradient(closest-side,rgba(110,160,225,.55),rgba(49,113,204,.18) 55%,transparent);filter:blur(10px);pointer-events:none}
+.meta{position:relative;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:16px;padding-top:28px;font-size:12px}
+.meta i{display:block;font-style:normal;color:var(--dim);letter-spacing:.04em}
+.meta span{letter-spacing:.06em;text-transform:uppercase}
+.mark{width:34px;height:22px}
+.word{position:absolute;left:50%;top:13%;transform:translateX(-50%);font-size:clamp(110px,24vw,340px);font-weight:500;letter-spacing:-.05em;line-height:1;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03));-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
+.stage{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:32px;padding-bottom:56px}
+.hero h1{font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.08;letter-spacing:-.025em;margin:0 0 18px}
+.hero h1 span{color:var(--mute)}
+.kp{display:flex;flex-wrap:wrap;gap:28px;margin-top:26px}
+.kp b{display:block;font-weight:400;font-size:28px;letter-spacing:-.02em}
+.dev{justify-self:center;transform:perspective(1400px) rotateY(-16deg) rotateX(6deg);filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
+@media(max-width:860px){.hero::before{left:-20%;top:-60px;width:140vw;height:620px}.word{top:96px}.meta{grid-template-columns:1fr 1fr auto}.meta div:nth-child(3),.meta div:nth-child(4){display:none}.stage{grid-template-columns:minmax(0,1fr);padding-top:200px}.dev{transform:none}}
+</style>
+<header class="hero">
+ <div class="wrap meta">
+  <div><i>Project</i><span>Legacy Network</span></div>
+  <div><i>Product</i><span>Global growth plan</span></div>
+  <div><i>Scope</i><span>US · Asia · Europe</span></div>
+  <div><i>Timeline</i><span>2027</span></div>
+  <svg class="mark" viewBox="0 0 34 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f3f4f6"/><circle cx="23" cy="11" r="10" fill="#f3f4f6" stroke="#0a0a0b" stroke-width="2"/></svg>
+ </div>
+ <div class="word" aria-hidden="true">Legacy</div>
+ <div class="wrap stage">
+  <div>
+   <h1>One video. Every market. <span>Three taps a day.</span></h1>
+   <p class="note">The 2027 plan. Legacy remembers, edits, translates and times every share, so a brand-new member only has to show up and press send.</p>
+   <div class="kp">
+    <div><b>$167.3B</b><span class="cap">Industry, 2025</span></div>
+    <div><b>−15%</b><span class="cap">Sellers since 2020</span></div>
+    <div><b>1,406</b><span class="cap">Contacts to restart</span></div>
+   </div>
+  </div>
+  <div class="dev" id="heroPhone"></div>
+ </div>
+</header>
+
+<style>
+.ov{text-align:center}
+.tile{width:132px;height:132px;margin:0 auto 40px;border-radius:32px;border:1px solid var(--line2);background:linear-gradient(160deg,#1a1c20,#0d0e10);display:grid;place-items:center;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.ov p{margin:0 auto;max-width:600px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;line-height:1.85;color:var(--mute)}
+.ov p b{color:var(--ink);font-weight:400}
+.modes{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:26px;font-size:12px;letter-spacing:.08em;color:var(--dim)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:64px}
+.duo>div{min-height:340px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.big{font-size:clamp(28px,3.4vw,44px);font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.st{display:grid;gap:14px;margin-top:20px}
+.st div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;font-size:14px;color:var(--mute);padding-top:14px;border-top:1px solid var(--line)}
+.st b{font-weight:400;color:var(--ink)}
+.st i{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ok{color:#7fd6a6}.mid{color:var(--sun)}.no{color:#ff8a78}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="overview"><div class="wrap">
+ <div class="chead"><span>/01</span><span>Overview</span><span>What it is</span></div>
+ <div class="ov">
+  <div class="tile"><svg width="70" height="46" viewBox="0 0 34 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f3f4f6"/><circle cx="23" cy="11" r="10" fill="#e7e9ee" stroke="#15171a" stroke-width="1.6"/></svg></div>
+  <p><b>Legacy is a growth layer over Synergy's existing network.</b> An audience engine decides who hears what. A signal engine reads what each country is talking about. Prism turns one video into a ready kit for every person and app. The member approves and sends, and every reply teaches the next round.</p>
+  <div class="modes"><span>CLASSIC</span><span>BUILDER</span><span>PRISM</span><span>COACH</span><span>SIGNALS</span><span>REPLY HELPER</span></div>
+ </div>
+ <div class="duo">
+  <div class="box"><span class="cap">Where it stands · Dec 3, 2026</span><div class="st" id="status"></div></div>
+  <div class="glass"><span class="cap">The promise</span><div class="big">Nobody memorizes the company, edits a video or fears a question again.</div><span class="note">The work that took Dianne ten years becomes the default, done by the app.</span></div>
+ </div>
+</div></section>
+
+<style>
+.arcs{position:relative;height:clamp(640px,62vw,760px);margin-top:40px}
+.arcs svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;max-width:360px}
+.node h4{margin:0 0 8px;font-weight:400;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.node .num{display:block;font-size:clamp(34px,4vw,52px);font-weight:300;letter-spacing:-.03em;margin-bottom:6px}
+.cnt{position:absolute;border:1px solid var(--line2);border-radius:12px;padding:6px 10px;font-size:13px;line-height:1.3;background:var(--bg);text-align:center}
+.cnt span{color:var(--dim)}
+</style>
+<section class="ch" id="challenge"><div class="wrap">
+ <div class="chead"><span>/02</span><span>The challenge</span><span>Where it breaks</span></div>
+ <div class="split"><p class="say"><b>The old way burned a warm list in a month.</b> People still fear judgment and the question they can't answer. <b>The only way to build from zero now</b> is to have everything already made, so a new member just has to be the catalyst.</p>
+ <p class="note">Three numbers set the brief. The industry keeps its money but loses its people. Synergy is losing the leaders who carried volume. <b>And a dormant network is already sitting in Dianne's back office.</b></p></div>
+ <div class="arcs" id="arcs">
+  <svg id="arcsvg" aria-hidden="true"></svg>
+  <div class="node" style="left:0;top:4%"><span class="num">98.8M</span><h4>Fewer people selling</h4><span class="note">Down 15% from 2020 while sales held at $167.3B. The WFDSA calls supporting new sellers the critical task.</span></div>
+  <div class="node" style="left:38%;top:40%"><span class="num">−49%</span><h4>China after leaders left</h4><span class="note">Synergy's parent fell 9% in Q3 2026. Asia fell 14.9%. Japan and Eastern Europe grew.</span></div>
+  <div class="node" style="right:0;top:76%;text-align:right"><span class="num">2,079</span><h4>Dormant records</h4><span class="note">1,551 former team members. 1,406 reachable by phone. USA 1,354, Taiwan 480.</span></div>
+ </div>
+</div></section>
+
+<style>
+.regions{display:grid;gap:22px;margin-top:56px}
+.rg{display:grid;grid-template-columns:160px minmax(0,1fr) 130px;gap:18px;align-items:center}
+.rg .tr{position:relative;height:2px;background:var(--line2)}
+.rg .tr i{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;transform:translateX(-50%)}
+.rg .tr .a{background:var(--dim)}.rg .tr .b{background:var(--ink);box-shadow:0 0 0 5px rgba(255,255,255,.08)}
+.rg .tr s{position:absolute;top:0;height:2px;background:linear-gradient(90deg,var(--glow),var(--ink));text-decoration:none}
+.rg b{font-weight:400;text-align:right;white-space:nowrap}
+.rg b span{display:block;font-size:12px;color:var(--mute)}
+@media(max-width:600px){.rg{grid-template-columns:90px minmax(0,1fr) 92px;font-size:14px}}
+</style>
+<section class="ch" id="market"><div class="wrap">
+ <div class="chead"><span>/03</span><span>Market</span><span>Evidence base</span></div>
+ <div class="split"><p class="say"><b>Synergy's sales are falling where the leaders left,</b> and growing where the routine is strong.</p>
+ <p class="note">Nature's Sunshine net sales by region, Q3 2025 (grey) to Q3 2026 (white). Source: NATR Q3 2026 release, Nov 4. Latin America 2026 is the total minus the other regions.</p></div>
+ <div class="regions" id="regions"></div>
+ <div class="duo">
+  <div class="glass" style="min-height:280px"><span class="pill">1. The opening</span><div><div class="big">Make brand-new people productive without a leader holding their hand.</div><p class="note" style="margin-top:16px">That is Legacy's pitch to Synergy, and the reason it can be licensed.</p></div></div>
+  <div class="glass" style="min-height:280px"><span class="pill">2. The timing</span><div><div class="big">Lunea launches in Japan, Korea and Taiwan this month.</div><p class="note" style="margin-top:16px">Legacy's first Asian kits ride Synergy's own launch.</p></div></div>
+ </div>
+</div></section>
+
+<style>
+.sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:64px}
+.sys .glass{min-height:300px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.sys h3{margin:0 0 12px;font-weight:400;font-size:20px;letter-spacing:.03em;text-transform:uppercase;line-height:1.3}
+.loop{position:relative;height:clamp(300px,36vw,440px);margin-top:56px}
+.loop svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.sys{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="system"><div class="wrap">
+ <div class="chead"><span>/04</span><span>The system</span><span>Four parts, one loop</span></div>
+ <div class="split"><p class="say">The findings converge: <b>the app should decide what to say, make it, and learn from every reply,</b> so the member only approves.</p>
+ <p class="note">Two engines decide. Prism makes. The member sends from their own phone. Results tune the next batch.</p></div>
+ <div class="loop"><svg id="loopsvg" role="img" aria-label="The Legacy loop: audience, signals, Prism, member, results"></svg></div>
+ <div class="sys">
+  <div class="glass"><span class="pill">1. Audience</span><div><h3>Who hears what</h3><p class="note">Age group, country and culture, plus the member's own imported contacts. Each app gets a 0 to 100 priority per person.</p></div></div>
+  <div class="glass"><span class="pill">2. Signals</span><div><h3>What each country is talking about</h3><p class="note">Public searches, news and trending video per market, refreshed every six hours. Private chats are never read.</p></div></div>
+  <div class="glass"><span class="pill">3. Prism</span><div><h3>One video, a kit per person</h3><p class="note">Cuts, sizes, captions and dubs up to 20 seconds, then checks claims. The clip engine already runs on your server.</p></div></div>
+  <div class="glass"><span class="pill">4. Results</span><div><h3>Every reply teaches the next round</h3><p class="note">Views, replies and sign-ups per kit raise or lower each angle. Without this it is a clip tool, not a growth engine.</p></div></div>
+ </div>
+</div></section>
+
+<style>
+.win{margin-top:56px;border-radius:22px;border:1px solid var(--line2);background:#0e0f11;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;display:block}
+.bar span{margin:0 auto;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:3px 40px}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr)}
+.side{border-right:1px solid var(--line);padding:18px}
+.side .cap{display:block;margin:14px 0 8px}
+.opt{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;font-size:14px;color:var(--mute);min-height:40px}
+.opt[aria-pressed=true]{background:#1a1c20;color:var(--ink)}
+.main{padding:28px}
+.main h3{margin:0;font-weight:400;font-size:26px;letter-spacing:-.01em}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:22px 0}
+.dl div{background:#0e0f11;padding:14px 16px}
+.dl b{display:block;font-weight:400;font-size:15px;margin-top:4px}
+.pr{display:grid;grid-template-columns:100px minmax(0,1fr) 34px;gap:12px;align-items:center;font-size:13px;color:var(--mute);margin:9px 0}
+.pr .t{height:4px;border-radius:2px;background:var(--line2)}
+.pr .t i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--blue),#cfe0f7);transition:width .5s}
+.pr .t i.lo{background:var(--dim)}
+.pr b{font-weight:400;color:var(--ink);text-align:right}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px}.side .cap{width:100%}.opt{width:auto}.dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="audience"><div class="wrap">
+ <div class="chead"><span>/05</span><span>Audience engine</span><span>Try it</span></div>
+ <div class="split"><p class="say">Pick a person and a place. <b>The engine picks the hook, the app and the format.</b></p>
+ <p class="note">Starting assumptions from your 2024 to 2025 segmentation work, by language and country, never by race. The first 90 days of results replace them.</p></div>
+ <div class="win"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>legacy · audience engine</span></div>
+  <div class="app"><div class="side"><span class="cap">Generation</span><div id="gens"></div><span class="cap">Market</span><div id="mkts"></div></div><div class="main" id="aout" aria-live="polite"></div></div>
+ </div>
+</div></section>
+
+<style>
+.sig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px}
+.sig .box{padding:22px;display:flex;flex-direction:column;gap:12px;min-height:360px}
+.sig .v{font-size:34px;font-weight:300;letter-spacing:-.03em}
+.sig a{color:var(--ink);text-decoration:none;font-size:15px;border-bottom:1px solid var(--line2)}
+.sig a:hover{border-color:var(--ink)}
+.sig .ang{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:1000px){.sig{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.sig{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="signals"><div class="wrap">
+ <div class="chead"><span>/06</span><span>Signals</span><span>Nov 19 to Dec 3</span></div>
+ <div class="split"><p class="say">Every language rewarded the same shape this week: <b>five habits, from a voice people believe.</b></p>
+ <p class="note">Real YouTube Shorts gaining views, pulled with vidIQ on Dec 3. "Habits" content also keeps kits clear of cure claims. Taiwan and Korea need a trends feed.</p></div>
+ <div class="sig" id="sig"></div>
+</div></section>
+
+<style>
+.tapw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:56px}
+.ph{width:300px;max-width:100%;aspect-ratio:9/19;margin:0 auto;border-radius:48px;padding:10px;background:linear-gradient(145deg,#3a3d42,#121315 40%,#26282c);box-shadow:0 50px 90px rgba(0,0,0,.6)}
+.sc{position:relative;height:100%;border-radius:39px;background:#050506;overflow:hidden;display:flex;flex-direction:column;padding:14px 14px 18px}
+.isl{width:90px;height:26px;border-radius:14px;background:#000;margin:0 auto 14px}
+.sc .cap{font-size:10.5px}
+.sc h5{margin:4px 0 12px;font-weight:500;font-size:22px;letter-spacing:-.01em}
+.clip{height:46%;border-radius:22px;background:radial-gradient(90% 70% at 30% 10%,rgba(110,160,225,.7),rgba(49,113,204,.25) 50%,#0b1424);display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
+.clip b{font-weight:500;font-size:16px}.clip span{font-size:12px;color:#c9d6ea}
+.cta{margin-top:12px;border:0;border-radius:16px;min-height:48px;background:#f3f4f6;color:#0a0a0b;font-weight:600}
+.wk{margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:12px;font-size:12px;color:var(--mute)}
+.dots{display:flex;gap:5px;margin-bottom:8px}.dots i{width:18px;height:18px;border-radius:50%;background:var(--line2)}.dots i.on{background:var(--ink)}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;border-radius:28px;background:#16181b;border:1px solid var(--line2);padding:16px;transform:translateY(115%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:none}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:11px;color:var(--mute);margin-top:12px}
+.apps i{display:block;width:42px;height:42px;border-radius:12px;margin:0 auto 6px}
+.sent{position:absolute;inset:0;display:none;place-content:center;text-align:center;padding:24px;background:radial-gradient(80% 50% at 50% 40%,rgba(79,134,201,.35),#050506)}
+.sent.on{display:grid}.sent b{font-size:40px;font-weight:300}
+.steps{display:grid;gap:0}
+.stp{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:22px 0;min-height:44px}
+.stp:last-child{border-bottom:1px solid var(--line)}
+.stp .n{border:1px solid var(--line2);border-radius:12px;height:46px;display:grid;place-items:center;font-size:13px;line-height:1.2;color:var(--dim)}
+.stp .n b{color:var(--ink);font-weight:400;display:block}
+.stp h4{margin:0 0 6px;font-weight:400;font-size:18px;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.stp[aria-pressed=true] h4{color:var(--ink)}
+.stp[aria-pressed=true] .n{border-color:var(--ink)}
+@media(max-width:860px){.tapw{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="taps"><div class="wrap">
+ <div class="chead"><span>/07</span><span>The member's day</span><span>Three taps</span></div>
+ <div class="split"><p class="say">Open. Approve. Send. <b>Everything else already happened overnight.</b></p>
+ <p class="note">Messages leave from the member's own phone through its share sheet. WhatsApp's business platform and LINE official accounts ban MLM, and US carriers reject MLM recruiting texts. <b>Person to person is the legal route and the fastest one.</b></p></div>
+ <div class="tapw">
+  <div class="ph"><div class="sc" id="phone"></div></div>
+  <div class="steps" id="steps">
+   <button class="stp" data-s="0" aria-pressed="true"><span class="n"><b>1</b>3</span><span><h4>Open the app</h4><span class="note">One ready kit waits on the Today card, made from the library, the member's circle and this week's angle for that country.</span></span></button>
+   <button class="stp" data-s="1" aria-pressed="false"><span class="n"><b>2</b>3</span><span><h4>Approve</h4><span class="note">Or swipe for another option, or open the editor for full control over clip, app and words.</span></span></button>
+   <button class="stp" data-s="2" aria-pressed="false"><span class="n"><b>3</b>3</span><span><h4>Send</h4><span class="note">The share sheet opens filled in. When a friend replies, the Reply Helper drafts the answer from approved content.</span></span></button>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:64px;border-left:1px solid var(--line2)}
+.phase>div{display:flex;flex-direction:column}
+.phase .lab{padding:0 0 14px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:8px}
+.phase .lab::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dim);margin-left:-18px}
+.phase .blk{margin-top:auto;border:1px solid var(--line2);border-left:0;background:#0d0e10;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.phase h4{margin:0;font-weight:400;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags button{min-height:34px}
+.tags button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.mk{margin-top:16px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.mk div{background:#0d0e10;padding:16px;font-size:14px}
+.mk .cap{display:block;margin-bottom:6px;font-size:11px}
+@media(max-width:860px){.phase{grid-template-columns:minmax(0,1fr)}.phase .blk{min-height:0!important}.mk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="launch"><div class="wrap">
+ <div class="chead"><span>/08</span><span>Launch</span><span>18 months</span></div>
+ <div class="split"><p class="say">Prove it, spread it, license it. <b>A country opens only when Synergy can ship there and its approved claims are loaded.</b></p>
+ <p class="note">Tap a market to read its playbook. Singapore and China are on hold until late 2027.</p></div>
+ <div class="phase" id="phase"></div>
+ <div class="mk" id="mk" aria-live="polite"></div>
+</div></section>
+
+<style>
+.fun{margin-top:56px;display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:18px;align-items:center}
+.fb{height:40px;border-radius:14px;margin-top:10px}
+.fb.g{background:radial-gradient(120% 140% at 0% 0%,rgba(79,134,201,.55),rgba(31,51,79,.35) 60%,#111214)}
+.fb.d{background:#16181b;color:var(--mute)}
+.fb.s{background:var(--ink);height:14px;border-radius:7px}
+.fr{min-height:56px}
+.fr em{display:block;font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.fr{align-items:end;padding:10px 0;border-top:1px solid var(--line)}
+.fr b{font-weight:300;font-size:32px;letter-spacing:-.02em;text-align:right}
+</style>
+<section class="ch" id="restart"><div class="wrap">
+ <div class="chead"><span>/09</span><span>Restart</span><span>First 90 days</span></div>
+ <div class="split"><p class="say">Dianne's dormant network becomes <b>the first 90 days of proof.</b></p>
+ <p class="note">From the Nov 6 back-office export. The October model expects 2% of former team members back as builders and 6% of all records back as customers in 2027. <b>The bar to beat, not a promise.</b></p></div>
+ <div class="fun" id="fun"></div>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px}
+.tabs button[aria-pressed=true]{color:#0a0a0b;background:var(--ink);border-color:var(--ink)}
+.chart{position:relative;height:clamp(320px,40vw,460px);margin-top:20px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart text{font-size:12px;fill:var(--dim);letter-spacing:.04em}
+.tip{position:absolute;pointer-events:none;border:1px solid var(--line2);background:#111214;font-size:13px;padding:8px 12px;border-radius:10px;opacity:0;transition:opacity .15s;white-space:nowrap}
+</style>
+<section class="ch" id="adoption"><div class="wrap">
+ <div class="chead"><span>/10</span><span>Adoption</span><span>2027 to 2031</span></div>
+ <div class="split"><p class="say">At medium effort, <b>about 18,400 members by 2029,</b> and Synergy licenses early that year.</p>
+ <p class="note" id="adnote"></p></div>
+ <div class="tabs" id="eff"></div>
+ <div class="chart"><svg id="adsvg" role="img" aria-label="Members on Legacy by year for the chosen effort level"></svg><div class="tip" id="tip"></div></div>
+</div></section>
+
+<style>
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px}
+.tiers>div{padding:24px;min-height:250px;display:flex;flex-direction:column;gap:28px}
+.tiers b{display:block;font-weight:300;font-size:40px;letter-spacing:-.03em}
+.calc{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:32px}
+.calc label{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:18px}
+.calc output{color:var(--ink)}
+input[type=range]{width:100%;height:30px;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);margin-top:-8px}
+input[type=range]::-moz-range-track{height:2px;background:var(--line2)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--ink)}
+.res{display:grid;place-content:center;text-align:center}
+.res b{font-weight:300;font-size:clamp(48px,7vw,88px);letter-spacing:-.04em;white-space:nowrap}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+@media(max-width:900px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tiers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="pricing"><div class="wrap">
+ <div class="chead"><span>/11</span><span>Pricing</span><span>Four tiers</span></div>
+ <div class="split"><p class="say">Existing members pay from day one. <b>Brand-new recruits ride free for a year.</b></p>
+ <p class="note">A federal judge signed the Amway order on Oct 13, 2026, barring its training providers from charging recruits in year one. <b>It binds only Amway, but it shows where the FTC stands.</b></p></div>
+ <div class="tiers">
+  <div class="box"><span class="pill">Free</span><div><b>$0</b><span class="note">Library, basic Coach, 3 kits a week, dubbing up to 20 seconds.</span></div></div>
+  <div class="glass"><span class="pill">Full access</span><div><b>$39.99</b><span class="note">Unlimited kits, every app, calendar, Reply Helper, full Coach. Free for a recruit's first 12 months.</span></div></div>
+  <div class="box"><span class="pill">Leader</span><div><b>$50</b><span class="note">Full access plus team view, nudges and one-tap kits to the whole team.</span></div></div>
+  <div class="box"><span class="pill">Founder</span><div><b>$75</b><span class="note">Leader plus their own video in every language and network analytics by country.</span></div></div>
+ </div>
+ <div class="box calc">
+  <div><span class="cap">Revenue model · illustration, not a forecast</span>
+   <label for="cu">Members on the app <output id="ocu"></output></label><input id="cu" type="range" min="500" max="25000" step="100" value="1100">
+   <label for="cp">Share who pay <output id="ocp"></output></label><input id="cp" type="range" min="5" max="80" step="1" value="40">
+   <label for="ca">Average price a month <output id="oca"></output></label><input id="ca" type="range" min="30" max="75" step="1" value="40">
+   <div class="pre" id="pre"><button class="pill" data-p="1042,40,40">End 2027</button><button class="pill" data-p="6674,35,41">End 2028</button><button class="pill" data-p="18391,30,42">End 2029</button></div>
+  </div>
+  <div class="res"><span class="cap">Monthly app revenue</span><b id="rev"></b><span class="note" id="yr" style="margin:0 auto"></span></div>
+ </div>
+</div></section>
+
+<style>
+.rails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:56px}
+.rails .glass{min-height:240px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.rails h3{margin:0 0 10px;font-weight:400;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:900px){.rails{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.rails{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="rails"><div class="wrap">
+ <div class="chead"><span>/12</span><span>Guardrails</span><span>Built into Prism</span></div>
+ <div class="split"><p class="say">Control has to exist. <b>It just shouldn't be the member's job.</b></p><p class="note">Every rule runs before anything leaves the app.</p></div>
+ <div class="rails" id="railsg"></div>
+</div></section>
+
+<style>
+.road{margin-top:56px;overflow-x:auto}
+.rr{display:grid;grid-template-columns:230px minmax(520px,1fr);gap:16px;align-items:center;height:44px;border-top:1px solid var(--line)}
+.rr:last-child{border-bottom:1px solid var(--line)}
+.rr span{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.rr.g span{color:var(--ink)}
+.rt{position:relative;height:100%}
+.rt i{position:absolute;top:19px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--blue),#cfe0f7)}
+.rt i.gate{width:14px!important;height:14px;top:15px;border-radius:3px;transform:rotate(45deg);background:var(--sun)}
+.rt em{position:absolute;top:13px;font-style:normal;font-size:12px;color:var(--dim);white-space:nowrap}
+.ax{display:grid;grid-template-columns:230px minmax(520px,1fr);gap:16px;height:26px}
+.ax div{position:relative}.ax span{position:absolute;transform:translateX(-50%);font-size:11px;letter-spacing:.08em;color:var(--dim)}
+.gauge{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.gauge .box{padding:20px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.gauge b{font-weight:300;font-size:34px;letter-spacing:-.02em}
+@media(max-width:1000px){.gauge{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.gauge{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="road"><div class="wrap">
+ <div class="chead"><span>/13</span><span>Roadmap</span><span>Dec 2026 to Jun 2027</span></div>
+ <div class="split"><p class="say">Everything builds toward <b>the April 1 review that Synergy will see.</b></p><p class="note">V11 ships Jan 1. Prism's share layer by Jan 31. Ninety days of real numbers by April. <b>Five numbers decide whether it works.</b></p></div>
+ <div class="road" id="roadg"></div>
+ <div class="gauge" id="gauge" style="margin-top:56px"></div>
+</div></section>
+
+<style>
+.end{position:relative;overflow:hidden;padding-bottom:40px}
+.end::before{content:"";position:absolute;right:5%;top:0;width:50vw;height:70%;background:radial-gradient(closest-side,rgba(110,160,225,.35),transparent);pointer-events:none}
+.end .word{top:auto;bottom:-4%;font-size:clamp(120px,26vw,380px)}
+.dec{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:56px}
+.dec .glass{padding:24px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.dec p{margin:0;font-size:19px;line-height:1.35}
+.src{position:relative;margin-top:64px;padding-bottom:clamp(90px,18vw,260px)}
+.src a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line2)}
+@media(max-width:860px){.dec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch end" id="decide"><div class="wrap">
+ <div class="chead"><span>/14</span><span>Decisions</span><span>Yours to make</span></div>
+ <p class="say" style="position:relative"><b>Three calls only you can make.</b> Everything else is already moving.</p>
+ <div class="dec">
+  <div class="glass"><span class="pill">1. Hosting</span><p>Pay for Vercel to restore the older versions and the Prism prototype, or move the prototype onto your cloud computer too.</p></div>
+  <div class="glass"><span class="pill">2. Recruits</span><p>Approve a free first year for every brand-new recruit.</p></div>
+  <div class="glass"><span class="pill">3. Voices</span><p>Name a local voice for Spanish-speaking US members and for Taiwan.</p></div>
+ </div>
+ <p class="note src">Sources: <a href="https://finviz.com/news/415855/natures-sunshine-reports-third-quarter-2026-results">NATR Q3 2026</a> · <a href="https://www.businessforhome.org/?p=221683">WFDSA 2025</a> · <a href="https://settlementinsight.com/amway-lawsuit">Amway order</a> · <a href="https://business.whatsapp.com/policy">WhatsApp policy</a> · <a href="https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content">EU AI code</a> · <a href="https://www.upload-post.com/instagram-api">Instagram API</a> · your corpus, the Nov 6 back-office export, the November adoption model and Dec 3 server checks. Priority scores, tone notes and revenue presets are working assumptions until April.</p>
+</div><div class="word" aria-hidden="true">2027</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* phones */
+const phoneHTML=(big)=>`<div class="isl"></div><span class="cap">Today · Thursday</span><h5>Good morning, William</h5><div class="clip"><span>For Maria · 20 s · Spanish · WhatsApp</span><b>Steady energy, every morning</b></div><button class="cta" ${big?'id="cta"':''}>Approve</button><div class="wk"><div class="dots">${[1,1,1,1,1,0,0].map(o=>`<i class="${o?'on':''}"></i>`).join('')}</div>Five-day streak · Coach: Ana asked what it costs. Your answer is ready.</div>${big?`<div class="sheet" id="sheet"><span class="cap">Send with</span><div class="apps"><span><i style="background:#25d366"></i>WhatsApp</span><span><i style="background:#06c755"></i>LINE</span><span><i style="background:#34c759"></i>Messages</span><span><i style="background:#0866ff"></i>Messenger</span></div></div><div class="sent" id="sent"><div><b>Sent</b><p class="note" style="margin:8px auto 0">Six-day streak. The Coach will check back if Maria replies.</p></div></div>`:''}`;
+$('#heroPhone').innerHTML=`<div class="ph" style="width:270px"><div class="sc">${phoneHTML(false)}</div></div>`;
+$('#phone').innerHTML=phoneHTML(true);
+const setTap=i=>{document.querySelectorAll('.stp').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==i));$('#sheet').classList.toggle('on',i==1);$('#sent').classList.toggle('on',i==2);$('#cta').textContent=i==0?'Approve':'Send'};
+let ti=0;$('#steps').onclick=e=>{const b=e.target.closest('.stp');if(b){ti=+b.dataset.s;setTap(ti)}};
+$('#cta').onclick=()=>{ti=Math.min(2,ti+1);setTap(ti)};$('#sent').onclick=()=>{ti=0;setTap(0)};
+
+/* status */
+const ST=[['ok','Live','V11 redesign','Back online on your cloud computer, refreshed from GitHub every 15 minutes.'],['ok','Live','Exact replica','Landing page, login and the whole app.'],['ok','Working','Prism clip engine','Transcribes any video, renders captioned vertical clips in 5 languages.'],['mid','Partial','Live Legacy app','Share links and reports work. Texting paused. Bookings, commissions empty.'],['mid','Partial','The Coach','Today screen exists. The thinking behind it does not yet.'],['no','Waiting','Older versions','Vercel is paused until Jan 2 unless upgraded.']];
+$('#status').innerHTML=ST.map(s=>`<div><i class="${s[0]}">${s[1]}</i><span><b>${s[2]}</b><br>${s[3]}</span></div>`).join('');
+
+/* arcs */
+const av=$('#arcsvg');
+const drawArcs=()=>{const W=av.clientWidth,H=av.clientHeight,box=av.getBoundingClientRect();
+ const ps=[...document.querySelectorAll('#arcs .node')].map((n,i)=>{const r=n.getBoundingClientRect();return [i==2?r.right-box.left-4:r.left-box.left+4,r.top-box.top-22]});
+ const [a,b,c]=ps;
+ av.innerHTML=`<path d="M${a[0]} ${a[1]} C ${b[0]} ${a[1]}, ${b[0]} ${a[1]}, ${b[0]} ${b[1]} C ${c[0]} ${b[1]}, ${c[0]} ${b[1]}, ${c[0]} ${c[1]}" fill="none" stroke="#3171cc" stroke-opacity=".85"/>`+ps.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#f3f4f6"/><circle cx="${p[0]}" cy="${p[1]}" r="12" fill="none" stroke="#3171cc" stroke-opacity=".35"/>`).join('')};
+new ResizeObserver(drawArcs).observe(av);
+
+/* regions */
+const RG=[['Asia',64.7,55.1,'−14.9%'],['North America',36.2,34.0,'−6.1%'],['Europe',22.1,22.1,'+0.9% local'],['Latin America',5.3,5.5,'about +4%']];
+$('#regions').innerHTML=RG.map(r=>{const a=r[1]/70*100,b=r[2]/70*100;return `<div class="rg"><span class="cap" style="color:var(--ink)">${r[0]}</span><div class="tr"><s style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%"></s><i class="a" style="left:${a}%"></i><i class="b" style="left:${b}%"></i></div><b>$${r[2].toFixed(1)}M<span>${r[3]}</span></b></div>`}).join('');
+
+/* loop */
+const ls=$('#loopsvg');
+const drawLoop=()=>{const W=ls.clientWidth,H=ls.clientHeight,n=W<600,cx=W/2,cy=H/2,rx=Math.min(W*.42,520),ry=H*.38;
+ const nd=[['Audience',-160],['Signals',-110],['Library',-40],['Prism',20],['Member sends',90],['Results',160]];
+ const ell=`M ${cx+rx} ${cy} A ${rx} ${ry} 0 1 1 ${cx-rx} ${cy} A ${rx} ${ry} 0 1 1 ${cx+rx} ${cy}`;
+ let g=`<path d="${ell}" fill="none" stroke="#2a2d31"/><path d="${ell}" fill="none" stroke="#3171cc" stroke-width="1.5" stroke-dasharray="${rx*.9} ${rx*9}"><animate attributeName="stroke-dashoffset" from="0" to="-${(rx+ry)*Math.PI}" dur="10s" repeatCount="indefinite"/></path>`;
+ g+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" fill="#f3f4f6" font-size="${n?16:22}" font-weight="300">One loop</text><text x="${cx}" y="${cy+20}" text-anchor="middle" fill="#5b6068" font-size="11" letter-spacing="1.4">SHARPER EVERY ROUND</text>`;
+ nd.forEach(([t,a])=>{const r=a*Math.PI/180,x=cx+Math.cos(r)*rx,y=cy+Math.sin(r)*ry,w=t.length*(n?7:8)+30,hot=t==='Prism';
+  g+=`<circle cx="${x}" cy="${y}" r="4" fill="#f3f4f6"/><rect x="${x-w/2}" y="${y+(y<cy?-44:12)}" width="${w}" height="30" rx="15" fill="${hot?'#f3f4f6':'#0a0a0b'}" stroke="#2a2d31"/><text x="${x}" y="${y+(y<cy?-24:32)}" text-anchor="middle" font-size="${n?11:12}" letter-spacing="1" fill="${hot?'#0a0a0b':'#8a8f98'}">${t.toUpperCase()}</text>`});
+ ls.innerHTML=g};
+new ResizeObserver(drawLoop).observe(ls);
+
+/* audience */
+const G={z:['Gen Z','18–29','Side income, identity, speed','Peer proof, day in the life','7–20 s vertical, trending sound','Builder',{TikTok:95,Instagram:90,YouTube:75,Messaging:70,Facebook:20,Email:10}],m:['Millennials','30–45','Flexibility, family, parents\' health','Real story, small wins','30–60 s story, carousels','Builder',{Instagram:90,Messaging:80,YouTube:80,Facebook:65,TikTok:60,Email:30}],x:['Gen X','46–61','Energy, heart health, security','Data, honest testimonial, clear cost','60–90 s explainer, one-page PDF','Either',{Facebook:90,YouTube:85,Messaging:80,Email:60,Instagram:55,TikTok:25}],b:['Boomers','62–80','Quality of life, grandkids, trust','Familiar face, calm voice','Longer clips, large captions','Classic',{Facebook:90,Messaging:85,YouTube:75,Email:70,Instagram:30,TikTok:5}]};
+const M={us:['United States','English','iMessage, Messenger','Personal story, plain cost','Hype, income promises'],es:['US Spanish','Spanish','WhatsApp','Family, respect for elders','English-only clips'],jp:['Japan','Japanese','LINE, personal','Politeness, a trusted senior','Direct pressure'],tw:['Taiwan','Traditional Chinese','LINE, personal','Family health, practical benefit','Simplified Chinese'],kr:['Korea','Korean','KakaoTalk','Polish, brand status','Cheap-looking content'],pl:['Poland','Polish','Messenger, WhatsApp','Value, expert backing','Anything scheme-like'],uk:['United Kingdom','English','WhatsApp','Understatement, evidence','Hard sell'],se:['Sweden, Denmark','Swedish, Danish','Messenger, WhatsApp','Modesty, facts','Showing off rank']};
+let gs='x',ms='jp';
+const opts=(el,o,c,f)=>{el.innerHTML=Object.keys(o).map(k=>`<button class="opt" data-k="${k}" aria-pressed="${k===c}">${o[k][0]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)f(b.dataset.k)}};
+const rA=()=>{opts($('#gens'),G,gs,k=>{gs=k;rA()});opts($('#mkts'),M,ms,k=>{ms=k;rA()});const g=G[gs],m=M[ms];
+ $('#aout').innerHTML=`<span class="cap">${g[5]} edition · ${esc(m[1])}</span><h3 style="margin-top:6px">${g[0]} in ${m[0]}</h3><div class="dl"><div><span class="cap">They want</span><b>${esc(g[2])}</b></div><div><span class="cap">Hook</span><b>${esc(g[3])}</b></div><div><span class="cap">Format</span><b>${esc(g[4])}</b></div><div><span class="cap">Send with</span><b>${esc(m[2])}</b></div><div><span class="cap">Tone</span><b>${esc(m[3])}</b></div><div><span class="cap">Avoid</span><b>${esc(m[4])}</b></div></div><span class="cap">Platform priority</span>`+Object.entries(g[6]).map(([p,v])=>`<div class="pr"><span>${p}</span><div class="t"><i class="${v<20?'lo':''}" style="width:${v}%"></i></div><b>${v}</b></div>`).join('')};
+rA();
+
+/* signals */
+const SG=[['English','546K','views · Dec 2','5 essential tests for heart health','https://www.youtube.com/watch?v=p7toNCLx_TY','"3 numbers worth knowing before the new year"'],['Spanish','321K','views · Nov 29','Which blood pressure number is worse','https://www.youtube.com/watch?v=HZTqjy3V-kg','A family member\'s daily routine, told by a customer'],['Japanese','289K','views · Dec 1','Long-living people\'s daily leg habit','https://www.youtube.com/watch?v=RJ5R6egqrps','Calm numbered habit lists for the Classic edition'],['Polish','6%','engagement · Dec 2','CoQ10 and taurine for the heart','https://www.youtube.com/watch?v=Sfb3t3yA6c0','Expert voice, EU-approved wording only']];
+$('#sig').innerHTML=SG.map(s=>`<div class="box"><span class="pill" style="align-self:flex-start">${s[0]}</span><div><div class="v">${s[1]}</div><span class="cap">${s[2]}</span></div><a href="${s[4]}">${esc(s[3])}</a><div class="ang"><span class="cap">Legacy angle</span><p class="note" style="margin:6px 0 0;color:var(--ink)">${esc(s[5])}</p></div></div>`).join('');
+
+/* launch */
+const MK={us:['United States','Jan 2027','Dianne, plus one younger builder','Facebook, Instagram, texts; TikTok for under-35 circles','Heart Health Restart: 3 kits, 3 conversations a week'],es:['US Spanish','Q1 2027','Bilingual leader from Dianne\'s team','WhatsApp clips and voice notes, Reels','Familia 30: one family member, one friend a week'],pl:['Poland','Q1–Q2','Local leader, to confirm','Facebook, Messenger, YouTube','Facts first, EU-approved wording'],jp:['Japan','Q2 2027','Senior Japanese leader','LINE personal shares, YouTube Shorts','Tied to Synergy\'s Lunea launch'],tw:['Taiwan','Q2 2027','Leader from 480 dormant records','LINE, Facebook, YouTube','Reconnect 20: 20 former contacts in 30 days'],kr:['Korea','After sign-off','Local leader, to confirm','KakaoTalk, Instagram, Shorts','Priced under Korea\'s cap on distributor charges'],nd:['UK · Nordics','Q2–Q3','Local leader, to recruit','Instagram, Facebook, WhatsApp','Low-key, no rank talk; confirm shipping']};
+const PH=[['Prove','Jan – Mar 2027',['us','es','pl'],'130px'],['Spread','Apr – Sep 2027',['jp','tw','kr','nd'],'210px'],['License','2028 – 2029',[],'290px']];
+let mk='jp';
+const rL=()=>{$('#phase').innerHTML=PH.map(p=>`<div><span class="lab">${p[1]}</span><div class="blk" style="min-height:${p[3]}"><h4>${p[0]}</h4><div class="tags">${p[2].length?p[2].map(k=>`<button class="pill" data-k="${k}" aria-pressed="${k===mk}">${MK[k][0]}</button>`).join(''):'<span class="note">April 1 evidence pack: active members, day-90 retention, weak leg recovered.</span>'}</div></div></div>`).join('');
+ const m=MK[mk];$('#mk').innerHTML=[['Market',m[0]],['Opens',m[1]],['Local voice',m[2]],['Content mix',m[3]],['30-day play',m[4]]].map(x=>`<div><span class="cap">${x[0]}</span>${esc(x[1])}</div>`).join('')};
+$('#phase').onclick=e=>{const b=e.target.closest('button');if(b){mk=b.dataset.k;rL()}};rL();
+
+/* funnel */
+const FN=[['All dormant records',2079,'g'],['Former team members',1551,'g'],['Reachable by phone',1406,'d'],['Back as customers · 6%',125,'s'],['Back as builders · 2%',31,'s']];
+$('#fun').innerHTML=FN.map(f=>{const w=Math.max(1.2,f[1]/2079*100);return `<div class="fr"><div><em>${f[0]}</em><div class="fb ${f[2]}" style="width:${w}%"></div></div><b>${f[1].toLocaleString()}</b></div>`}).join('');
+
+/* adoption */
+const yrs=[2027,2028,2029,2030,2031];
+const E={organic:['Organic',[405,1363,2926,4757,6766],null,'Organic: licensing in only about half of runs, around Feb 2031.'],low:['Low push',[507,2943,10011,19024,21417],2029.79,'Low push: licensing around Oct 2029.'],medium:['Medium push',[1042,6674,18391,21577,22141],2029.12,'Medium push, the recommended baseline: licensing around Feb 2029.'],high:['High push',[2170,13788,22917,24114,24470],2028.62,'High push: licensing around Aug 2028. Worth it in the US and Japan.']};
+let ek='medium';const as=$('#adsvg'),tip=$('#tip');
+$('#eff').innerHTML=Object.keys(E).map(k=>`<button class="pill" data-k="${k}" aria-pressed="${k===ek}">${E[k][0]}</button>`).join('');
+$('#eff').onclick=e=>{const b=e.target.closest('button');if(b){ek=b.dataset.k;document.querySelectorAll('#eff button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===ek));dA()}};
+const dA=()=>{const W=as.clientWidth,H=as.clientHeight,m={l:W<520?36:52,r:20,t:20,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,X=y=>m.l+(y-2027)/4*iw,Y=v=>m.t+ih-v/25000*ih;let g='<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f86c9" stop-opacity=".45"/><stop offset="1" stop-color="#4f86c9" stop-opacity="0"/></linearGradient></defs>';
+ [0,5000,10000,15000,20000,25000].forEach((v,i)=>{if(W<520&&i%2)return;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2124"/><text x="${m.l-10}" y="${Y(v)+4}" text-anchor="end">${v?v/1000+'K':'0'}</text>`});
+ yrs.forEach(y=>g+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`);
+ Object.keys(E).filter(k=>k!==ek).forEach(k=>g+=`<polyline fill="none" stroke="#2a2d31" points="${E[k][1].map((v,i)=>X(yrs[i])+','+Y(v)).join(' ')}"/>`);
+ const d=E[ek][1],pts=d.map((v,i)=>X(yrs[i])+','+Y(v)).join(' ');
+ g+=`<polygon points="${X(2027)},${Y(0)} ${pts} ${X(2031)},${Y(0)}" fill="url(#fa)"/><polyline fill="none" stroke="#f3f4f6" stroke-width="1.6" points="${pts}"/>`;
+ const lic=E[ek][2];if(lic)g+=`<line x1="${X(lic)}" x2="${X(lic)}" y1="${m.t}" y2="${m.t+ih}" stroke="#f5c443" stroke-dasharray="3 5"/><text x="${X(lic)+8}" y="${m.t+12}" style="fill:#f5c443">LICENSED</text>`;
+ d.forEach((v,i)=>g+=`<circle cx="${X(yrs[i])}" cy="${Y(v)}" r="5" fill="#f3f4f6" data-i="${i}" style="cursor:pointer"/>`);
+ g+=`<text x="${X(2031)-6}" y="${Y(d[4])+(W<520?26:-14)}" text-anchor="end" style="fill:#f3f4f6;font-size:14px">${d[4].toLocaleString()} in 2031</text>`;
+ as.innerHTML=g;$('#adnote').textContent=E[ek][3]+' From the November model (85% confidence, 400 runs). It assumed a $9.99 tier and no Prism, and gets rerun after April 1.';
+ as.querySelectorAll('circle[data-i]').forEach(c=>{const i=+c.dataset.i;c.onmouseenter=()=>{tip.textContent=`${yrs[i]} · ${d[i].toLocaleString()} members`;tip.style.opacity=1;let x=+c.getAttribute('cx')+12;if(x>W-170)x-=180;tip.style.left=x+'px';tip.style.top=(+c.getAttribute('cy')-44)+'px'};c.onmouseleave=()=>tip.style.opacity=0})};
+new ResizeObserver(dA).observe(as);
+
+/* calc */
+const cu=$('#cu'),cp=$('#cp'),ca=$('#ca');
+const cc=()=>{const r=Math.round(+cu.value*cp.value/100*ca.value);$('#ocu').textContent=(+cu.value).toLocaleString();$('#ocp').textContent=cp.value+'%';$('#oca').textContent='$'+ca.value;$('#rev').textContent='$'+r.toLocaleString();$('#yr').textContent='About $'+(r*12).toLocaleString()+' a year'};
+[cu,cp,ca].forEach(i=>i.oninput=cc);$('#pre').onclick=e=>{const b=e.target.closest('button');if(b){[cu.value,cp.value,ca.value]=b.dataset.p.split(',');cc()}};cc();
+
+/* guardrails */
+const RL=[['Health claims','Checked against an approved-claims list per country. Cure wording is rewritten or blocked.'],['Income claims','No income figures or lifestyle promises in any kit.'],['AI-dubbed clips','A visible label plus a hidden mark. EU AI Act Article 50 has applied since Aug 2, 2026.'],['Voice and face','Cloned only for the person who recorded it, with signed consent.'],['No scraping','Members import their own contacts. Trends come from public, aggregate data.'],['Auto-posting','Only Instagram Business or Creator accounts. Personal profiles get a one-tap post.']];
+$('#railsg').innerHTML=RL.map((r,i)=>`<div class="glass"><span class="pill" style="align-self:flex-start">${i+1}. Rule</span><div><h3>${r[0]}</h3><p class="note" style="margin:0">${r[1]}</p></div></div>`).join('');
+
+/* roadmap */
+const RD=[['Hosting back online','2026-12-03','2026-12-03','g'],['Audience engine, library tags','2026-12-07','2026-12-31'],['V11 Classic and Builder','2026-12-07','2027-01-01'],['Prism share layer','2026-12-14','2027-01-31'],['Local-signal engine','2027-01-04','2027-02-14'],['Dianne restart','2027-01-05','2027-03-31'],['Coach, Reply Helper','2027-01-18','2027-02-28'],['Regional apps, dubbing','2027-02-01','2027-03-31'],['90-day review','2027-04-01','2027-04-01','g'],['Japan, Taiwan launch','2027-04-15','2027-06-30']];
+const t0=Date.parse('2026-12-01'),t1=Date.parse('2027-07-01'),P=d=>(Date.parse(d)-t0)/(t1-t0)*100,mo=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],fm=d=>mo[+d.slice(5,7)-1].charAt(0)+mo[+d.slice(5,7)-1].slice(1).toLowerCase()+' '+(+d.slice(8));
+$('#roadg').innerHTML=`<div class="ax"><i></i><div>${[0,1,2,3,4,5,6].map(i=>{const dt=new Date(Date.UTC(2026,11+i,1)).toISOString().slice(0,10);return `<span style="left:${P(dt)}%">${mo[+dt.slice(5,7)-1]}</span>`}).join('')}</div></div>`+RD.map(r=>{const l=P(r[1]),w=Math.max(1.4,P(r[2])-l),gate=r[1]===r[2];return `<div class="rr ${r[3]||''}"><span>${r[0]}</span><div class="rt"><i class="${gate?'gate':''}" style="left:${l}%;width:${w}%"></i><em style="${l+w>68?`right:calc(${100-l}% + 14px)`:`left:calc(${l+w}% + 14px)`}">${gate?fm(r[1]):fm(r[1])+' – '+fm(r[2])}</em></div></div>`}).join('');
+
+/* gauges */
+const GA=[['30%','of members send 5+ days a week'],['1+','reply per 10 kits sent'],['1','new customer per member in 30 days'],['31','former members back as builders'],['Ahead','day-90 retention, app users vs not']];
+$('#gauge').innerHTML=GA.map((g,i)=>`<div class="box"><span class="pill" style="align-self:flex-start">${i+1}/5</span><div><b>${g[0]}</b><p class="note" style="margin:4px 0 0">${g[1]}</p></div></div>`).join('');
+}
+</script>
+</body>
+</html>
