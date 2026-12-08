@@ -3,6 +3,14 @@
   "framework": null,
   "rewrites": [
     {
+      "source": "/v11-2",
+      "destination": "/v11-2/index.html"
+    },
+    {
+      "source": "/v11-2/",
+      "destination": "/v11-2/index.html"
+    },
+    {
       "source": "/contact",
       "destination": "/contact.html"
     },
