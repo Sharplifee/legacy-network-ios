@@ -52,7 +52,7 @@
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></svg>'
   };
   /* ---------- real content (from the live Legacy Network app) ---------- */
-  var ME = { name: 'William Sharp', first: 'William', email: 'william@legacynetwork.com', photo: '/img/william.jpg' };
+  var ME = { name: 'Lorin Leavitt', first: 'Lorin', email: 'lorin@legacynetwork.com', photo: '/img/lorin.jpg' };
   var SESSIONS = [
     { t: 'Welcome & Overview', m: 2, min: 8, intro: 'Welcome to Legacy Network! We are so happy to have you on our Team. The very first step in starting your new business is to learn.', lessons: [['Welcome', 2], ['What is Legacy Network?', 6]] },
     { t: 'Business Foundation', m: 3, min: 8 },
