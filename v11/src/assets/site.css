@@ -194,7 +194,7 @@ html.motion.intro .hero .m>.hin{animation-delay:calc(1.55s + var(--d)*.1s)}
 .over b{font-weight:800;color:var(--blue)}
 .over span{font-weight:300;color:var(--muted)}
 .door{position:relative;border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow-l);aspect-ratio:4/4.4}
-.door img{width:100%;height:100%;object-fit:cover}
+.door img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 
 /* 03 values constellation */
 .vals{position:relative;padding-block:var(--sec);background:var(--bg)}
