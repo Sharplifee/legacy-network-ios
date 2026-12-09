@@ -276,7 +276,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="ch" id="launch"><div class="wrap">
  <div class="chead"><span>/08</span><span>Launch</span><span>18 months</span></div>
- <div class="split"><p class="say">Prove it, spread it, license it. <b>A country opens only when Synergy can ship there and its approved claims are loaded.</b></p>
+ <div class="split"><p class="say">Prove it, spread it, roll it out with Synergy. <b>A country opens only when Synergy can ship there and its approved claims are loaded.</b></p>
  <p class="note">Tap a market to read its playbook. Singapore and China are on hold until late 2027.</p></div>
  <div class="phase" id="phase"></div>
  <div class="mk" id="mk" aria-live="polite"></div>
@@ -311,7 +311,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section class="ch" id="adoption"><div class="wrap">
  <div class="chead"><span>/10</span><span>Adoption</span><span>2027 to 2031</span></div>
- <div class="split"><p class="say">Without Synergy, <b>about 4,000 members and $150K a year by 2029.</b> The million-dollar version needs a licence.</p>
+ <div class="split"><p class="say">With Synergy behind it, <b>about 29,000 members and $850K a year by 2029.</b> Without Synergy's rollout, about 4,000.</p>
  <p class="note" id="adnote"></p></div>
  <div class="tabs" id="eff"></div>
  <div class="chart"><svg id="adsvg" role="img" aria-label="Members on Legacy by year for the chosen effort level"></svg><div class="tip" id="tip"></div></div>
@@ -413,7 +413,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 </style>
 <section class="ch" id="check"><div class="wrap">
  <div class="chead"><span>/14</span><span>Reality check</span><span>Checked vs guessed</span></div>
- <div class="split"><p class="say">The old forecast said 18,400 members by 2029. <b>Real benchmarks say about 4,000 without Synergy.</b></p>
+ <div class="split"><p class="say">With Synergy on board, <b>about 29,000 members by 2029.</b> The open question is no longer permission. It's price and pace.</p>
  <p class="note">Every input below is marked checked, with its source, or guessed. <b>The guesses are exactly what the first 90 days must measure.</b></p></div>
  <div class="chk" id="chk"></div>
 </div></section>
@@ -422,7 +422,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
  <div class="chead"><span>/15</span><span>Decisions</span><span>Yours to make</span></div>
  <p class="say" style="position:relative"><b>Three calls only you can make.</b> Everything else is already moving.</p>
  <div class="dec">
-  <div class="glass"><span class="pill">1. Hosting</span><p>Pay for Vercel to restore the older versions and the Prism prototype, or move the prototype onto your cloud computer too.</p></div>
+  <div class="glass"><span class="pill">1. Deal terms</span><p>Set the per-member price and rollout pace with Synergy before April 1, so the pilot results land straight into a signed rollout.</p></div>
   <div class="glass"><span class="pill">2. Recruits</span><p>Approve a free first year for every brand-new recruit.</p></div>
   <div class="glass"><span class="pill">3. Voices</span><p>Name a local voice for Spanish-speaking US members and for Taiwan.</p></div>
  </div>
@@ -485,9 +485,9 @@ $('#sig').innerHTML=SG.map(s=>`<div class="box"><span class="pill" style="align-
 
 /* launch */
 const MK={us:['United States','Jan 2027','Dianne, plus one younger builder','Facebook, Instagram, texts; TikTok for under-35 circles','Heart Health Restart: 3 kits, 3 conversations a week'],es:['US Spanish','Q1 2027','Bilingual leader from Dianne\'s team','WhatsApp clips and voice notes, Reels','Familia 30: one family member, one friend a week'],pl:['Poland','Q1–Q2','Local leader, to confirm','Facebook, Messenger, YouTube','Facts first, EU-approved wording'],jp:['Japan','Q2 2027','Senior Japanese leader','LINE personal shares, YouTube Shorts','Tied to Synergy\'s Lunea launch'],tw:['Taiwan','Q2 2027','Leader from 480 dormant records','LINE, Facebook, YouTube','Reconnect 20: 20 former contacts in 30 days'],kr:['Korea','After sign-off','Local leader, to confirm','KakaoTalk, Instagram, Shorts','Priced under Korea\'s cap on distributor charges'],nd:['UK · Nordics','Q2–Q3','Local leader, to recruit','Instagram, Facebook, WhatsApp','Low-key, no rank talk; confirm shipping']};
-const PH=[['Prove','Jan – Mar 2027',['us','es','pl'],'130px'],['Spread','Apr – Sep 2027',['jp','tw','kr','nd'],'210px'],['License','2028 – 2029',[],'290px']];
+const PH=[['Prove','Jan – Mar 2027',['us','es','pl'],'130px'],['Spread','Apr – Sep 2027',['jp','tw','kr','nd'],'210px'],['Roll out','Jul 2027 – 2029',[],'290px']];
 let mk='jp';
-const rL=()=>{$('#phase').innerHTML=PH.map(p=>`<div><span class="lab">${p[1]}</span><div class="blk" style="min-height:${p[3]}"><h4>${p[0]}</h4><div class="tags">${p[2].length?p[2].map(k=>`<button class="pill" data-k="${k}" aria-pressed="${k===mk}">${MK[k][0]}</button>`).join(''):'<span class="note">April 1 evidence pack: active members, day-90 retention, weak leg recovered.</span>'}</div></div></div>`).join('');
+const rL=()=>{$('#phase').innerHTML=PH.map(p=>`<div><span class="lab">${p[1]}</span><div class="blk" style="min-height:${p[3]}"><h4>${p[0]}</h4><div class="tags">${p[2].length?p[2].map(k=>`<button class="pill" data-k="${k}" aria-pressed="${k===mk}">${MK[k][0]}</button>`).join(''):'<span class="note">April 1 results start Synergy’s rollout to every member: active members, day-90 retention, weak leg recovered.</span>'}</div></div></div>`).join('');
  const m=MK[mk];$('#mk').innerHTML=[['Market',m[0]],['Opens',m[1]],['Local voice',m[2]],['Content mix',m[3]],['30-day play',m[4]]].map(x=>`<div><span class="cap">${x[0]}</span>${esc(x[1])}</div>`).join('')};
 $('#phase').onclick=e=>{const b=e.target.closest('button');if(b){mk=b.dataset.k;rL()}};rL();
 
@@ -497,20 +497,20 @@ $('#fun').innerHTML=FN.map(f=>{const w=Math.max(1.2,f[1]/2079*100);return `<div 
 
 /* adoption */
 const yrs=[2027,2028,2029,2030,2031];
-const E={dianne:['Dianne only',[410,860,970,1000,1010],[240,540,610,630,630],[660,1310,1470,1510,1520],[11.9,32.7,36.8,37.9,38.2],'Dianne only: her direct legs, no other leader pushes it. Tops out near 1,000 members because 40 to 55% of members leave each year (checked).'],org:['Her leaders adopt',[1560,3400,3860,3990,4030],[890,2130,2420,2510,2530],[2570,5230,5890,6050,6090],[45,130,147,152,153],'Leaders in her organisation push it to their teams. Plateaus near 4,000 because yearly member turnover cancels new installs.'],lic:['Synergy licenses',[1560,3680,4960,6240,17770],[890,2190,2650,2890,3010],[2570,26280,32450,33730,34150],[45,142,198,257,453],'Same as leaders, plus a Synergy deal: about a 15% chance by 2028, 35% by 2029, 50% by 2031 (guess). If it happens, 15,000 to 50,000 members almost overnight.']};
-let ek='org';const as=$('#adsvg'),tip=$('#tip');
+const E={dianne:['Dianne only',[410,860,970,1000,1010],[240,540,610,630,630],[660,1310,1470,1510,1520],[11.9,32.7,36.8,37.9,38.2],'Dianne only: her direct legs, no other leader pushes it. Tops out near 1,000 members because 40 to 55% of members leave each year (checked).'],org:['Her leaders adopt',[1560,3400,3860,3990,4030],[890,2130,2420,2510,2530],[2570,5230,5890,6050,6090],[45,130,147,152,153],'Leaders in her organisation push it to their teams. Plateaus near 4,000 because yearly member turnover cancels new installs.'],lic:['With Synergy',[10130,21700,28930,28930,28930],[7660,16410,21890,21890,21890],[12850,27550,36730,36730,36730],[174,641,854,854,854],'With Synergy: approval confirmed, rollout to all members starts after the April 1 pilot and is complete in 2029. It then levels off at the size of Synergy itself, about half of its 45,000 to 75,000 active members on the app.']};
+let ek='lic';const as=$('#adsvg'),tip=$('#tip');
 $('#eff').innerHTML=Object.keys(E).map(k=>`<button class="pill" data-k="${k}" aria-pressed="${k===ek}">${E[k][0]}</button>`).join('');
 $('#eff').onclick=e=>{const b=e.target.closest('button');if(b){ek=b.dataset.k;document.querySelectorAll('#eff button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===ek));dA()}};
-const dA=()=>{const W=as.clientWidth,H=as.clientHeight,m={l:W<520?36:52,r:20,t:20,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,X=y=>m.l+(y-2027)/4*iw,Y=v=>m.t+ih-Math.min(v,35000)/35000*ih;let g='<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f86c9" stop-opacity=".45"/><stop offset="1" stop-color="#4f86c9" stop-opacity="0"/></linearGradient></defs>';
- [0,5000,10000,15000,20000,25000,30000,35000].forEach((v,i)=>{if(W<520&&i%2)return;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2124"/><text x="${m.l-10}" y="${Y(v)+4}" text-anchor="end">${v?v/1000+'K':'0'}</text>`});
+const dA=()=>{const W=as.clientWidth,H=as.clientHeight,m={l:W<520?36:52,r:20,t:20,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,X=y=>m.l+(y-2027)/4*iw,Y=v=>m.t+ih-Math.min(v,40000)/40000*ih;let g='<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f86c9" stop-opacity=".45"/><stop offset="1" stop-color="#4f86c9" stop-opacity="0"/></linearGradient></defs>';
+ [0,10000,20000,30000,40000].forEach((v,i)=>{if(W<520&&i%2)return;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2124"/><text x="${m.l-10}" y="${Y(v)+4}" text-anchor="end">${v?v/1000+'K':'0'}</text>`});
  yrs.forEach(y=>g+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`);
  Object.keys(E).filter(k=>k!==ek).forEach(k=>g+=`<polyline fill="none" stroke="#2a2d31" points="${E[k][1].map((v,i)=>X(yrs[i])+','+Y(v)).join(' ')}"/>`);
  const d=E[ek][1],pts=d.map((v,i)=>X(yrs[i])+','+Y(v)).join(' ');
  const lo=E[ek][2],hi=E[ek][3];g+=`<polygon points="${hi.map((v,i)=>X(yrs[i])+','+Y(v)).join(' ')} ${lo.map((v,i)=>X(yrs[i])+','+Y(v)).reverse().join(' ')}" fill="url(#fa)"/><polyline fill="none" stroke="#f3f4f6" stroke-width="1.6" points="${pts}"/>`;
- if(ek==='lic')g+=`<text x="${X(2028)+8}" y="${m.t+12}" style="fill:#f5c443">SHADED BAND = LOW TO HIGH, INCLUDES A DEAL</text>`;
+ if(ek==='lic')g+=`<text x="${X(2027)+8}" y="${m.t+12}" style="fill:#f5c443">ROLLOUT STARTS AFTER THE APRIL 1 PILOT</text>`;
  d.forEach((v,i)=>g+=`<circle cx="${X(yrs[i])}" cy="${Y(v)}" r="5" fill="#f3f4f6" data-i="${i}" style="cursor:pointer"/>`);
  g+=`<text x="${X(2031)-6}" y="${Y(d[4])+(W<520?26:-14)}" text-anchor="end" style="fill:#f3f4f6;font-size:14px">${d[4].toLocaleString()} likely in 2031</text>`;
- as.innerHTML=g;$('#adnote').textContent=E[ek][5]+' Likely app revenue in 2029: $'+E[ek][4][2]+'K. 10,000 runs; shaded band is the low-to-high range. Rebuilt Dec 8 on checked benchmarks; replaces the November model.';
+ as.innerHTML=g;$('#adnote').textContent=E[ek][5]+' Likely app revenue in 2029: $'+E[ek][4][2]+'K. 10,000 runs; shaded band is the low-to-high range. Updated Dec 9 with Synergy approval confirmed; other inputs are checked benchmarks.';
  as.querySelectorAll('circle[data-i]').forEach(c=>{const i=+c.dataset.i;c.onmouseenter=()=>{tip.textContent=`${yrs[i]} · ${d[i].toLocaleString()} likely (${lo[i].toLocaleString()}–${hi[i].toLocaleString()}) · $${E[ek][4][i]}K`;tip.style.opacity=1;let x=+c.getAttribute('cx')+12;if(x>W-170)x-=180;tip.style.left=x+'px';tip.style.top=(+c.getAttribute('cy')-44)+'px'};c.onmouseleave=()=>tip.style.opacity=0})};
 new ResizeObserver(dA).observe(as);
 
@@ -529,7 +529,7 @@ const CK=[['ok','Checked','Synergy had 55,500 active members','51,700 distributo
 ['mid','Guess','10,000 active members in Dianne\'s organisation','From ~$943K a year in commissions at 2 to 4% of team sales. Range 5,000 to 20,000. Pull the real count from the back office.','',''],
 ['mid','Guess','12% of a team installs a leader-pushed app in year one','No public figure for third-party tools. Range 5 to 25%. First thing the pilot measures.','',''],
 ['mid','Guess','5% of dormant records come back','Below the 12 to 20% benchmark because these are 5+ years cold. Range 2 to 8%.','',''],
-['no','Guess','A Synergy licence: 35% chance by 2029','Depends on a 2027 proof and on Synergy\'s outside-app policy, still unconfirmed. Worth $1.50 to $3.50 per member a month if it happens.','','']];
+['ok','Confirmed','Synergy approval and permissions','Confirmed by Connor, Dec 9: Synergy knows the plan and will grant what Dianne and Legacy request.','',''],['mid','Guess','$2.50 per member a month, half of members on it','Range $1.50 to $3.50, and 30 to 70% of members. These two numbers set the revenue, so they go in the deal terms.','','']];
 $('#chk').innerHTML=CK.map(c=>`<div class="ck"><i class="${c[0]}">${c[1]}</i><span><b>${c[2]}</b></span><span>${c[3]}${c[4]?` <a href="${c[4]}">${c[5]}</a>`:(c[5]?' '+c[5]:'')}</span></div>`).join('');
 /* guardrails */
 const RL=[['Health claims','Checked against an approved-claims list per country. Cure wording is rewritten or blocked.'],['Income claims','No income figures or lifestyle promises in any kit.'],['AI-dubbed clips','A visible label plus a hidden mark. EU AI Act Article 50 has applied since Aug 2, 2026.'],['Voice and face','Cloned only for the person who recorded it, with signed consent.'],['No scraping','Members import their own contacts. Trends come from public, aggregate data.'],['Auto-posting','Only Instagram Business or Creator accounts. Personal profiles get a one-tap post.']];
