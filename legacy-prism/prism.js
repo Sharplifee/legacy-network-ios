@@ -2,6 +2,7 @@
 import { ai, log, getLog, makePosts, cutClip, dubClip, lipClip, fmt, getFF } from '/engine/core.js';
 import { BASE, SHELVES, FUNNELS, ITEMS } from '/v3/content.js';
 import { STYLES, styleOf } from '/engine/styles.js';
+import { recommend } from '/engine/director.js';
 import { PLATFORMS, REGIONS, LANGUAGES, FREE_MAX_SECONDS, ASPECTS, viewFor, matchCopy } from '/engine/platforms.js';
 import { mark } from '/engine/brands.js';
 import { PEOPLE } from '/v3/featured.js';
@@ -141,13 +142,22 @@ function tileOf(x, big) {
   return `<div class="pz-t k-${x.k}${big ? ' big' : ''}" aria-pressed="${on}"><button class="pz-tf" data-pick="${x.id}" aria-label="Pick ${esc(x.t)}"><span class="pz-tm">${face}${badge}<span class="ck">${I.check}</span></span><b>${esc(x.t)}</b>${x.d && big ? `<small>${esc(x.d)}</small>` : ''}</button><button class="pz-eye" data-view="${x.id}" aria-label="Look at ${esc(x.t)}">${x.k === 'fun' ? I.chev : I.eye}</button></div>`;
 }
 /* looks: how the clips will be finished, shown on real Legacy people (same look the engine renders) */
-function lookCard(st, small) {
-  const on = (S.style || 'classic') === st.id, t = st.title ? (st.upper ? st.hook.toUpperCase() : st.hook) : '';
-  // a look with a title shows the title; a words-only look shows its words, the way each clip will look
-  const face = t ? `<span class="lk-t"><span>${esc(t)}</span></span>` : `<span class="lk-c"><span>${esc(st.hook).replace(/(\S+)$/, '<i>$1</i>')}</span></span>`;
-  return `<button class="pz-look lk-${st.id}${small ? ' sm' : ''}" data-style="${st.id}" aria-pressed="${on}" aria-label="${esc(st.name)} look"><img src="${LOC('/img/s/' + st.who + '.webp')}" alt="" loading="lazy">${face}<b class="lk-n">${esc(st.name)}</b><span class="ck">${I.check}</span></button>`;
+// each card is a real Legacy clip made by the same engine, so the card is exactly what you get
+function lookCard(st, small, pick) {
+  const on = styleOf(S.style).id === st.id;
+  return `<button class="pz-look${small ? ' sm' : ''}" data-style="${st.id}" aria-pressed="${on}" aria-label="${esc(st.name)} look. ${esc(st.d)}"><span class="lk-v"><video muted loop playsinline preload="none" poster="${LOC('/img/l/' + st.id + '.webp')}" data-clip="/img/l/${st.id}.mp4"></video>${pick === st.id ? '<i class="lk-tag">Suggested</i>' : ''}<span class="ck">${I.check}</span></span><b class="lk-n">${esc(st.name)}</b><small class="lk-b">${esc(st.best)}</small></button>`;
 }
-const looksRow = (small) => `<div class="pz-looks-wrap"><button class="pz-lk-arrow l" data-scroll="-1" aria-label="Back">${I.back}</button><div class="pz-looks" id="looks">${STYLES.map((st) => lookCard(st, small)).join('')}</div><button class="pz-lk-arrow r" data-scroll="1" aria-label="More">${I.chev}</button></div>`;
+// start the sample clips once they are on the page (the one-file version carries them inside itself)
+const clipURL = {};
+async function playLooks() {
+  for (const v of $$('video[data-clip]')) {
+    if (v.src) continue; const pth = v.dataset.clip; let u = LOC(pth);
+    try { if (u.startsWith('data:')) u = clipURL[pth] || (clipURL[pth] = URL.createObjectURL(await (await fetch(u)).blob())); v.src = u; v.play().catch(() => {}); } catch (e) {}
+  }
+}
+// what the director suggests for the piece being made, used until a look is picked by hand
+function suggestion() { if (!SRC) return null; const ids = SRC.kind === 'pick' ? SRC.ids : []; const it = ids.map((id) => ALL.get(id)).find((x) => x && (x.k === 'video' || x.k === 'audio')); return recommend({ shelf: it && it.s, title: it && it.t, platforms: Object.keys(S.sel).filter((k) => (S.sel[k] || []).length) }); }
+const looksRow = (small, pick) => `<div class="pz-looks-wrap"><button class="pz-lk-arrow l" data-scroll="-1" aria-label="Back">${I.back}</button><div class="pz-looks" id="looks">${STYLES.map((st) => lookCard(st, small, pick)).join('')}</div><button class="pz-lk-arrow r" data-scroll="1" aria-label="More">${I.chev}</button></div>`;
 function whyPrism() {
   const pts = [['spark', 'Pick, don’t write', 'Choose a real Legacy video, funnel or flyer. Prism writes the words for you.'], ['globe', 'The right app, anywhere', 'It knows who uses Text, WhatsApp, LINE or KakaoTalk, and sizes it for each one.'], ['lang', 'In their language', 'Words, captions and even your own voice, in the language they speak.'], ['heart', 'A nudge, not a pitch', 'Short, friendly messages that open a conversation, so reaching out feels easy.']];
   const regs = REGIONS.filter((r) => r.id !== 'eu');
@@ -173,7 +183,7 @@ function libBody(q) {
   if (q) { const ws = q.toLowerCase().split(/\s+/).filter(Boolean), hits = [...ALL.values()].filter((x) => ws.every((w) => (x.t + ' ' + (x.d || '') + ' ' + shelfName(x.s) + ' ' + KIND[x.k]).toLowerCase().includes(w))).slice(0, 120);
     return `<section class="chapter">${sec(hits.length ? `${hits.length}${hits.length === 120 ? '+' : ''} found` : 'Nothing found', '', hits.length ? '' : 'Try one word, like heart, Boyd or flyer.')}<div class="pz-grid">${hits.map((x) => tileOf(x)).join('')}</div></section>`; }
   return SHELVES.map((c) => { const list = inShelf(c.k); if (!list.length) return ''; const fun = c.k === 'fun';
-    const looks = c.k === 'test' ? `<section class="chapter pz-looksec">${sec('Pick a look', `<span class="pz-count" id="lookname">${esc(styleOf(S.style).name)}</span>`, 'Every clip you make comes out in this style.')}${looksRow()}</section>` : '';
+    const looks = c.k === 'test' ? `<section class="chapter pz-looksec">${sec('Pick a look', `<span class="pz-count" id="lookname">${esc(styleOf(S.style).name)}</span>`, 'Real Legacy clips, made by Prism. What you see is what you get.')}${looksRow()}</section>` : '';
     return looks + `<section class="lib-sec" id="s-${c.k}" data-sec="${c.k}">${sec(c.n, `<a class="link" href="/s/${c.k}" data-go>All ${list.length}</a>`, c.d)}<div class="pz-shelf${fun ? ' fun' : ''}">${list.slice(0, fun ? 10 : 14).map((x) => tileOf(x, fun)).join('')}${!fun && list.length > 14 ? `<a class="pz-more" href="/s/${c.k}" data-go><b>${list.length - 14} more</b>${I.chev}</a>` : ''}</div></section>`; }).join('');
 }
 V.shelf = (k) => { const c = SHELVES.find((x) => x.k === k); if (!c) { go('/', true); return ''; } const list = inShelf(k);
@@ -199,6 +209,7 @@ function pairs() { const out = []; Object.keys(S.sel).forEach((pid) => { const p
 V.make = () => {
   const s = srcInfo(); if (!s) { go('/', true); return ''; }
   const prs = pairs(), langs = LANGUAGES;
+  const sug = s.kind === 'video' ? suggestion() : null; if (sug && !S.styleSet && styleOf(S.style).id !== sug.id) { S.style = sug.id; }
   const prow = (pid) => { const p = P(pid); if (!p) return ''; const ok = p.formats.filter(fmtOK); if (!ok.length) return ''; const on = effFmts(pid); return `<div class="pz-plat${on.length ? ' on' : ''}"><button class="pz-pl" data-plat="${pid}" aria-pressed="${!!on.length}">${tile(pid, 36)}<b>${esc(p.name)}</b><span class="pz-sw" aria-hidden="true"></span></button>${on.length ? `<div class="pz-fmts">${ok.map((f) => `<button class="pz-chip" data-fmt="${pid}|${f.id}" aria-pressed="${on.includes(f.id)}">${esc(f.label)}</button>`).join('')}</div>` : ''}</div>`; };
   return shell('create', pageH('', 'Make it <em>ready to share.</em>') + `
 <div class="pz-src">${s.video ? `<video src="${s.video}" muted playsinline preload="metadata"></video>` : `<span class="pz-srcimg${s.shot ? ' shot' : ''}"><img src="${s.img}" alt=""></span>`}<span><b>${esc(s.title)}</b><small>${esc(s.sub)}</small></span><a class="link" href="/" data-go>Change</a></div>
@@ -209,7 +220,7 @@ ${GROUPS.map(([g, ids]) => { const rows = ids.map(prow).join(''); return rows ? 
 <div class="field"><span>Age group</span><div class="plats">${AUD.map(([k, n, d]) => `<button class="plat" data-aud="${k}" aria-pressed="${S.aud === k}" title="${d}">${n}</button>`).join('')}</div></div>
 <label class="field"><span>Their language</span><select id="f-lang">${langs.map(([c, n]) => `<option value="${c}"${c === S.lang ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
 <label class="field"><span>Tell Prism about them <span class="muted" style="font-weight:400">optional</span></span><textarea id="f-who" placeholder="My neighbor Mark. Always tired after work, loves golf.">${esc(S.who)}</textarea></label></section>
-${s.kind === 'video' ? `<section class="chapter">${sec('Look', `<span class="pz-count">${esc(styleOf(S.style).name)}</span>`)}${looksRow(true)}</section><section class="chapter">${sec('Clips')}
+${s.kind === 'video' ? `<section class="chapter">${sec('Look', `<span class="pz-count">${esc(styleOf(S.style).name)}</span>`, sug ? sug.why + '.' : '')}${looksRow(true, sug && sug.id)}</section><section class="chapter">${sec('Clips')}
 <div class="field"><span>Length</span><div class="plats">${[10, 15, 20].map((n) => `<button class="plat" data-len="${n}" aria-pressed="${S.len === n}">${n} sec</button>`).join('')}</div></div>
 <div class="field"><span>How many</span><div class="plats">${[1, 2, 3].map((n) => `<button class="plat" data-n="${n}" aria-pressed="${S.n === n}">${n}</button>`).join('')}</div></div>
 <button class="pz-toggle" data-act="caps" aria-pressed="${S.caps}"><span><b>Words on the video</b><small>The words appear as they are said.</small></span><span class="pz-sw" aria-hidden="true"></span></button>
@@ -220,13 +231,13 @@ V.making = () => { const C = 2 * Math.PI * 52; return `<div class="pz-making"><d
 function madeRow(b) { const m = firstMedia(b); return `<a class="li" href="/made/${b.id}" data-go><span class="pz-mthumb">${m.type === 'video' ? `<video src="${m.src}#t=0.5" muted playsinline preload="metadata"></video>` : `<img src="${m.src}" alt="">`}</span><span class="tx"><b>${esc(b.title)}</b><span>${b.sel.length} piece${b.sel.length > 1 ? 's' : ''} · ${[...new Set(b.sel.map((x) => x.p.name))].slice(0, 3).join(', ')}${new Set(b.sel.map((x) => x.p.id)).size > 3 ? '…' : ''}</span></span>${I.chev}</a>`; }
 const hid = (pre) => ([...ALL.values()].find((x) => x.h && x.h.startsWith(pre)) || {}).id;
 const IDEAS = [
-  { id: 'story', t: 'A real story as a Reel', d: 'Kimberly’s testimonial, cut short with the Spotlight look.', img: '/img/s/kim.webp', tag: 'Spotlight', ids: () => [hid('964ed8e6')], style: 'spotlight' },
+  { id: 'story', t: 'A real story as a Reel', d: 'Kimberly’s testimonial, cut short with the Editorial look.', img: '/img/s/kim.webp', tag: 'Editorial', ids: () => [hid('964ed8e6')], style: 'editorial' },
   { id: 'funnel', t: 'The Heart funnel, by text', d: 'A friendly message with the funnel picture, ready to send.', img: () => it$('f512')?.th, tag: 'Text', ids: () => ['f512'] },
   { id: 'flyers', t: 'Three flyers, one carousel', d: 'Heart, immune and the Nobel story, swipe by swipe.', img: () => it$(hid('e63f130f'))?.th, tag: 'Carousel', ids: () => [hid('e63f130f'), hid('2cb27117'), hid('d0efd497')] },
   { id: 'spanish', t: 'Boyd’s story, in Spanish', d: 'Same video, Spanish words for Spanish-speaking friends.', img: '/img/s/boyd.webp', tag: 'Español', ids: () => ['h0'], lang: 'es' },
   { id: 'own', t: 'Your own Zoom call, cut into clips', d: 'Long is fine. Prism finds the best moments.', icon: 'upload', tag: 'Your video' }
 ];
-function startIdea(id) { const x = IDEAS.find((q) => q.id === id); if (!x) return; if (x.id === 'own') { $('#pick').click(); return; } const ids = x.ids().filter(Boolean); if (!ids.length) return; if (x.style) S.style = x.style; if (x.lang) S.lang = x.lang; save(); SRC = { kind: 'pick', ids }; log('Legacy Prism idea: ' + x.t); go('/make'); }
+function startIdea(id) { const x = IDEAS.find((q) => q.id === id); if (!x) return; if (x.id === 'own') { $('#pick').click(); return; } const ids = x.ids().filter(Boolean); if (!ids.length) return; if (x.style) { S.style = x.style; S.styleSet = true; } if (x.lang) S.lang = x.lang; save(); SRC = { kind: 'pick', ids }; log('Legacy Prism idea: ' + x.t); go('/make'); }
 const ideasBlock = (h) => `<section class="chapter">${sec(h, '', 'One tap and Prism gets it ready.')}<div class="pz-ideas">${IDEAS.map((x) => { const im = typeof x.img === 'function' ? x.img() : x.img; return `<button class="pz-idea" data-act="idea" data-id="${x.id}"><span class="pz-ideaimg">${im ? `<img src="${LOC(im)}" alt="" loading="lazy">` : `<span class="pz-ownic">${I[x.icon]}</span>`}<em>${esc(x.tag)}</em></span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span>${I.chev}</button>`; }).join('')}</div></section>`;
 V.madeAll = () => shell('made', pageH('', 'What you’ve <em>made.</em>', B.length ? '' : 'Nothing yet. Start with one of these.') + (B.length ? `<div class="list">${B.map(madeRow).join('')}</div><p class="pz-note">Finished pieces stay here while this page is open. Save or share them, or schedule them on the calendar.</p>` + ideasBlock('Make another') : ideasBlock('Ideas to get started') +
   `<p class="pz-note center">Or browse everything on <a class="link" href="/" data-go>Share</a>.</p>`));
@@ -376,9 +387,9 @@ function render() {
   if (busy === 'making') { app.innerHTML = V.making(); lastP = '/making'; return; }
   if (p === '/') html = V.share(); else if (p === '/library' || p === '/create') return go('/', true); else if ((m = p.match(/^\/s\/(\w+)$/))) html = V.shelf(m[1]); else if ((m = p.match(/^\/f\/(\d+)$/))) html = V.funnel(m[1]); else if (p === '/make') html = V.make(); else if (p === '/made') html = V.madeAll();
   else if ((m = p.match(/^\/made\/([\w-]+)$/))) html = V.made(m[1]); else if (p === '/calendar') html = V.calendar(); else if (p === '/me') html = V.me(); else return go('/', true);
-  if (!html) return; mount(html, p);
+  if (!html) return; mount(html, p); playLooks();
   document.title = ({ '/': 'Share', '/made': 'Made', '/calendar': 'Calendar' }[p] || 'Prism') + ' · Legacy Prism';
-  if (p === '/') { spy(); const q = $('#f-q'); if (q) q.oninput = () => { S.q = q.value; const body = $('#lib-body'); body.innerHTML = libBody(q.value.trim()); $('#spy').hidden = !!q.value.trim(); const wy = $('.pz-why'); if (wy) wy.hidden = !!q.value.trim(); }; }
+  if (p === '/') { spy(); const q = $('#f-q'); if (q) q.oninput = () => { S.q = q.value; const body = $('#lib-body'); body.innerHTML = libBody(q.value.trim()); playLooks(); $('#spy').hidden = !!q.value.trim(); const wy = $('.pz-why'); if (wy) wy.hidden = !!q.value.trim(); }; }
 }
 function go(to, replace) { closeSheet(); if (to !== path()) history[replace ? 'replaceState' : 'pushState']({}, '', to); render(); if (!replace) window.scrollTo(0, 0); }
 addEventListener('popstate', render);
@@ -520,7 +531,7 @@ function onTap(e) {
   if (t.matches('a[data-go]')) { e.preventDefault(); if (busy === 'making') return; go(t.getAttribute('href')); return; }
   if (d.close) { if (!busy || busy === 'making') closeSheet(); return; }
   const keep = () => { const y = scrollY; render(); scrollTo(0, y); };
-  if (d.style) { S.style = d.style; save(); $$('[data-style]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.style === S.style)); const c = path() === '/make' ? $('.pz-count', t.closest('main') || document) : $('#lookname'); if (c) c.textContent = styleOf(S.style).name; toast(styleOf(S.style).name + ' look: ' + styleOf(S.style).d); return; }
+  if (d.style) { S.style = d.style; S.styleSet = true; save(); $$('[data-style]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.style === styleOf(S.style).id)); const c = path() === '/make' ? $('.pz-count', t.closest('main') || document) : $('#lookname'); if (c) c.textContent = styleOf(S.style).name; toast(styleOf(S.style).name + ' look: ' + styleOf(S.style).d); return; }
   if (d.scroll) { const r = t.parentElement.querySelector('.pz-looks'); r.scrollBy({ left: +d.scroll * r.clientWidth * 0.8, behavior: 'smooth' }); return; }
   if (d.pick) { const id = d.pick, i = S.pick.indexOf(id); if (i > -1) S.pick.splice(i, 1); else S.pick.push(id); save(); syncPick(); return; }
   if (d.view) { const x = it$(d.view); if (x && x.k === 'fun') go('/f/' + x.id.slice(1)); else sheet('view', d.view); return; }

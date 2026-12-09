@@ -2,13 +2,14 @@
 import { FFmpeg } from 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/+esm';
 import { toBlobURL } from 'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/+esm';
 import { ASPECTS, PLATFORMS, REGIONS, LANGUAGES, FREE_MAX_SECONDS } from '/engine/platforms.js';
-import { FONTS, styleOf, fontsOf, titleFor } from '/engine/styles.js';
+import { FONTS, styleOf, fontsOf } from '/engine/styles.js';
+import { buildAss, hookFor, hookFromWords, pickSpoken } from '/engine/director.js';
 
 // All AI steps go to the free-model rotation in Corpus HQ (prism-ai). Keys never reach this page.
 const AI = 'https://lbvaosyfikkpvcwksiph.supabase.co/functions/v1/prism-ai';
 export async function ai(action, body = {}) {
-  // picking the best moment should never hold a make up: if the free models are slow, Prism moves on after 35 seconds
-  const wait = { plan: 35000 }[action];
+  // picking the best moment should never hold a make up: if the free models are slow, Prism moves on after 20 seconds
+  const wait = { plan: 20000 }[action];
   const r = await fetch(AI, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, ...body }), signal: wait && AbortSignal.timeout ? AbortSignal.timeout(wait) : undefined });
   const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || ('AI step failed (' + r.status + ')')); return j;
 }
@@ -88,44 +89,13 @@ export function spokenCode(name) {
 }
 function isLatin(t) { const letters = t.replace(/[\s\d\p{P}\p{S}]/gu, ''); if (!letters) return true; return (letters.match(/\p{Script=Latin}/gu) || []).length / letters.length > 0.9; }
 const fontsIn = new Set();
-async function loadFont(keys = ['inter']) {
+async function loadFont(keys = ['sans7']) {
   try { await ff.createDir('/fonts'); } catch (e) {}
   for (const k of keys) { if (fontsIn.has(k)) continue; const [u, file] = FONTS[k]; const r = await fetch(u); if (!r.ok) throw new Error('caption font ' + r.status); await ff.writeFile('/fonts/' + file, new Uint8Array(await r.arrayBuffer())); fontsIn.add(k); }
   log('Caption fonts ready: ' + keys.join(', '));
 }
-const assC = (hex, a = '00') => '&H' + a + hex.slice(5, 7) + hex.slice(3, 5) + hex.slice(1, 3);
-function assTime(t) { t = Math.max(0, t); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60; return `${h}:${String(m).padStart(2, '0')}:${s.toFixed(2).padStart(5, '0')}`; }
-function buildAss(parts, words, W, H, st, title) {
-  st = st || styleOf('classic'); words = words || [];
-  // each spoken word on the stitched clip's own timeline
-  const ev = []; let t0 = 0;
-  for (const p of parts) { let first = true; for (const w of words) if (w.s >= p.start - 0.05 && w.s < p.end) { ev.push({ s: t0 + Math.max(0, w.s - p.start), e: t0 + (Math.min(w.e, p.end) - p.start), w: w.w.replace(/[{}\\]/g, ''), first }); first = false; } t0 += p.end - p.start; }
-  // groups of up to 3 words, broken at sentence ends and at every join
-  const groups = []; let g = [];
-  for (const w of ev) { if (w.first && g.length) { groups.push(g); g = []; } g.push(w); if (g.length >= 3 || /[.!?,;:]$/.test(w.w) || g[g.length - 1].e - g[0].s > 1.3) { groups.push(g); g = []; } }
-  if (g.length) groups.push(g);
-  const c = st.cap, m = Math.min(W, H), fs = Math.round(m * c.size), mv = Math.round(H * (H > W ? 0.22 : 0.09));
-  const box = !!c.box, bord = box ? Math.max(6, Math.round(fs * c.lw)) : Math.max(3, Math.round(fs * c.lw));
-  const fam = (k) => FONTS[k][2];
-  const capStyle = `Style: Cap,${fam(c.font)},${fs},${assC(c.color)},${assC(c.color)},${assC(box ? c.box : c.line)},${box ? assC(c.box) : '&H96000000'},0,0,0,0,100,100,0,0,${box ? 3 : 1},${bord},${box ? 0 : 2},2,${Math.round(W * 0.07)},${Math.round(W * 0.07)},${mv},1`;
-  let titleStyle = '', tfs = 0;
-  if (st.title && title) { const t = st.title; tfs = Math.round(m * t.size); if (t.fit) tfs = Math.min(tfs, Math.round(W * 0.88 / Math.max(3, title.length * (t.font === 'anton' ? 0.4 : 0.6)))); if (!t.fit && title.length > 18) tfs = Math.round(tfs * 0.82);
-    const tb = !!t.box; titleStyle = `\nStyle: Title,${fam(t.font)},${tfs},${assC(t.color)},${assC(t.color)},${assC(tb ? t.box : t.line)},${tb ? assC(t.box) : '&H64000000'},0,${t.italic ? -1 : 0},0,0,100,100,0,${t.angle || 0},${tb ? 3 : 1},${tb ? Math.max(8, Math.round(tfs * t.lw)) : Math.max(1, Math.round(tfs * t.lw))},${t.shadow || 0},8,${Math.round(W * 0.06)},${Math.round(W * 0.06)},${Math.round(H * (H > W ? 0.13 : 0.07))},1`; }
-  let out = `[Script Info]\nScriptType: v4.00+\nPlayResX: ${W}\nPlayResY: ${H}\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n${capStyle}${titleStyle}\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n`;
-  if (titleStyle) { const total = parts.reduce((x, p) => x + p.end - p.start, 0); out += `Dialogue: 1,${assTime(0)},${assTime(total + 1)},Title,,0,0,0,,{\\fad(250,0)}${title.replace(/[{}\\]/g, '')}\n`; }
-  const hi = assC(c.hi).replace('&H00', '&H'), base = assC(c.color).replace('&H00', '&H');
-  groups.forEach((grp, gi) => {
-    const next = groups[gi + 1]; const gEnd = next && next[0].s - grp[grp.length - 1].e < 0.35 ? next[0].s : grp[grp.length - 1].e + 0.15;
-    grp.forEach((w, wi) => {
-      const st = wi === 0 ? grp[0].s : w.s; const en = wi === grp.length - 1 ? gEnd : grp[wi + 1].s;
-      const txt = grp.map((x, xi) => (xi === wi ? `{\\c${hi}&}${x.w}{\\c${base}&}` : x.w)).join(' ');
-      out += `Dialogue: 0,${assTime(st)},${assTime(en)},Cap,,0,0,0,,${txt}\n`;
-    });
-  });
-  return out;
-}
-async function renderClip(path, parts, W, H, mode, quality, words, out, hasAudio = true, st = null, title = '') {
-  st = st || styleOf('classic');
+async function renderClip(path, parts, W, H, mode, quality, words, out, hasAudio = true, st = null, title = '', bright = null) {
+  st = st || styleOf('legacy');
   const args = []; let fc = '';
   parts.forEach((p, i) => {
     const d = Math.max(0.3, p.end - p.start);
@@ -141,11 +111,11 @@ async function renderClip(path, parts, W, H, mode, quality, words, out, hasAudio
     fc += `[ac]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[ao]`; // even out quiet or uneven call audio
   } else fc += parts.map((_, i) => `[v${i}]`).join('') + `concat=n=${parts.length}:v=1:a=0[vc]`;
   if (st.grade) fc += `;[vc]${st.grade}[vg]`; const vin = st.grade ? '[vg]' : '[vc]';
-  const tl = titleFor(st, title);
-  if ((words && words.length) || tl) { await ff.writeFile('caps.ass', new TextEncoder().encode(buildAss(parts, words, W, H, st, tl))); fc += `;${vin}subtitles=caps.ass:fontsdir=/fonts[vo]`; }
+  const tl = st.title ? title : '';
+  if ((words && words.length) || tl) { await ff.writeFile('caps.ass', new TextEncoder().encode(buildAss(parts, words, W, H, st, tl, { bright }))); fc += `;${vin}subtitles=caps.ass:fontsdir=/fonts[vo]`; }
   else fc += `;${vin}null[vo]`;
   const rc = await run([...args, '-filter_complex', fc, '-map', '[vo]', ...(hasAudio ? ['-map', '[ao]', '-c:a', 'aac', '-b:a', '128k'] : []), '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', quality === '1080' ? '23' : '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
-  if (rc !== 0 && ((words && words.length) || tl)) { log('Captioned render failed, retrying without words on the video: ' + ffLog.split('\n').slice(-3).join(' ')); return renderClip(path, parts, W, H, mode, quality, null, out, hasAudio, { ...st, title: null }, ''); }
+  if (rc !== 0 && ((words && words.length) || tl)) { log('Captioned render failed, retrying without words on the video: ' + ffLog.split('\n').slice(-3).join(' ')); return renderClip(path, parts, W, H, mode, quality, null, out, hasAudio, { ...st, title: null }, '', bright); }
   return rc;
 }
 function pickHighlights(samples, rate, total, len, n) {
@@ -179,6 +149,15 @@ function grabFrame(src, t) {
 }
 
 /* ---------- the words for each app ---------- */
+// how light the picture is where the words will sit (0 dark, 1 white), so the director can add contrast
+async function bandLuma(url, t) {
+  try {
+    if (!url) return null; const u = await Promise.race([grabFrame(url, t), new Promise((r) => setTimeout(() => r(''), 4000))]); if (!u) return null; const im = new Image(); im.src = u; await im.decode();
+    const c = document.createElement('canvas'); c.width = 32; c.height = 32; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32);
+    const d = x.getImageData(4, 17, 24, 9).data; let n = 0; for (let i = 0; i < d.length; i += 4) n += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+    return n / (d.length / 4) / 255;
+  } catch (e) { return null; }
+}
 async function getCopy(sel, req) {
   const platforms = [...new Set(sel.map((s) => s.p.id))].map((id) => { const p = PLATFORMS.find((x) => x.id === id); return { id, name: p.name, formats: sel.filter((s) => s.p.id === id).map((s) => s.f.label) }; });
   const body = { topic: req.topic + (req.heard ? '\nWhat is said in the clips: ' + req.heard.slice(0, 1200) : ''), files: req.files.map((f) => f.name), audience: req.audience, region: REGIONS.find((r) => r.id === req.region)?.name, language: LANGUAGES.find(([c]) => c === req.lang)?.[1], platforms };
@@ -219,7 +198,7 @@ export async function makePosts(req, on) {
           segs = j.clips.map((c) => ({ parts: c.parts.map((p) => ({ start: p.start, end: Math.min(total || p.end, p.end) })), title: c.title, why: c.why, hook: c.hook }));
           log(`AI picked ${segs.length} clip(s) with ${j.model}: ` + segs.map((c) => `"${c.title}" ${c.parts.map((p) => fmt(p.start) + '-' + fmt(p.end)).join(' + ')}`).join('; '));
         } else if (heard.segments.length) segs = [{ parts: [{ start: 0, end: total }], title: '', why: '' }];
-      } catch (e) { log('Smart clip picker not available (' + (e.message || e) + '), using the loudness picker'); segs = null; }
+      } catch (e) { segs = total > len + 2 ? pickSpoken(words, total, n, len) : null; log('AI clip planner busy (' + (e.message || e) + '), ' + (segs ? 'Prism picked ' + segs.length + ' clip(s) itself from the strongest whole sentences' : 'using the loudness picker')); }
     }
     if (!segs) { on('pick', 'Finding the liveliest parts', 45); segs = (hasAudio ? await loudnessPick(path, total, len, n) : evenly(total || len, Math.min(len, total || len), n)).map((x) => ({ parts: [{ start: x.start, end: x.start + x.dur }], title: '', why: '' })); }
     const sp = spokenCode(spoken);
@@ -227,11 +206,12 @@ export async function makePosts(req, on) {
     heardAll[vi] = { name: v.name, segments: hsegs, words, capsOn: !!capsOn, hasAudio, total };
     const look = styleOf(req.style); await loadFont(fontsOf(look)); if (!capsOn && req.caps !== 'off' && words.length) log('Words on the video skipped (spoken language differs from the chosen one, or a script the caption font cannot draw)');
     for (let si = 0; si < segs.length; si++) {
-      const s = segs[si]; const clip = { id: `${vi}-${si}`, vi, parts: s.parts, src: v.name, title: s.title || `Clip ${clips.length + 1}`, why: s.why || '', hook: s.hook || '', seconds: s.parts.reduce((a, p) => a + p.end - p.start, 0), joined: s.parts.length, files: {} };
+      const s = segs[si]; const hook = hookFor(look, [s.hook, capsOn ? '' : hookFromWords(s.parts, words), s.title, hookFromWords(s.parts, words), req.hookHint]); const bright = await bandLuma(v.url, s.parts[0].start + 0.6);
+      const clip = { id: `${vi}-${si}`, vi, parts: s.parts, src: v.name, title: s.title || `Clip ${clips.length + 1}`, why: s.why || '', hook: s.hook || hook, seconds: s.parts.reduce((a, p) => a + p.end - p.start, 0), joined: s.parts.length, files: {} };
       for (const a of videoAspects) {
         const { w, h } = dims(a, quality); const out = `c${vi}_${si}_${a.replace(':', 'x')}.mp4`;
         on('cut', `Cutting clip ${si + 1} of ${segs.length}${s.parts.length > 1 ? ', joining ' + s.parts.length + ' parts' : ''}`, 55 + 35 * ((vi + (si + 1) / segs.length) / useVideos.length));
-        const rc = await renderClip(path, s.parts, w, h, mode, quality, capsOn ? words : null, out, hasAudio, look, s.hook || s.title || req.hookHint || '');
+        const rc = await renderClip(path, s.parts, w, h, mode, quality, capsOn ? words : null, out, hasAudio, look, hook, bright);
         if (rc !== 0) { log('Clip failed: ' + out + ' ' + ffLog.split('\n').slice(-4).join(' ')); continue; }
         const data = await ff.readFile(out); await ff.deleteFile(out);
         clip.files[a] = { blob: new Blob([data.buffer], { type: 'video/mp4' }), name: `${base(v.name)}-${slug(clip.title)}-${a.replace(':', 'x')}.mp4` };
@@ -246,7 +226,7 @@ export async function makePosts(req, on) {
   const copy = await getCopy(sel, { ...req, heard: heardText.join(' ') });
   if (!clips.length && !Object.values(stills).some((x) => x.length)) throw new Error('Nothing could be made from that file.');
   log(`Make finished: ${clips.length} clip(s)`);
-  return { clips, stills, copy, spoken: spokenCode(spoken), sel, lang: req.lang, made: Date.now(), heard: heardAll, src: { videos: useVideos, quality, mode, aspects: videoAspects, len, style: req.style || 'classic', hookHint: req.hookHint || '' } };
+  return { clips, stills, copy, spoken: spokenCode(spoken), sel, lang: req.lang, made: Date.now(), heard: heardAll, src: { videos: useVideos, quality, mode, aspects: videoAspects, len, style: req.style || 'legacy', hookHint: req.hookHint || '' } };
 }
 
 /* ---------- change a clip, or cut a new one from any moment (the original video must still be open) ---------- */
@@ -264,7 +244,7 @@ export async function cutClip(b, vi, parts, title, step = () => {}) {
     for (const a of b.src.aspects) {
       const { w, h: hh } = dims(a, b.src.quality); const out = `x${cutN}_${a.replace(':', 'x')}.mp4`;
       step('Cutting the ' + a + ' version');
-      const rc = await renderClip(input.path, parts, w, hh, b.src.mode, b.src.quality, h.capsOn ? h.words : null, out, h.hasAudio !== false, look, title || b.src.hookHint || '');
+      const rc = await renderClip(input.path, parts, w, hh, b.src.mode, b.src.quality, h.capsOn ? h.words : null, out, h.hasAudio !== false, look, hookFor(look, [title, hookFromWords(parts, h.words || []), b.src.hookHint]), await bandLuma(v.url, parts[0].start + 0.6));
       if (rc !== 0) { log('Cut failed: ' + out + ' ' + ffLog.split('\n').slice(-3).join(' ')); continue; }
       const data = await ff.readFile(out); await ff.deleteFile(out);
       clip.files[a] = { blob: new Blob([data.buffer], { type: 'video/mp4' }), name: `${base(v.name)}-${slug(clip.title)}-${a.replace(':', 'x')}.mp4` };
