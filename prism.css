@@ -363,3 +363,12 @@
 .pz-update{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.8rem 1rem .2rem}
 .pz-srow.past{opacity:.6}
 .pz-remove{display:block;width:100%;margin-top:1rem;padding:.8rem;color:#c2412d;font-weight:700}
+/* looks sized to sit with the library tiles, three across on a phone */
+.pz-looks,.pz-looks:has(.sm){grid-auto-columns:clamp(104px,29vw,150px);gap:.6rem}
+.pz-look{border-radius:16px;box-shadow:0 0 0 1px rgba(15,27,45,.06),0 10px 22px -16px rgba(10,30,70,.5)}
+.pz-look .lk-c{font-size:9.5cqw}
+.pz-look .lk-n{font-size:8cqw}
+.pz-look .ck{width:20px;height:20px;top:.4rem;right:.4rem}.pz-look .ck svg{width:12px;height:12px}
+.pz-lk-arrow{width:32px;height:32px;border-radius:10px;top:calc(50% - 24px)}.pz-lk-arrow svg{width:14px;height:14px}
+@media(min-width:760px){.pz-looks,.pz-looks:has(.sm){grid-auto-columns:150px}}
+@media(max-width:759px){.pz-lk-arrow{display:none}}

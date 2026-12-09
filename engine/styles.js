@@ -11,7 +11,7 @@ export const FONTS = {
 };
 // colours are plain #RRGGBB here; the engine turns them into the subtitle format
 export const STYLES = [
-  { id: 'classic', name: 'Classic', d: 'Clean words that light up as they are said.', who: 'boyd', hook: 'This changed everything',
+  { id: 'classic', name: 'Classic', d: 'Clean words that light up as they are said.', who: 'dianne', hook: 'Success isn’t reserved for extraordinary people',
     grade: '', cap: { font: 'inter', size: 0.11, color: '#FFFFFF', hi: '#5AA0FF', line: '#000000', lw: 0.09 }, title: null },
   { id: 'spotlight', name: 'Spotlight', d: 'A warm glow and a big hook at the top.', who: 'kim', hook: 'Still tired by 3 PM?',
     grade: 'colorbalance=rs=.07:gs=.02:bs=-.07,eq=saturation=1.08:contrast=1.05',
