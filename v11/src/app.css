@@ -806,3 +806,12 @@ html.pz-cover .tabs{transform:translate(-50%,160%);opacity:0;pointer-events:none
   html.pz-page .top{display:none}
   html.pz-cover .tabs{transform:none;opacity:1;pointer-events:auto}
 }
+
+/* ---------- training video player modal ---------- */
+.sheet:has(.vp){width:min(100%,760px)}
+.vp .video{margin-top:.9rem}
+.vp-soon{background:linear-gradient(160deg,#1f4f99,#0f2c5c);color:#fff}
+.vp-soon>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;text-align:center;padding:1rem}
+.vp-soon b{font-size:1.25rem;letter-spacing:-.01em}
+.vp-soon span{font-size:.9rem;opacity:.85}
+.vp-actions{display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap;margin-top:1.1rem}

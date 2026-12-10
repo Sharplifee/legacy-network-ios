@@ -71,6 +71,17 @@
     if (!s.lessons) { s.lessons = []; var each = Math.max(1, Math.round(s.min / s.m)); for (var j = 0; j < s.m; j++) s.lessons.push(['Lesson ' + (j + 1), each]); }
     s.label = i === 0 ? s.t : 'Session ' + i + ': ' + s.t;
   });
+  /* Unlisted YouTube ids for training videos (from mapping.json). Keys:
+     '<session>.<lesson>' = Learn track lesson (lesson index within its session, 0-based),
+     'learnlib:<n>' = row n (0-based, in page order) on /learn/library,
+     'lib:<id>' = Share library item id. '' = not uploaded yet -> player shows "Coming soon". */
+  var VIDEO_IDS = {
+    '0.0': 'VpjTZdKCRtw', '1.0': 'S8Q421Tc0GQ', '2.3': 'lfQGMHW26ZU', '2.5': 'qzjQIfFrlF4', '3.2': 'ZfE-4u0MhYs', '3.3': 'mWfRNu_byuk',
+    'learnlib:1': 'TIC3VhP2aF4', 'learnlib:2': 'RRJX_FZhYiM', 'learnlib:5': 'CkdYyYM7F7w', 'learnlib:7': 'OBR3Imn1xSw',
+    'lib:522': 'g6Re2Xir9_k', 'lib:541': 'YSNNRLwqRBY', 'lib:551': '7NxsqNGFJuQ', 'lib:552': 'tVU634FOEtI'
+  };
+  function videoId(key) { var v = String(VIDEO_IDS[key] || '').trim(); return /^[A-Za-z0-9_-]{11}$/.test(v) ? v : ''; }
+  SESSIONS.forEach(function (s, i) { s.lessons.forEach(function (l, j) { l.videoId = videoId(i + '.' + j); }); });
   var EVENTS = [
     { img: '/img/p/lamara-signature-collection.webp', t: 'Product Power Call: L’amara', d: 'Tue, Mar 3, 2026', at: '6:00 PM MT', x: 'Microbiome and digestive health, and how targeted products support purification, balance and long-term gut vitality.' },
     { img: '/img/l/summit.webp', t: 'Business Presentation', d: 'Thu, Feb 19, 2026', at: '7:00 PM MT', x: 'Invite your guests and team members to learn about the Legacy business and the products that fuel the income model.' },
@@ -116,7 +127,7 @@
     [531, 'binfo', 'Why Synergy'], [532, 'binfo', 'Transition Questions & Storyline'],
     [541, 'pinfo', 'The Elite Health Challenge'], [542, 'pinfo', 'The Importance of Supplementation'], [543, 'pinfo', 'History of ProArgi-9+'],
     [551, 'test', 'Elite Health Challenge Check-In'], [552, 'test', 'Member Stories']
-  ].map(function (a) { return { id: a[0], c: a[1], t: a[2], img: LIBIMG[a[0]], d: LIBD[a[0]] || '' }; });
+  ].map(function (a) { return { id: a[0], c: a[1], t: a[2], img: LIBIMG[a[0]], d: LIBD[a[0]] || '', videoId: videoId('lib:' + a[0]) }; });
   function item(id) { for (var i = 0; i < LIB.length; i++) if (LIB[i].id === +id) return LIB[i]; return null; }
   var EHC = ['Welcome to the Elite Health Challenge!', '🎉 Day 1: Today is YOUR Day!', 'Day 2: How Are You Feeling Today? 💙', 'Day 3: Find What Works For YOU', 'Day 4: Make It Easy To Succeed', 'Day 5: Look At What You Are Already Doing! 💙', 'Day 6: Trust the Process 💙', 'Day 7: One Full Week! 🎉', 'Day 8: Welcome to Phase 2! 🎉', 'Day 15: Look How Far You’ve Come! 🎉', 'Day 21: YOU DID IT! 🎉'];
   var EHC_DAY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 23];
@@ -359,7 +370,7 @@
       (s.intro ? '<p class="lede">' + esc(s.intro) + '</p>' : '') +
       '<div class="list ls">' + s.lessons.map(function (l, j) {
         var d = S.done[i + '.' + j];
-        return '<button class="li" data-act="lesson" data-k="' + i + '.' + j + '" aria-pressed="' + !!d + '"><span class="num' + (d ? ' done' : '') + '">' + (d ? I.check.replace('<svg', '<svg width="18" height="18"') : j + 1) + '</span><span class="tx"><b>' + esc(l[0]) + '</b><span>' + l[1] + ' min</span></span><span class="pl' + (d ? ' done' : '') + '">' + (d ? 'Done' : I.play) + '</span></button>';
+        return '<button class="li" data-act="play" data-k="lesson:' + i + '.' + j + '" data-video="' + esc(l.videoId || '') + '"><span class="num' + (d ? ' done' : '') + '">' + (d ? I.check.replace('<svg', '<svg width="18" height="18"') : j + 1) + '</span><span class="tx"><b>' + esc(l[0]) + '</b><span>' + l[1] + ' min</span></span><span class="pl' + (d ? ' done' : '') + '">' + (d ? 'Done' : I.play) + '</span></button>';
       }).join('') + '</div>' +
       (i + 1 < SESSIONS.length ? '<div class="foot-bar"><a class="btn ghost" href="/learn/' + (i + 1) + '" data-go>Next session</a></div>' : '');
     return shell('learn', '', body, { back: '/learn', backLabel: 'Learn' });
@@ -372,9 +383,9 @@
   function vLibrary() {
     var rows = [['The Importance of Supplementation', 'Product Power Education', '/img/p/vitapak.webp'], ['Why Synergy', 'Product Power Education', '/img/l/globe.webp'], ['Ingredient Q&A', 'Product Power Education', '/img/p/biome-actives.webp'], ['Vitalift and Energy', 'Product Power Education', '/img/p/e9.webp'], ['Women’s Health', 'Product Power Education', '/img/l/table.webp'], ['History of ProArgi-9+', 'Product Training', '/img/p/proargi-9.webp'], ['Purify — The Elite Health Challenge', 'Product Training', '/img/p/purify-150.webp'], ['Cardiovascular Health', 'Product Usage', '/img/p/proargi-9.webp'], ['Core Nutrition', 'Product Usage', '/img/p/vitapak.webp'], ['Gut Health / Microbiome', 'Product Usage', '/img/p/biome-shake.webp'], ['Immune', 'Product Usage', '/img/p/proargi-9-proguard.webp'], ['Transition Questions and Storyline Training', 'Support document', '/img/l/table.webp']];
     var g = {}, order = [];
-    rows.forEach(function (r) { if (!g[r[1]]) { g[r[1]] = []; order.push(r[1]); } g[r[1]].push(r); });
+    rows.forEach(function (r, n) { r.n = n; if (!g[r[1]]) { g[r[1]] = []; order.push(r[1]); } g[r[1]].push(r); });
     return shell('learn', '', pageH('', 'The <em>library.</em>') + order.map(function (k, n) {
-      return '<section class="chapter"' + (n ? '' : ' style="margin-top:0"') + '>' + ch(esc(k), '') + '<div class="list">' + g[k].map(function (r) { return '<div class="li"><span class="pthumb' + (isShot(r[2]) ? ' shot' : '') + '"><img src="' + r[2] + '" alt=""></span><span class="tx"><b>' + esc(r[0]) + '</b></span></div>'; }).join('') + '</div></section>';
+      return '<section class="chapter"' + (n ? '' : ' style="margin-top:0"') + '>' + ch(esc(k), '') + '<div class="list">' + g[k].map(function (r) { return '<button class="li" data-act="play" data-k="learnlib:' + r.n + '" data-video="' + esc(videoId('learnlib:' + r.n)) + '"><span class="pthumb' + (isShot(r[2]) ? ' shot' : '') + '"><img src="' + r[2] + '" alt=""></span><span class="tx"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></span><span class="pl">' + I.play + '</span></button>'; }).join('') + '</div></section>';
     }).join(''), { back: '/learn', backLabel: 'Learn' });
   }
 
@@ -447,6 +458,26 @@
   }
   function sheet(html) { closeSheet(); var d = document.createElement('div'); d.className = 'sheet-bg'; d.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">' + html + '</div>'; d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-close]')) closeSheet(); }); document.body.appendChild(d); }
   function closeSheet() { $$('.sheet-bg').forEach(function (x) { x.remove(); }); }
+
+  /* ---------- training video player (unlisted YouTube, privacy-enhanced embed) ---------- */
+  function videoModal(o) {
+    var vid = videoId(o.key.replace(/^lesson:/, '')) || (/^[A-Za-z0-9_-]{11}$/.test(o.video || '') ? o.video : '');
+    var media = vid
+      ? '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&playsinline=1" title="' + esc(o.title) + '" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+      : '<div class="video vp-soon"><div><b>Coming soon</b><span>This video isn\u2019t up yet.</span></div></div>';
+    var lessonKey = o.key.indexOf('lesson:') === 0 ? o.key.slice(7) : '', done = lessonKey && S.done[lessonKey];
+    var doneBtn = lessonKey ? '<button class="btn sm' + (done ? ' ghost' : '') + '" data-act="lesson-done" data-k="' + lessonKey + '">' + (done ? 'Marked done \u00b7 undo' : 'Mark lesson done') + '</button>' : '';
+    sheet('<div class="vp" data-video-state="' + (vid ? 'ready' : 'coming-soon') + '"><span class="eyebrow">' + esc(o.eyebrow || 'Training') + '</span><h2 style="margin:.3rem 0 .2rem">' + esc(o.title) + '</h2>' + media +
+      '<div class="vp-actions">' + doneBtn + '<button class="btn sm ghost" data-close>Close</button></div></div>');
+    var dlg = $('.sheet-bg .sheet'); if (dlg) { dlg.setAttribute('aria-label', o.title); var c = dlg.querySelector('[data-close]'); c && c.focus(); }
+  }
+  function playTarget(b) {
+    var key = b.getAttribute('data-k') || '', t = b.querySelector('.tx b'), title = t ? t.textContent : 'Video', eyebrow = 'Training';
+    if (key.indexOf('lesson:') === 0) { var s = SESSIONS[+key.slice(7).split('.')[0]]; if (s) eyebrow = s.label; }
+    else if (key.indexOf('learnlib:') === 0) eyebrow = 'Library';
+    videoModal({ key: key, video: b.getAttribute('data-video'), title: title, eyebrow: eyebrow });
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('.sheet-bg .vp')) closeSheet(); });
 
   /* ---------- views: grow ---------- */
   var calSel = 0;
@@ -741,7 +772,8 @@
     var b = e.target.closest('[data-act]'); if (!b) return;
     var act = b.getAttribute('data-act'), k = b.getAttribute('data-k'), pm = path().match(PUB), ph = pm && pm[1];
     if (act === 'seg') { $$('[data-act=seg]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }
-    else if (act === 'lesson') { S.done[k] = !S.done[k]; save(); render(); if (S.done[k]) toast('Nice work. Lesson marked done.'); }
+    else if (act === 'play') { playTarget(b); }
+    else if (act === 'lesson-done') { S.done[k] = !S.done[k]; save(); closeSheet(); render(); if (S.done[k]) toast('Nice work. Lesson marked done.'); }
     else if (act === 'tab') { D.tab = k; spyLock = Date.now() + 900; setSpy(k); var sc = $('#sec-' + k); if (sc) window.scrollTo({ top: sc.getBoundingClientRect().top + window.scrollY - 128, behavior: 'smooth' }); }
     else if (act === 'pick') {
       var id = +b.getAttribute('data-id'), ix = D.sel.indexOf(id); if (ix > -1) D.sel.splice(ix, 1); else D.sel.push(id);
