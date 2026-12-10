@@ -788,3 +788,21 @@ html[data-glass=d] .pill:not([aria-pressed=true]){background:var(--g-bg)}
 .foot-logo{display:block;width:104px;margin:3rem auto .4rem;opacity:.55;transition:transform .3s var(--spring),opacity .2s}
 .foot-logo img{display:block;width:100%;height:auto}
 .pub-home{display:inline-flex;align-items:center}
+
+/* ---- Prism built in (V11.10): Settings > Prism: With ---- */
+html.pz-page{overflow:hidden}
+html.pz-page .foot-logo{display:none}
+html.pz-page main{padding:0;max-width:none}
+.pz-host{position:fixed;left:0;right:0;bottom:0;top:calc(64px + var(--safe-t,0px));z-index:30}
+.pz-host[hidden]{display:none}
+.pz-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.pz-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;color:var(--muted);font-size:.9rem;pointer-events:none}
+.pz-wait b{color:var(--navy);font-size:1.05rem}
+.pz-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(49,113,204,.18);border-top-color:var(--blue,#3171CC);animation:pzspin .9s linear infinite;margin-bottom:.4rem}
+@keyframes pzspin{to{transform:rotate(360deg)}}
+html.pz-cover .tabs{transform:translate(-50%,160%);opacity:0;pointer-events:none;transition:transform .45s var(--spring,ease),opacity .3s}
+@media(min-width:1024px){
+  .pz-host{left:256px;top:0}
+  html.pz-page .top{display:none}
+  html.pz-cover .tabs{transform:none;opacity:1;pointer-events:auto}
+}

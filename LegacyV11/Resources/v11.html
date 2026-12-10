@@ -802,6 +802,24 @@ html[data-glass=d] .pill:not([aria-pressed=true]){background:var(--g-bg)}
 .foot-logo{display:block;width:104px;margin:3rem auto .4rem;opacity:.55;transition:transform .3s var(--spring),opacity .2s}
 .foot-logo img{display:block;width:100%;height:auto}
 .pub-home{display:inline-flex;align-items:center}
+
+/* ---- Prism built in (V11.10): Settings > Prism: With ---- */
+html.pz-page{overflow:hidden}
+html.pz-page .foot-logo{display:none}
+html.pz-page main{padding:0;max-width:none}
+.pz-host{position:fixed;left:0;right:0;bottom:0;top:calc(64px + var(--safe-t,0px));z-index:30}
+.pz-host[hidden]{display:none}
+.pz-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.pz-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;color:var(--muted);font-size:.9rem;pointer-events:none}
+.pz-wait b{color:var(--navy);font-size:1.05rem}
+.pz-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(49,113,204,.18);border-top-color:var(--blue,#3171CC);animation:pzspin .9s linear infinite;margin-bottom:.4rem}
+@keyframes pzspin{to{transform:rotate(360deg)}}
+html.pz-cover .tabs{transform:translate(-50%,160%);opacity:0;pointer-events:none;transition:transform .45s var(--spring,ease),opacity .3s}
+@media(min-width:1024px){
+  .pz-host{left:256px;top:0}
+  html.pz-page .top{display:none}
+  html.pz-cover .tabs{transform:none;opacity:1;pointer-events:auto}
+}
 </style>
 </head>
 <body>
@@ -859,7 +877,7 @@ html[data-glass=d] .pill:not([aria-pressed=true]){background:var(--g-bg)}
 
   /* ---------- state ---------- */
   var KEY = 'lnv11';
-  var S = { done: {}, shares: [], cart: [], orders: [], bd: {}, mode: 'dist', seen: {} };
+  var S = { done: {}, shares: [], cart: [], orders: [], bd: {}, mode: 'dist', seen: {}, prism: false };
   try { var saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (var k in saved) S[k] = saved[k]; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function authed() { try { return sessionStorage.getItem('lnv11-auth') === '1'; } catch (e) { return !!window.__a; } }
@@ -879,6 +897,7 @@ html[data-glass=d] .pill:not([aria-pressed=true]){background:var(--g-bg)}
   var I = {
     learn: SV + '<circle class="a" cx="12" cy="12" r="8.8"/><path d="M12 3.2a8.8 8.8 0 1 1-7.9 4.9"/><path d="M10.3 8.9v6.2l5.1-3.1z" fill="currentColor"/><circle class="s" cx="6.3" cy="5.3" r="1.5"/></svg>',
     home: SV + '<circle class="a" cx="12" cy="12" r="8.5"/><path d="M13.48 3.63a8.5 8.5 0 0 1 6.51 11.28M18.51 17.46a8.5 8.5 0 0 1-13.02 0"/><path class="s2" d="M4.01 14.91a8.5 8.5 0 0 1 6.51-11.28"/><path d="m8.9 12.3 2.2 2.2 4.1-4.6"/></svg>',
+    prism: SV + '<path class="a" d="M11 3.5 3.5 18.5h15z"/><path d="M11 3.5 3.5 18.5h15z"/><path d="M12.6 12.4 21 9.6M13.3 13.8 21 13.2M13.7 15.2 21 16.6"/><circle class="s" cx="5" cy="7" r="1.4"/></svg>',
     share: SV + '<path class="a" d="M20.6 3.4 3.6 9.9l6.3 3 3 6.3z"/><path d="M20.6 3.4 3.6 9.9l6.3 3 3 6.3z"/><path d="m9.9 12.9 4.4-4.4"/><circle class="s" cx="5.4" cy="18.6" r="1.5"/></svg>',
     grow: SV + '<path class="a" d="M12 5.4 5.6 17.6h12.8z"/><path d="M10.8 7.6l-4 7.7M13.2 7.6l4 7.7M8.2 17.6h7.5"/><circle cx="12" cy="5.4" r="2.5"/><circle cx="5.6" cy="17.6" r="2.5"/><circle class="s" cx="18.4" cy="17.6" r="2.6"/></svg>',
     shop: SV + '<path class="a" d="M5 8.6h14l-.9 10.2a2.4 2.4 0 0 1-2.4 2.2H8.3a2.4 2.4 0 0 1-2.4-2.2z"/><path d="M5 8.6h14l-.9 10.2a2.4 2.4 0 0 1-2.4 2.2H8.3a2.4 2.4 0 0 1-2.4-2.2z"/><path d="M8.8 8.6V7a3.2 3.2 0 0 1 6.4 0v1.6"/><circle class="s" cx="12" cy="14.6" r="1.5"/></svg>',
@@ -1046,11 +1065,17 @@ html[data-glass=d] .pill:not([aria-pressed=true]){background:var(--g-bg)}
   };
   var lastI = 0;
   /* Glass tab bar: five equal tabs and one lens that slides to the tab you are on. */
+  var PRISM_TAB = ['/share', 'share', 'Prism', 'prism'];
+  function tabSet(set) {
+    if (!S.prism) return TABS[set];
+    if (set === 'admin') return [TABS.admin[0], TABS.admin[1], PRISM_TAB, TABS.admin[2], TABS.admin[3]];
+    return TABS.dist.map(function (t) { return t[1] === 'share' ? PRISM_TAB : t; });
+  }
   function tabs(active) {
     var set = S.mode === 'admin' ? 'admin' : 'dist', ix = -1;
-    var h = TABS[set].map(function (t, i) { if (t[1] === active) ix = i; return '<a href="' + t[0] + '" data-go' + (t[1] === active ? ' aria-current="page"' : '') + '>' + I[t[3]] + '<span>' + t[2] + '</span></a>'; }).join('');
+    var h = tabSet(set).map(function (t, i) { if (t[1] === active) ix = i; return '<a href="' + t[0] + '" data-go' + (t[1] === active ? ' aria-current="page"' : '') + '>' + I[t[3]] + '<span>' + t[2] + '</span></a>'; }).join('');
     if (ix > -1) lastI = ix;
-    return '<nav class="tabs" aria-label="Main" data-set="' + set + '" data-i="' + ix + '"' + (ix < 0 ? ' data-none' : '') + ' style="--i:' + lastI + '"><i class="lens" aria-hidden="true"></i>' + h + '</nav>';
+    return '<nav class="tabs" aria-label="Main" data-set="' + set + (S.prism ? '-pz' : '') + '" data-i="' + ix + '"' + (ix < 0 ? ' data-none' : '') + ' style="--i:' + lastI + '"><i class="lens" aria-hidden="true"></i>' + h + '</nav>';
   }
   function top(title, opt) {
     opt = opt || {};
@@ -1390,6 +1415,28 @@ html[data-glass=d] .pill:not([aria-pressed=true]){background:var(--g-bg)}
     return shell('shop', '', pageH('', 'Your monthly <em>order.</em>') + '<div class="card"><div class="prod"><span class="pi">' + I.shop + '</span><span class="tx" style="flex:1"><b style="display:block">e9 — 6 Pack</b><span class="muted" style="font-size:.82rem">150 CV · 1 qty</span></span><b>$200.00</b></div><div class="prod"><span class="pi">' + I.shop + '</span><span class="tx" style="flex:1"><b style="display:block">Metabolic LDL</b><span class="muted" style="font-size:.82rem">25 CV · 2 qty</span></span><b>$39.00</b></div></div>', { back: '/shop', backLabel: 'Shop' });
   }
 
+  /* ---------- Prism, built in (Settings > Prism: With) ---------- */
+  var PRISM_URL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? 'http://127.0.0.1:8773' : 'https://prism-craft-git-prism-site-sharp-s-projects.vercel.app';
+  function vPrism() {
+    return shell('share', 'Prism', '<div class="pz-spacer"></div>');
+  }
+  /* Prism lives in one frame that stays loaded while you move between tabs, so nothing you are making is lost. */
+  function prismHost(show) {
+    var h = document.getElementById('pz-host');
+    if (!S.prism) { if (h) h.remove(); return; }
+    if (!h && show) {
+      h = document.createElement('div'); h.id = 'pz-host'; h.className = 'pz-host';
+      h.innerHTML = '<div class="pz-wait"><span class="pz-spin"></span><b>Opening Prism</b><span>Your library, ready to share.</span></div><iframe class="pz-frame" title="Legacy Prism" src="' + PRISM_URL + '/?embed=1" allow="autoplay; clipboard-write; fullscreen; web-share"></iframe>';
+      document.body.appendChild(h);
+    }
+    if (h) h.hidden = !show;
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d || d.src !== 'prism') return;
+    if ('sheet' in d || 'busy' in d) root.classList.toggle('pz-cover', !!(d.sheet || d.busy));
+    if (d.path) { var w = $('.pz-wait'); if (w) w.remove(); }
+  });
+
   /* ---------- views: me + admin ---------- */
   function vMe() {
     var body = '<div class="card pad" style="display:flex;align-items:center;gap:1rem;margin-top:.6rem"><img class="avatar" style="width:64px;height:64px" src="' + ME.photo + '" alt=""><div><h2 style="font-size:1.3rem">' + ME.name + '</h2><p class="muted" style="font-size:.88rem">' + ME.email + '</p></div></div>' +
@@ -1400,6 +1447,7 @@ html[data-glass=d] .pill:not([aria-pressed=true]){background:var(--g-bg)}
       '<div class="li"><span class="ic">' + I.gear + '</span><span class="tx"><b>Language</b><span>English</span></span></div>' +
       '<div class="li"><span class="ic">' + I.lock + '</span><span class="tx"><b>Password</b><span>Change on the live app</span></span></div></div></section>' +
       '<section class="chapter">' + ch('03', 'View as') + '<div class="seg" style="background:var(--tint)" role="group" aria-label="View as"><button data-act="mode" data-k="dist" aria-pressed="' + (S.mode === 'dist') + '" style="' + (S.mode === 'dist' ? 'background:#fff;color:var(--navy)' : 'color:var(--muted)') + '">Distributor</button><button data-act="mode" data-k="admin" aria-pressed="' + (S.mode === 'admin') + '" style="' + (S.mode === 'admin' ? 'background:#fff;color:var(--navy)' : 'color:var(--muted)') + '">Admin</button></div></section>' +
+      '<section class="chapter">' + ch('04', 'Prism') + '<div class="seg" style="background:var(--tint)" role="group" aria-label="Prism"><button data-act="prism" data-k="off" aria-pressed="' + !S.prism + '" style="' + (!S.prism ? 'background:#fff;color:var(--navy)' : 'color:var(--muted)') + '">Without Prism</button><button data-act="prism" data-k="on" aria-pressed="' + !!S.prism + '" style="' + (S.prism ? 'background:#fff;color:var(--navy)' : 'color:var(--muted)') + '">With Prism</button></div><p class="note" style="margin-top:.6rem">' + (S.prism ? 'Prism is part of the app. Share opens Prism: pick anything from the library and it makes the posts, clips and messages for you.' : 'The app without Prism. Turn it on to try the full app with Prism built in.') + '</p></section>' +
       '<div style="margin-top:2rem"><button class="btn ghost block" data-act="logout">Log out</button></div><p class="note" style="text-align:center;margin-top:1rem">Legacy Ntw®k</p>';
     return shell(S.mode === 'admin' ? 'me' : '', 'Me', body);
   }
@@ -1525,13 +1573,15 @@ html[data-glass=d] .pill:not([aria-pressed=true]){background:var(--g-bg)}
     if (p === '/login') { if (authed()) return go('/learn', true); app.innerHTML = vLogin(); lastP = p; gateIntro(); return; }
     if (!authed()) return go('/login', true);
     var R = [[/^\/today$/, vToday], [/^\/learn$/, vLearn], [/^\/learn\/(\d+)$/, function (m) { return vSession(+m[1]); }], [/^\/learn\/events$/, vEvents], [/^\/learn\/library$/, vLibrary],
-      [/^\/share$/, vShare], [/^\/grow$/, vGrow], [/^\/grow\/levels$/, vLevels], [/^\/shop$/, vShop], [/^\/shop\/p\/(\d+)$/, function (m) { return vProduct(+m[1]); }], [/^\/cart$/, function () { return vCart(); }], [/^\/checkout$/, function () { return vCheckout(); }],
+      [/^\/share$/, function () { return S.prism ? vPrism() : vShare(); }], [/^\/grow$/, vGrow], [/^\/grow\/levels$/, vLevels], [/^\/shop$/, vShop], [/^\/shop\/p\/(\d+)$/, function (m) { return vProduct(+m[1]); }], [/^\/cart$/, function () { return vCart(); }], [/^\/checkout$/, function () { return vCheckout(); }],
       [/^\/thanks\/([A-Za-z0-9-]+)$/, function (m) { return vThanks(m[1]); }], [/^\/shop\/orders$/, vOrders], [/^\/shop\/autoship$/, vAutoship], [/^\/me$/, vMe], [/^\/me\/plan$/, vPlan], [/^\/notifications$/, vNotifs],
       [/^\/admin\/campaigns$/, vCampaigns], [/^\/admin\/campaigns\/ehc$/, vEhc], [/^\/admin\/sms$/, vSms]];
     for (var i = 0; i < R.length; i++) { m = p.match(R[i][0]); if (m) { html = R[i][1](m); break; } }
     if (!html) return go('/learn', true);
+    root.classList.toggle('pz-page', !!S.prism && p === '/share'); if (p !== '/share') root.classList.remove('pz-cover');
     mount(html, p);
-    var titles = { '/today': 'Today', '/learn': 'Learn', '/share': 'Share', '/grow': 'Team', '/shop': 'Shop', '/me': 'Me' };
+    prismHost(!!S.prism && p === '/share');
+    var titles = { '/today': 'Today', '/learn': 'Learn', '/share': S.prism ? 'Prism' : 'Share', '/grow': 'Team', '/shop': 'Shop', '/me': 'Me' };
     document.title = (titles[p] ? titles[p] + ' · ' : '') + 'Legacy Network';
   }
 
@@ -1623,6 +1673,7 @@ html[data-glass=d] .pill:not([aria-pressed=true]){background:var(--g-bg)}
     else if (act === 'bd-pick') { var kv = k.split(':'); S.bd[ph][kv[0]] = kv[1]; save(); render(); }
     else if (act === 'bd-step') { S.bd[ph].step = +k; save(); render(); window.scrollTo(0, 0); }
     else if (act === 'text') { var on = root.classList.toggle('text-lg'); try { localStorage.setItem('lnv11-text', on ? 'lg' : 'md'); } catch (x) {} render(); }
+    else if (act === 'prism') { S.prism = k === 'on'; save(); render(); toast(S.prism ? 'Prism is on. Share now opens Prism.' : 'Prism is off.'); }
     else if (act === 'mode') { S.mode = k; save(); go(k === 'admin' ? '/admin/campaigns' : '/learn'); }
     else if (act === 'plan') { toast('Demo: plan changes are made on the live app.'); }
     else if (act === 'move') { S.moves = S.moves || {}; var dk = dayKey(); S.moves[dk] = S.moves[dk] || {}; S.moves[dk][k] = !S.moves[dk][k]; save(); render(); if (S.moves[dk][k]) toast('Nice. One more down.'); }
