@@ -58,11 +58,7 @@ Object.assign(I, {
 });
 
 /* ---------- real Legacy content (same as the V11 app) ---------- */
-/* Embedded inside the Legacy Ntw®k app (V11 Settings > Prism: With). V11 supplies the frame and tab bar; Prism drops its own. */
-const EMBED = (() => { try { if (new URLSearchParams(location.search).has('embed')) sessionStorage.setItem('pz-embed', '1'); return sessionStorage.getItem('pz-embed') === '1'; } catch (e) { return /[?&]embed/.test(location.search); } })();
-if (EMBED) document.documentElement.classList.add('embed');
-const toHost = (m) => { if (EMBED && window.parent !== window) try { window.parent.postMessage(Object.assign({ src: 'prism' }, m), '*'); } catch (e) {} };
-const ME = EMBED ? { name: 'Lorin Leavitt', first: 'Lorin', handle: 'lorinleavitt', photo: '/img/lorin.jpg' } : { name: 'William Sharp', first: 'William', handle: 'williamsharp', photo: '/img/william.jpg' };
+const ME = { name: 'William Sharp', first: 'William', handle: 'williamsharp', photo: '/img/william.jpg' };
 const CATS = [{ k: 'bfun', n: 'Business Funnels', d: 'Guided pages that introduce the business.' }, { k: 'pfun', n: 'Product Funnels', d: 'Guided pages built around one health goal.' }, { k: 'live', n: 'Live Broadcast', d: 'Invite someone to watch live or the replay.' }, { k: 'binfo', n: 'Business Info', d: 'Quick reads about the opportunity.' }, { k: 'pinfo', n: 'Product Info', d: 'Quick reads about the products.' }, { k: 'test', n: 'Testimonials', d: 'Real people sharing what changed.' }];
 const LIBIMG = { 501: '/img/l/group.webp', 502: '/img/l/summit.webp', 511: '/img/p/e9.webp', 512: '/img/p/proargi-9.webp', 513: '/img/p/proargi-9-proguard.webp', 514: '/img/p/lamara-signature-collection.webp', 515: '/img/p/biome-shake.webp', 516: '/img/p/proargi-9.webp', 517: '/img/l/sunset.webp', 518: '/img/p/proargi-9-active.webp', 521: '/img/l/founder.webp', 522: '/img/l/table.webp', 531: '/img/l/globe.webp', 532: '/img/l/table.webp', 541: '/img/p/purify-150.webp', 542: '/img/p/vitapak.webp', 543: '/img/p/proargi-9.webp', 551: '/img/l/panels.webp', 552: '/img/l/group.webp' };
 const LIBD = { 501: 'A short, friendly first look at Legacy Network and who it is for.', 502: 'How the business works, step by step, in a few minutes.', 511: 'A guided page about everyday energy and the e9 drink.', 512: 'A guided page about heart health and ProArgi-9+.', 513: 'A guided page about immune support and ProGuard.', 514: 'A guided page about the L’amara skin care line.', 515: 'A guided page about gut health and the Biome line.', 516: 'The story behind ProArgi-9+ and how people use it.', 517: 'A private, respectful page on sexual health support.', 518: 'A guided page for active people and athletes.', 521: 'The weekly live call with Legacy leaders. Great for a first visit.', 522: 'A recording of the full business presentation to watch any time.', 531: 'Why Legacy partners with Synergy, in plain words.', 532: 'Simple questions that help you start the conversation.', 541: 'What the 21-day challenge is and what to expect each week.', 542: 'Why daily nutrition matters, explained simply.', 543: 'Where ProArgi-9+ came from and why it is known worldwide.', 551: 'Real check-ins from people partway through the challenge.', 552: 'Short stories from members in their own words.' };
@@ -127,7 +123,7 @@ function tabs(active) {
   if (ix > -1) lastI = ix;
   return `<nav class="tabs n3" aria-label="Main" data-i="${ix}"${ix < 0 ? ' data-none' : ''} style="--i:${lastI}"><i class="lens" aria-hidden="true"></i>${h}</nav>`;
 }
-const top = (o = {}) => `<header class="top">${o.back ? `<a class="back" href="${o.back}" data-go>${I.back}${o.backLabel || 'Back'}</a><span class="t"></span>` : `<span class="t"><img class="t-logo" src="/img/logo-blue.png" alt="Legacy Network"><span class="pz-badge">Prism</span></span>`}<a href="/me" data-go aria-label="Your account"><img class="avatar" src="${ME.photo}" alt=""></a></header>`;
+const top = (o = {}) => `<header class="top">${o.back ? `<a class="back" href="${o.back}" data-go>${I.back}${o.backLabel || 'Back'}</a><span class="t"></span>` : `<span class="t"><img class="t-logo" src="/img/logo-blue.png" alt="Legacy Network"><span class="pz-badge"><img src="/img/favicon.png" alt="">Prism</span></span>`}<a href="/me" data-go aria-label="Your account"><img class="avatar" src="${ME.photo}" alt=""></a></header>`;
 const shell = (active, body, o) => `<div class="shell"><img class="rail-logo" src="/img/logo-blue.png" alt="Legacy Network">${top(o)}<main id="main">${body}</main>${tabs(active)}</div>`;
 const pageH = (eb, h, p) => `<div class="page-h">${eb ? `<span class="eyebrow">${eb}</span>` : ''}<h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</div>`;
 const sec = (h, more = '', sub = '') => `<div class="sec"><h2>${h}</h2>${more}</div>${sub ? `<p class="pz-sub">${sub}</p>` : ''}`;
@@ -365,8 +361,8 @@ ${S2.hits ? (S2.hits.length ? `<div class="list" style="margin-top:1rem">${S2.hi
 ${b ? '' : '<p class="pz-note">The finished video stays on the phone it was made on. The words and time are saved here.</p>'}
 <button class="pz-remove" data-unsched="${x.id}">Take it off the calendar</button>`; }
 };
-function sheet(k, arg) { closeSheet(); sheetK = k; toHost({ sheet: true }); const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.dataset.close = '1'; bg.innerHTML = `<div class="sheet" role="dialog"><button class="pz-x" data-close="1" aria-label="Close">${I.x}</button>${SH[k](arg)}</div>`; document.body.append(bg); bg.addEventListener('click', onTap); const f = $('#f-find'); if (f) f.onkeydown = (e) => { if (e.key === 'Enter') find(); }; sheet.arg = arg; }
-function closeSheet() { if (sheetK) toHost({ sheet: false }); sheetK = ''; $$('.sheet-bg').forEach((e) => e.remove()); }
+function sheet(k, arg) { closeSheet(); sheetK = k; const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.dataset.close = '1'; bg.innerHTML = `<div class="sheet" role="dialog"><button class="pz-x" data-close="1" aria-label="Close">${I.x}</button>${SH[k](arg)}</div>`; document.body.append(bg); bg.addEventListener('click', onTap); const f = $('#f-find'); if (f) f.onkeydown = (e) => { if (e.key === 'Enter') find(); }; sheet.arg = arg; }
+function closeSheet() { sheetK = ''; $$('.sheet-bg').forEach((e) => e.remove()); }
 const resheet = () => { const q = $('#f-find')?.value; if (q != null) S2.q = q; if (sheetK) sheet(sheetK, sheet.arg); };
 const setBusy = (m) => { busy = m; const b = $('.sheet .btn'); if (b && m) { b.textContent = m; b.disabled = true; } else resheet(); };
 
@@ -388,7 +384,6 @@ function mount(html, p) {
 }
 function render() {
   const p = path(); let html = '', m;
-  toHost({ busy: busy === 'making', path: p });
   if (busy === 'making') { app.innerHTML = V.making(); lastP = '/making'; return; }
   if (p === '/') html = V.share(); else if (p === '/library' || p === '/create') return go('/', true); else if ((m = p.match(/^\/s\/(\w+)$/))) html = V.shelf(m[1]); else if ((m = p.match(/^\/f\/(\d+)$/))) html = V.funnel(m[1]); else if (p === '/make') html = V.make(); else if (p === '/made') html = V.madeAll();
   else if ((m = p.match(/^\/made\/([\w-]+)$/))) html = V.made(m[1]); else if (p === '/calendar') html = V.calendar(); else if (p === '/me') html = V.me(); else return go('/', true);
