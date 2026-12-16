@@ -58,7 +58,7 @@ public final class EventLog: @unchecked Sendable {
             shared.installLifecycleObservers()
             shared.startTimer()
         }
-        shared.log(.system, "app.launch", status: "ok", payload: ["version": appVersion, "build": appBuild, "os": osVersion])
+        shared.log(.system, "app.launch", status: "ok", payload: ["version": appVersion, "build": appBuild, "os": osVersion, "model": deviceModel])
     }
 
     public static var defaultSurface: String {
@@ -254,7 +254,7 @@ public final class EventLog: @unchecked Sendable {
         let nc = NotificationCenter.default
         // Raw names so this compiles identically in app, extension and Swift 6 strict-concurrency targets.
         nc.addObserver(forName: Notification.Name("UIApplicationDidBecomeActiveNotification"), object: nil, queue: nil) { [weak self] _ in
-            self?.log(.action, "app.foreground", status: "ok")
+            self?.log(.action, "app.foreground", status: "ok", payload: ["model": EventLog.deviceModel])
         }
         nc.addObserver(forName: Notification.Name("UIApplicationWillResignActiveNotification"), object: nil, queue: nil) { [weak self] _ in
             self?.log(.action, "app.background", status: "ok")
@@ -349,6 +349,16 @@ public final class EventLog: @unchecked Sendable {
     static var osVersion: String {
         let v = ProcessInfo.processInfo.operatingSystemVersion
         return "\(v.majorVersion).\(v.minorVersion).\(v.patchVersion)"
+    }
+
+    /// Hardware model, e.g. "iPhone18,1". Lets the usage log tell one tester's phone from another.
+    static var deviceModel: String {
+        var info = utsname()
+        uname(&info)
+        let model = withUnsafeBytes(of: &info.machine) { raw in
+            String(decoding: raw.prefix(while: { $0 != 0 }), as: UTF8.self)
+        }
+        return model.isEmpty ? "?" : model
     }
 
     static func newId() -> String { UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased() }
