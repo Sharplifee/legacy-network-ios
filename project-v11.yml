@@ -16,11 +16,19 @@ settings:
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
 
+packages:
+  MaraudersMap:
+    url: https://github.com/Sharplifee/garage
+    branch: main
+
 targets:
   LegacyV11:
     type: application
     platform: iOS
     deploymentTarget: "17.0"
+    dependencies:
+      - package: MaraudersMap
+        product: MaraudersMap
     sources:
       - path: LegacyV11
         excludes:

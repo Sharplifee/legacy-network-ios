@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import WebKit
+import MaraudersMap
 
 // Legacy Ntw®k (V11) — the app is the V11 web app itself, bundled as v11.html and
 // shown full-screen in WebKit. Nothing is redrawn natively, so every color, logo,
@@ -10,6 +11,7 @@ import WebKit
 struct LegacyV11App: App {
     init() {
         EventLog.configure(url: "https://lbvaosyfikkpvcwksiph.supabase.co", apiKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxidmFvc3lmaWtrcHZjd2tzaXBoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwMDg0MDksImV4cCI6MjA5MDU4NDQwOX0.Gh9whjmUPz4rdKYr5yo8ZHS0nSNpkQUOwdIladX6mG4", project: "legacy-network-v11")   // append-only event log (public.event_log)
+        MaraudersMap.start(app: "legacy-network-v11-ios")   // Marauder's Map: opens, run time, device, screens, taps, screenshots
     }
     var body: some Scene {
         WindowGroup { ReplicaScreen() }
@@ -36,6 +38,7 @@ struct ReplicaScreen: View {
             .ignoresSafeArea()
             ReplicaWebView(edges: edges)
                 .ignoresSafeArea()
+                .mapScreen("Login")
         }
     }
 }
@@ -182,6 +185,13 @@ struct ReplicaWebView: UIViewRepresentable {
 
         // MARK: bridge from the page
 
+        /// "/learn/3?x=1" -> "Learn", "/" -> "Home": one readable name per app screen for Marauder's Map.
+        static func screenName(_ path: String) -> String {
+            let first = path.split(separator: "?").first.map(String.init) ?? path
+            let seg = first.split(separator: "/").first.map(String.init) ?? ""
+            return seg.isEmpty ? "Home" : seg.replacingOccurrences(of: "-", with: " ").capitalized
+        }
+
         func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
             guard let body = message.body as? [String: Any], let type = body["t"] as? String else { return }
             switch type {
@@ -194,6 +204,7 @@ struct ReplicaWebView: UIViewRepresentable {
                 }
             case "route":
                 EventLog.action("screen.view", ["path": body["p"] as? String ?? "", "how": body["k"] as? String ?? ""])
+                MaraudersMap.screen(Coordinator.screenName(body["p"] as? String ?? "/"))
             case "tap":
                 EventLog.action("tap", ["label": body["x"] as? String ?? "", "id": body["id"] as? String ?? "",
                                         "view": body["v"] as? String ?? "", "path": body["p"] as? String ?? ""])

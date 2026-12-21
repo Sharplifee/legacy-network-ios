@@ -92,9 +92,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Legacy Ntw®k">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<script src="https://cdn.jsdelivr.net/gh/Sharplifee/garage@main/marauders-map/web/marauders-map.js" data-app="legacy-network-v11" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-track="skip-to-content">Skip to content</a>
 
 <div class="loader" id="intro" aria-hidden="true">
   <div class="intro-in">
@@ -104,19 +105,19 @@
   </div>
 </div>
 
-<header class="top" id="top">
+<header class="top" id="top" data-sec="header">
   <div class="wrap top-in">
-    <a class="brand" href="/" aria-label="Legacy Network home"><img src="/img/logo.png" alt="Legacy Network" width="1080" height="500"></a>
+    <a class="brand" href="/" aria-label="Legacy Network home" data-track="logo"><img src="/img/logo.png" alt="Legacy Network" width="1080" height="500"></a>
     <nav class="top-nav" aria-label="Primary">
-      <a href="#who">Who we are</a>
-      <a href="#why">Why Legacy</a>
-      <a href="#how">How it works</a>
-      <a href="#plans">Membership</a>
+      <a href="#who" data-track="who-we-are">Who we are</a>
+      <a href="#why" data-track="why-legacy">Why Legacy</a>
+      <a href="#how" data-track="how-it-works">How it works</a>
+      <a href="#plans" data-track="membership">Membership</a>
     </nav>
     <div class="top-act">
       <button class="aa" type="button" data-text-toggle aria-pressed="false" aria-label="Larger text"><span aria-hidden="true">A<b>A</b></span></button>
-      <a class="btn btn-ghost hide-m" href="/contact">Contact us</a>
-      <a class="btn btn-sky hide-s" href="/login">Member login</a>
+      <a class="btn btn-ghost hide-m" href="/contact" data-track="contact-us">Contact us</a>
+      <a class="btn btn-sky hide-s" href="/login" data-track="cta-member-login">Member login</a>
       <button class="menu-btn" type="button" popovertarget="menu" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </div>
@@ -125,25 +126,25 @@
 <div id="menu" class="menu" popover>
   <div class="menu-in">
     <div class="menu-head">
-      <a class="brand" href="/" aria-label="Legacy Network home"><img src="/img/logo.png" alt="Legacy Network" width="1080" height="500"></a>
+      <a class="brand" href="/" aria-label="Legacy Network home" data-track="logo"><img src="/img/logo.png" alt="Legacy Network" width="1080" height="500"></a>
       <button class="close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu">×</button>
     </div>
     <nav aria-label="Menu">
-      <a href="#who"><i>01</i>Who we are</a>
-      <a href="#why"><i>04</i>Why Legacy</a>
-      <a href="#how"><i>06</i>How it works</a>
-      <a href="#start"><i>07</i>Start where you are</a>
-      <a href="#plans"><i>10</i>Membership</a>
-      <a href="#way"><i>11</i>The Legacy Way</a>
-      <a href="/contact"><i>→</i>Contact us</a>
+      <a href="#who" data-track="01-who-we-are"><i>01</i>Who we are</a>
+      <a href="#why" data-track="04-why-legacy"><i>04</i>Why Legacy</a>
+      <a href="#how" data-track="06-how-it-works"><i>06</i>How it works</a>
+      <a href="#start" data-track="07-start-where-you-are"><i>07</i>Start where you are</a>
+      <a href="#plans" data-track="10-membership"><i>10</i>Membership</a>
+      <a href="#way" data-track="11-the-legacy-way"><i>11</i>The Legacy Way</a>
+      <a href="/contact" data-track="contact-us"><i>→</i>Contact us</a>
     </nav>
-    <a class="btn btn-sky btn-lg" href="/login">Member login</a>
+    <a class="btn btn-sky btn-lg" href="/login" data-track="cta-member-login">Member login</a>
   </div>
 </div>
 
 <main id="main">
   <!-- HERO -->
-  <section class="hero" data-chapter="00" data-name="Welcome">
+  <section class="hero" data-chapter="00" data-name="Welcome" data-sec="welcome">
     <svg class="globe" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 9" aria-hidden="true"><circle cx="300" cy="300" r="290"/><ellipse cx="300" cy="300" rx="290" ry="110"/><ellipse cx="300" cy="300" rx="290" ry="205"/><ellipse cx="300" cy="300" rx="110" ry="290"/><ellipse cx="300" cy="300" rx="205" ry="290"/></svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -151,8 +152,8 @@
         <h1><span class="m"><span class="hin" style="--d:1">A life worth building.</span></span> <span class="m"><em class="hin" style="--d:2">People worth building it with.</em></span></h1>
         <p class="lead hin" style="--d:3">Legacy Network is a community built around an intelligent entrepreneurial system that helps everyday people build meaningful income, greater security and better lives, and help others do the same.</p>
         <div class="row hin" style="--d:4">
-          <a class="btn btn-sky btn-lg" href="/contact">Talk with us <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost btn-lg" href="#start">Start free</a>
+          <a class="btn btn-sky btn-lg" href="/contact" data-track="cta-talk-with-us">Talk with us <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="#start" data-track="cta-start-free">Start free</a>
         </div>
       </div>
       <div class="hero-video hin" style="--d:2.5">
@@ -169,11 +170,11 @@
         <p class="cap"><span class="live" aria-hidden="true"></span>Welcome to Legacy · 4 minutes</p>
       </div>
     </div>
-    <a class="scroll-cue hin" style="--d:5" href="#who"><span>Scroll</span><i aria-hidden="true"></i></a>
+    <a class="scroll-cue hin" style="--d:5" href="#who" data-track="scroll"><span>Scroll</span><i aria-hidden="true"></i></a>
   </section>
 
   <!-- 01 WHO -->
-  <section class="who" id="who" data-chapter="01" data-name="Who we are">
+  <section class="who" id="who" data-chapter="01" data-name="Who we are" data-sec="who-we-are">
     <div class="who-stage">
       <figure class="who-photo"><img src="/img/leaders.webp" alt="Five Legacy Network leaders sitting together on garden steps at sunset" width="1200" height="900"></figure>
       <div class="wrap who-copy">
@@ -185,7 +186,7 @@
   </section>
 
   <!-- 02 HOME -->
-  <section class="sec home tint" id="home" data-chapter="02" data-name="Come home">
+  <section class="sec home tint" id="home" data-chapter="02" data-name="Come home" data-sec="come-home">
     <div class="wrap two rev">
       <div class="copy">
         <p class="eyebrow" data-r><i>02</i> Come home</p>
@@ -203,7 +204,7 @@
   </section>
 
   <!-- 03 VALUES -->
-  <section class="vals" id="values" data-chapter="03" data-name="This is who we are">
+  <section class="vals" id="values" data-chapter="03" data-name="This is who we are" data-sec="this-is-who-we-are">
     <div class="wrap vals-stage">
       <div class="vals-copy">
         <p class="eyebrow"><i>03</i> This is who we are</p>
@@ -242,7 +243,7 @@
   </section>
 
   <!-- 04 WHY -->
-  <section class="sec ink why" id="why" data-chapter="04" data-name="Why I built Legacy">
+  <section class="sec ink why" id="why" data-chapter="04" data-name="Why I built Legacy" data-sec="why-i-built-legacy">
     <svg class="globe g2" viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 9" aria-hidden="true"><circle cx="300" cy="300" r="290"/><ellipse cx="300" cy="300" rx="290" ry="110"/><ellipse cx="300" cy="300" rx="110" ry="290"/></svg>
     <div class="wrap two">
       <div class="copy">
@@ -274,7 +275,7 @@
   </section>
 
   <!-- 05 THRIVE -->
-  <section class="sec thrive" id="thrive" data-chapter="05" data-name="Built to help you thrive">
+  <section class="sec thrive" id="thrive" data-chapter="05" data-name="Built to help you thrive" data-sec="built-to-help-you-thrive">
     <div class="wrap-wide">
       <figure class="thrive-photo"><img src="/img/thrive.webp" alt="A group of people working together around a patio table at sunset" width="1200" height="677" loading="lazy"></figure>
     </div>
@@ -291,7 +292,7 @@
   </section>
 
   <!-- NEW 06 HOW IT WORKS -->
-  <section class="sec tint how" id="how" data-chapter="06" data-name="How it works">
+  <section class="sec tint how" id="how" data-chapter="06" data-name="How it works" data-sec="how-it-works">
     <div class="wrap">
       <div class="how-head">
         <p class="eyebrow" data-r><i>06</i> How it works</p>
@@ -337,7 +338,7 @@
   </section>
 
   <!-- NEW 07 START WHERE YOU ARE -->
-  <section class="sec ink start" id="start" data-chapter="07" data-name="Start where you are">
+  <section class="sec ink start" id="start" data-chapter="07" data-name="Start where you are" data-sec="start-where-you-are">
     <div class="wrap">
       <p class="eyebrow light" data-r><i>07</i> Start where you are</p>
       <h2 data-r>What brings you <em>here?</em></h2>
@@ -351,7 +352,7 @@
           <h3>The 21-day Elite Health Challenge</h3>
           <p>One small step a day, a quick daily check-in, and you see how you feel by week three. Free to start and backed by a 120-day guarantee.</p>
           <ol class="days" aria-label="21 days"><li class="d">1</li><li class="d">2</li><li class="d">3</li><li class="d">4</li><li class="d">5</li><li class="d">6</li><li class="d">7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li></ol>
-          <a class="btn btn-sky btn-lg" href="/contact">Start the free challenge <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-sky btn-lg" href="/contact" data-track="cta-start-the-free-challenge">Start the free challenge <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <figure class="pp-img"><img src="/img/thrive.webp" alt="" loading="lazy"></figure>
       </div>
@@ -359,7 +360,7 @@
         <div class="pp-copy">
           <h3>See how the business works first</h3>
           <p>Start with Welcome &amp; Overview and Business Foundation. Sixteen minutes, free, and you'll know exactly how it works before you spend anything.</p>
-          <a class="btn btn-sky btn-lg" href="#learn">See the training <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-sky btn-lg" href="#learn" data-track="cta-see-the-training">See the training <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <figure class="pp-img"><img src="/img/leaders.webp" alt="" loading="lazy"></figure>
       </div>
@@ -367,7 +368,7 @@
         <div class="pp-copy">
           <h3>Pick up where you left off</h3>
           <p>Your coach has today's moves ready, your people are sorted by who's ready, and your training is saved right where you stopped.</p>
-          <a class="btn btn-sky btn-lg" href="/login">Member login <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-sky btn-lg" href="/login" data-track="cta-member-login">Member login <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <figure class="pp-img"><img src="/img/home.webp" alt="" loading="lazy"></figure>
       </div>
@@ -375,7 +376,7 @@
   </section>
 
   <!-- NEW 08 LEARN -->
-  <section class="sec learn" id="learn" data-chapter="08" data-name="Learn step by step">
+  <section class="sec learn" id="learn" data-chapter="08" data-name="Learn step by step" data-sec="learn-step-by-step">
     <div class="wrap">
       <p class="eyebrow" data-r><i>08</i> Learn step by step</p>
       <h2 data-r>Short sessions. <em>Finish them on your phone.</em></h2>
@@ -394,7 +395,7 @@
   </section>
 
   <!-- NEW 09 STORIES -->
-  <section class="sec tint stories" id="stories" data-chapter="09" data-name="Real stories">
+  <section class="sec tint stories" id="stories" data-chapter="09" data-name="Real stories" data-sec="real-stories">
     <div class="wrap two">
       <div class="copy">
         <p class="eyebrow" data-r><i>09</i> Real stories</p>
@@ -413,7 +414,7 @@
   </section>
 
   <!-- NEW 10 MEMBERSHIP -->
-  <section class="sec plans" id="plans" data-chapter="10" data-name="Membership">
+  <section class="sec plans" id="plans" data-chapter="10" data-name="Membership" data-sec="membership">
     <div class="wrap">
       <p class="eyebrow" data-r><i>10</i> Membership</p>
       <h2 data-r>Start free. <em>Grow when you're ready.</em></h2>
@@ -428,7 +429,7 @@
   </section>
 
   <!-- 11 WAY -->
-  <section class="way-sec" id="way" data-chapter="11" data-name="The Legacy Way">
+  <section class="way-sec" id="way" data-chapter="11" data-name="The Legacy Way" data-sec="the-legacy-way">
     <div class="wrap way-stage">
       <div class="head">
         <p class="eyebrow light"><i>11</i> The Legacy Way</p>
@@ -447,7 +448,7 @@
   </section>
 
   <!-- FINALE -->
-  <section class="finale" id="legacy" data-chapter="12" data-name="A legacy worth living">
+  <section class="finale" id="legacy" data-chapter="12" data-name="A legacy worth living" data-sec="a-legacy-worth-living">
     <div class="finale-stage">
       <figure class="finale-photo"><img src="/img/legacy.webp" alt="" width="1200" height="676" loading="lazy"></figure>
       <div class="wrap finale-in">
@@ -458,20 +459,20 @@
           <p data-r>Because a meaningful life isn't measured only by what we accomplish for ourselves. It's also measured by what becomes possible for others because we were here.</p>
         </div>
         <p class="sign" data-r>Build a life you love. Help others do the same.</p>
-        <div class="row" data-r><a class="btn btn-sky btn-lg" href="#start">Start the free challenge <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost btn-lg" href="/contact">Talk with us</a><a class="btn btn-ghost btn-lg" href="/login">Member login</a></div>
+        <div class="row" data-r><a class="btn btn-sky btn-lg" href="#start" data-track="cta-start-the-free-challenge">Start the free challenge <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost btn-lg" href="/contact" data-track="cta-talk-with-us">Talk with us</a><a class="btn btn-ghost btn-lg" href="/login" data-track="cta-member-login">Member login</a></div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="foot">
+<footer class="foot" data-sec="footer">
   <div class="wrap foot-in">
-    <a class="brand" href="/" aria-label="Legacy Network home"><img src="/img/logo.png" alt="Legacy Network" width="1080" height="500" loading="lazy"></a>
+    <a class="brand" href="/" aria-label="Legacy Network home" data-track="logo"><img src="/img/logo.png" alt="Legacy Network" width="1080" height="500" loading="lazy"></a>
     <nav aria-label="Footer">
-      <a href="/contact">Contact us</a>
-      <a href="https://legacynetwork.com/terms">Terms and Conditions</a>
-      <a href="https://legacynetwork.com/privacypolicy">Privacy Policy</a>
-      <a href="/login">Member login</a>
+      <a href="/contact" data-track="contact-us">Contact us</a>
+      <a href="https://legacynetwork.com/terms" data-track="terms-and-conditions">Terms and Conditions</a>
+      <a href="https://legacynetwork.com/privacypolicy" data-track="privacy-policy">Privacy Policy</a>
+      <a href="/login" data-track="member-login">Member login</a>
     </nav>
     <p>© 2026 Legacy Network</p>
   </div>
@@ -482,26 +483,25 @@
     <svg class="chap-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle class="p" cx="18" cy="18" r="15" pathLength="100"/></svg>
     <span class="chap-n" data-chap-n>01</span><span class="chap-sep" aria-hidden="true">/ 12</span><span class="chap-name" data-chap-name>Who we are</span>
   </button>
-  <a class="btn btn-sky dock-login" href="/login">Member login</a>
+  <a class="btn btn-sky dock-login" href="/login" data-track="cta-member-login">Member login</a>
 </div>
 <div id="chapters" class="chapters" popover>
   <p class="eyebrow">Chapters</p>
   <ol>
-    <li><a href="#who"><i>01</i>Who we are</a></li>
-    <li><a href="#home"><i>02</i>Come home</a></li>
-    <li><a href="#values"><i>03</i>This is who we are</a></li>
-    <li><a href="#why"><i>04</i>Why I built Legacy</a></li>
-    <li><a href="#thrive"><i>05</i>Built to help you thrive</a></li>
-    <li><a href="#how"><i>06</i>How it works</a></li>
-    <li><a href="#start"><i>07</i>Start where you are</a></li>
-    <li><a href="#learn"><i>08</i>Learn step by step</a></li>
-    <li><a href="#stories"><i>09</i>Real stories</a></li>
-    <li><a href="#plans"><i>10</i>Membership</a></li>
-    <li><a href="#way"><i>11</i>The Legacy Way</a></li>
-    <li><a href="#legacy"><i>12</i>A legacy worth living</a></li>
+    <li><a href="#who" data-track="01-who-we-are"><i>01</i>Who we are</a></li>
+    <li><a href="#home" data-track="02-come-home"><i>02</i>Come home</a></li>
+    <li><a href="#values" data-track="03-this-is-who-we-are"><i>03</i>This is who we are</a></li>
+    <li><a href="#why" data-track="04-why-i-built-legacy"><i>04</i>Why I built Legacy</a></li>
+    <li><a href="#thrive" data-track="05-built-to-help-you-thrive"><i>05</i>Built to help you thrive</a></li>
+    <li><a href="#how" data-track="06-how-it-works"><i>06</i>How it works</a></li>
+    <li><a href="#start" data-track="07-start-where-you-are"><i>07</i>Start where you are</a></li>
+    <li><a href="#learn" data-track="08-learn-step-by-step"><i>08</i>Learn step by step</a></li>
+    <li><a href="#stories" data-track="09-real-stories"><i>09</i>Real stories</a></li>
+    <li><a href="#plans" data-track="10-membership"><i>10</i>Membership</a></li>
+    <li><a href="#way" data-track="11-the-legacy-way"><i>11</i>The Legacy Way</a></li>
+    <li><a href="#legacy" data-track="12-a-legacy-worth-living"><i>12</i>A legacy worth living</a></li>
   </ol>
 </div>
 <script>{const bs=document.querySelectorAll('[data-pick]');bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));document.querySelectorAll('[data-panel]').forEach(p=>{p.hidden=p.dataset.panel!==b.dataset.pick})}))}</script>
-<script src="https://cdn.jsdelivr.net/gh/Sharplifee/garage@main/marauders-map/web/marauders-map.js" data-app="legacy-network-v11" defer></script>
 </body>
 </html>
