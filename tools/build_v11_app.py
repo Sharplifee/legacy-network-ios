@@ -18,6 +18,7 @@ js = (SRC / 'loaders.js').read_text() + '\n' + inline_imgs((SRC / 'app.js').read
 html = html.replace('<link rel="stylesheet" href="/app.css">', '<style>' + css + '</style>')
 html = html.replace('<script src="/loaders.js"></script>\n<script src="/app.js"></script>', '<script>window.__LNV11_APP=true;</script><script>' + js.replace('</script', '<\\/script') + '</script>')
 html = re.sub(r'<link rel="(?:manifest|apple-touch-icon|icon)"[^>]*>\n?', '', html)
+html = html.replace('data-app="legacy-network-v11"', 'data-app="legacy-network-v11-ios"')
 assert '/app.js' not in html and '/app.css' not in html
 OUT.write_text(html)
 print('wrote', OUT.relative_to(ROOT), len(html), 'bytes')
